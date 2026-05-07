@@ -1,0 +1,2708 @@
+# =============================================================================
+# Smart Tourism Dashboard Indonesia v5.0
+# Hybrid ML: SVM(2x) + K-Means + LDA + SARIMA | Multi-source Data
+# 6 Destinasi Prioritas | R Shiny
+# =============================================================================
+suppressPackageStartupMessages({
+  library(shiny); library(shinydashboard)
+  library(fontawesome); library(plotly); library(DT)
+  library(leaflet); library(dplyr); library(tidyr); library(readr)
+  library(scales); library(RColorBrewer); library(httr); library(jsonlite)
+  library(lubridate)
+})
+
+APP_DIR  <- normalizePath(getwd(), mustWork = FALSE)
+PROC_DIR <- if (dir.exists(file.path(APP_DIR,"data","processed")))
+  file.path(APP_DIR,"data","processed") else
+  file.path(APP_DIR,"..","data","processed")
+
+safe_csv <- function(p, ...) {
+  if (!file.exists(p)) return(tibble())
+  tryCatch(read_csv(p, show_col_types = FALSE, ...), error = function(e) tibble())
+}
+
+# ── Load all processed data ──────────────────────────────────────────────────
+labeled       <- safe_csv(file.path(PROC_DIR, "labeled_reviews.csv"))
+sentiment_by  <- safe_csv(file.path(PROC_DIR, "sentiment_by_dest.csv"))
+model_eval    <- safe_csv(file.path(PROC_DIR, "model_evaluation.csv"))
+lda_terms     <- safe_csv(file.path(PROC_DIR, "lda_top_terms.csv"))
+lda_by_dest   <- safe_csv(file.path(PROC_DIR, "lda_topic_by_dest.csv"))
+sarima_fc     <- safe_csv(file.path(PROC_DIR, "sarima_forecast.csv"))
+trends_hist   <- safe_csv(file.path(PROC_DIR, "trends_historical.csv"))
+dash_summary  <- safe_csv(file.path(PROC_DIR, "dashboard_summary.csv"))
+clusters      <- safe_csv(file.path(PROC_DIR, "tourist_clusters.csv"))
+cluster_prof  <- safe_csv(file.path(PROC_DIR, "cluster_profiles.csv"))
+cluster_dest  <- safe_csv(file.path(PROC_DIR, "cluster_by_dest.csv"))
+dest_scores   <- safe_csv(file.path(PROC_DIR, "destination_scores.csv"))
+wisman_m      <- safe_csv(file.path(PROC_DIR, "wisman_monthly.csv"))
+wisman_dest   <- safe_csv(file.path(PROC_DIR, "wisman_by_dest.csv"))
+app_sat       <- safe_csv(file.path(PROC_DIR, "app_satisfaction.csv"))
+play_labeled  <- safe_csv(file.path(PROC_DIR, "googleplay_labeled.csv"))
+
+if ("svm_sentiment" %in% names(labeled))
+  labeled <- dplyr::rename(labeled, sentiment_label = svm_sentiment)
+
+# ── Constants ─────────────────────────────────────────────────────────────────
+DEST_6 <- c("Canggu Bali","Ubud Bali","Labuan Bajo",
+            "Mandalika Lombok","Danau Toba","Likupang")
+
+DEST_GEO <- tibble(
+  destination_name = DEST_6,
+  lat  = c(-8.647, -8.519, -8.489, -8.898,  2.683,  1.672),
+  lng  = c(115.131,115.262,119.868,116.299, 98.832,125.056),
+  region = c("Bali","Bali","Flores","Lombok","Sumatra","Sulawesi"),
+  icon   = c("🏄","🌿","🦎","🏖️","🌊","🤿"),
+  desc   = c(
+    "Pusat digital nomad & surf culture Bali",
+    "Wisata budaya & spiritual Bali",
+    "Gerbang Taman Nasional Komodo",
+    "Sirkuit MotoGP & pantai eksotis",
+    "Danau vulkanik terbesar di dunia",
+    "Diving world-class & eco-tourism"
+  )
+)
+
+KEYWORD_MAP <- c(
+  "Labuan Bajo"="Labuan Bajo","Likupang"="Likupang",
+  "Mandalika"="Mandalika Lombok","Danau Toba"="Danau Toba",
+  "Canggu"="Canggu Bali","Ubud"="Ubud Bali"
+)
+
+DEST_PAL <- c(
+  "Canggu Bali"   = "#2980b9","Ubud Bali"        = "#8e44ad",
+  "Labuan Bajo"   = "#d35400","Mandalika Lombok" = "#27ae60",
+  "Danau Toba"    = "#c0392b","Likupang"         = "#16a085"
+)
+
+SENT_COLS    <- c(positive="#27ae60", negative="#e74c3c", neutral="#f39c12")
+CLUSTER_PAL  <- c("#e74c3c","#3498db","#f39c12","#27ae60")
+TOPIC_PAL    <- colorRampPalette(brewer.pal(7,"Set2"))(7)
+TOPIC_LABELS <- c("1"="Wisata Alam & Laut","2"="Wisata Budaya & Danau",
+                  "3"="Kuliner & Resort","4"="Wisata Pantai",
+                  "5"="Diving & Ekosistem","6"="Akomodasi & Itinerary",
+                  "7"="Agrowisata & Fotografi")
+
+DEST_PHOTOS <- c(
+  "Canggu Bali"      = "canggu.jpg",
+  "Ubud Bali"        = "ubud.jpg",
+  "Labuan Bajo"      = "labuan.jpg",
+  "Mandalika Lombok" = "mandalika.jpg",
+  "Danau Toba"       = "toba.jpg",
+  "Likupang"         = "likupang.jpg"
+)
+
+MAPS_LINKS <- c(
+  "Canggu Bali"      = "https://www.google.com/maps/search/?api=1&query=Canggu+Bali",
+  "Ubud Bali"        = "https://www.google.com/maps/search/?api=1&query=Ubud+Bali",
+  "Labuan Bajo"      = "https://www.google.com/maps/search/?api=1&query=Labuan+Bajo",
+  "Mandalika Lombok" = "https://www.google.com/maps/search/?api=1&query=Mandalika+Lombok",
+  "Danau Toba"       = "https://www.google.com/maps/search/?api=1&query=Danau+Toba",
+  "Likupang"         = "https://www.google.com/maps/search/?api=1&query=Likupang+Sulawesi"
+)
+
+BOOKING_LINKS <- list(
+  "Canggu Bali"      = list(traveloka="https://www.traveloka.com/en-id/hotel/indonesia?spec=Canggu",        booking="https://www.booking.com/searchresults.html?ss=Canggu%2C+Bali",   tiket="https://www.tiket.com/hotel?q=Canggu+Bali",       airbnb="https://www.airbnb.com/s/Canggu--Bali--Indonesia/homes"),
+  "Ubud Bali"        = list(traveloka="https://www.traveloka.com/en-id/hotel/indonesia?spec=Ubud",          booking="https://www.booking.com/searchresults.html?ss=Ubud%2C+Bali",     tiket="https://www.tiket.com/hotel?q=Ubud+Bali",         airbnb="https://www.airbnb.com/s/Ubud--Bali--Indonesia/homes"),
+  "Labuan Bajo"      = list(traveloka="https://www.traveloka.com/en-id/hotel/indonesia?spec=Labuan+Bajo",   booking="https://www.booking.com/searchresults.html?ss=Labuan+Bajo",      tiket="https://www.tiket.com/hotel?q=Labuan+Bajo",       airbnb="https://www.airbnb.com/s/Labuan-Bajo--East-Nusa-Tenggara--Indonesia/homes"),
+  "Mandalika Lombok" = list(traveloka="https://www.traveloka.com/en-id/hotel/indonesia?spec=Mandalika",     booking="https://www.booking.com/searchresults.html?ss=Mandalika%2C+Lombok", tiket="https://www.tiket.com/hotel?q=Mandalika+Lombok", airbnb="https://www.airbnb.com/s/Mandalika--West-Nusa-Tenggara--Indonesia/homes"),
+  "Danau Toba"       = list(traveloka="https://www.traveloka.com/en-id/hotel/indonesia?spec=Danau+Toba",    booking="https://www.booking.com/searchresults.html?ss=Lake+Toba",         tiket="https://www.tiket.com/hotel?q=Danau+Toba",        airbnb="https://www.airbnb.com/s/Lake-Toba--North-Sumatra--Indonesia/homes"),
+  "Likupang"         = list(traveloka="https://www.traveloka.com/en-id/hotel/indonesia?spec=Likupang",      booking="https://www.booking.com/searchresults.html?ss=Likupang",         tiket="https://www.tiket.com/hotel?q=Likupang",          airbnb="https://www.airbnb.com/s/Likupang--North-Sulawesi--Indonesia/homes")
+)
+
+DEST_INFO <- list(
+  "Canggu Bali" = list(
+    tagline="Surf, Café & Digital Nomad Paradise", emoji="🏄",
+    best_months="Apr–Okt (musim kering)", budget_est="Rp 400–800 rb/hari",
+    highlights=c("Echo Beach surfing spot","Pasar Canggu seni lokal","Kerobokan food scene","Batu Bolong Temple","Berawa Beach sunset"),
+    hotels=list(list(tier="Luxury",name="The Layar Private Villas",price="Rp 3–8 jt/malam"),
+                list(tier="Mid",name="Katamama / Hotel Tugu",price="Rp 800rb–2 jt/malam"),
+                list(tier="Budget",name="Kos & Hostel Canggu",price="Rp 150–350rb/malam")),
+    transport=c("Scooter sewaan (Rp 80–120rb/hari)","GoJek/Grab tersedia","Blue Bird taxi"),
+    itinerary=list("Hari 1"="Echo Beach surfing → Pererenan café hopping → Sunset di Batu Bolong",
+                   "Hari 2"="Yoga class pagi → Pasar Canggu belanja seni → Berawa Beach",
+                   "Hari 3"="Motor tour ke Seminyak → Spa relaksasi → Malam: Night market"),
+    tips=c("Sewa scooter untuk mobilitas optimal","Reservasi villa min. 1 minggu di peak season","Coba nasi campur lokal di warung pinggir jalan")
+  ),
+  "Ubud Bali" = list(
+    tagline="Budaya, Spiritualitas & Terraced Rice Fields", emoji="🌿",
+    best_months="Apr–Okt (musim kering)", budget_est="Rp 350–700 rb/hari",
+    highlights=c("Tegalalang Rice Terrace","Monkey Forest Sanctuary","Ubud Palace & Puri Saren","Tirta Empul Temple","Campuhan Ridge Walk"),
+    hotels=list(list(tier="Luxury",name="COMO Uma Ubud / Four Seasons",price="Rp 4–15 jt/malam"),
+                list(tier="Mid",name="Alaya Resort / Maya Ubud",price="Rp 800rb–2 jt/malam"),
+                list(tier="Budget",name="Guesthouse area Penestanan",price="Rp 200–450rb/malam")),
+    transport=c("Scooter sewaan (Rp 80–120rb/hari)","Driver lokal (Rp 400–600rb/hari)","Sepeda (flat area saja)"),
+    itinerary=list("Hari 1"="Tegalalang Rice Terrace → Ubud Art Market → Kecak Dance sore hari",
+                   "Hari 2"="Campuhan Ridge Walk → Cooking class → Monkey Forest",
+                   "Hari 3"="Tirta Empul purification → Ubud Museum → Wayang performance malam"),
+    tips=c("Kunjungi Tegalalang sebelum pukul 8 untuk menghindari keramaian","Bawa kain sarung untuk masuk pura","Restoran di Jl. Bisma menawarkan view lembah spektakuler")
+  ),
+  "Labuan Bajo" = list(
+    tagline="Gerbang Komodo & Surga Bawah Laut", emoji="🦎",
+    best_months="Apr–Des (kering, visibilitas diving terbaik)", budget_est="Rp 600rb–1.5 jt/hari",
+    highlights=c("Taman Nasional Komodo & dragon","Pink Beach (pasir merah muda)","Pulau Padar panorama puncak","Manta Point snorkeling","Pulau Rinca wildlife"),
+    hotels=list(list(tier="Luxury",name="Ayana Komodo / Bintang Flores",price="Rp 2–6 jt/malam"),
+                list(tier="Mid",name="Plataran Komodo / Under Sailing",price="Rp 600rb–1.8jt/malam"),
+                list(tier="Budget",name="Guesthouse kota Labuan Bajo",price="Rp 200–450rb/malam")),
+    transport=c("Kapal boat charter (Rp 500rb–3jt/hari)","Ojek motor kota (Rp 20–50rb)","Speedboat ke pulau dari pelabuhan"),
+    itinerary=list("Hari 1"="Tiba → Charter boat ke Pulau Padar (sunrise trek) → Pink Beach snorkeling",
+                   "Hari 2"="Full day TNK: Pulau Komodo + Rinca → komodo dragon trekking",
+                   "Hari 3"="Manta Point diving/snorkeling → Kota LB belanja oleh-oleh"),
+    tips=c("Book paket boat 2–3 hari untuk efisiensi biaya","SIMAKSI tiket masuk TNK wajib dibeli di pelabuhan","Bawa snorkeling gear sendiri untuk hemat")
+  ),
+  "Mandalika Lombok" = list(
+    tagline="MotoGP Circuit, Pantai Eksotis & Budaya Sasak", emoji="🏖️",
+    best_months="Mei–Sep (musim kering, ombak terbaik)", budget_est="Rp 350–750 rb/hari",
+    highlights=c("Sirkuit Internasional Mandalika (MotoGP)","Pantai Kuta Lombok (pasir merica)","Pantai Tanjung Aan","Desa Sade budaya Sasak","Bukit Merese sunset"),
+    hotels=list(list(tier="Luxury",name="The Paramount / Pullman Mandalika",price="Rp 2–5 jt/malam"),
+                list(tier="Mid",name="Novotel Mandalika / Kuta Beach",price="Rp 500rb–1.5jt/malam"),
+                list(tier="Budget",name="Homestay Kuta Lombok",price="Rp 150–350rb/malam")),
+    transport=c("Scooter sewaan (Rp 80–150rb/hari)","Cidomo kereta kuda tradisional","Ojek lokal (Rp 15–40rb)"),
+    itinerary=list("Hari 1"="Pantai Kuta Lombok → Bukit Merese trek → Tanjung Aan snorkeling",
+                   "Hari 2"="Desa Sade (tenun Sasak + adat) → Sirkuit Mandalika tour → Pantai Seger",
+                   "Hari 3"="Surfing Gerupuk → Seafood pasar ikan → Sunset Bukit Merese"),
+    tips=c("Coba kain tenun ikat Sasak sebagai oleh-oleh autentik","Peak season MotoGP harga naik 3x","Air Pantai Kuta jernih, aman snorkeling tanpa pemandu")
+  ),
+  "Danau Toba" = list(
+    tagline="Danau Vulkanik Terbesar di Dunia & Heritage Batak", emoji="🌊",
+    best_months="Jun–Sep (kering), Jan–Feb (tenang)", budget_est="Rp 300–600 rb/hari",
+    highlights=c("Pulau Samosir (pulau di dalam danau)","Desa Tomok makam raja Batak","Sipiso-piso Waterfall","Bukit Holbung panorama 360°","Huta Siallagan desa adat"),
+    hotels=list(list(tier="Luxury",name="Toba Caldera Resort / Niagara Hotel",price="Rp 1–3 jt/malam"),
+                list(tier="Mid",name="Taman Simalem Resort / Toledo Inn",price="Rp 400–900rb/malam"),
+                list(tier="Budget",name="Guesthouse Samosir Tuk Tuk area",price="Rp 120–300rb/malam")),
+    transport=c("Ferry ke Samosir dari Ajibata (Rp 15–25rb)","Scooter di Samosir (Rp 80–120rb/hari)","Rental mobil (Rp 400–600rb/hari)"),
+    itinerary=list("Hari 1"="Ferry ke Samosir → Desa Tomok makam Raja Sidabutar → Sunset di Tuk Tuk",
+                   "Hari 2"="Bukit Holbung (360° view) → Huta Siallagan stone chairs → Danau renang",
+                   "Hari 3"="Sipiso-piso Waterfall → Belanja ulos Batak → Kembali Medan"),
+    tips=c("Kunjungi Sipiso-piso pagi hari sebelum kabut turun","Cicip arsik ikan mas bumbu Batak khas Samosir","Bawa jaket — suhu malam Samosir 17–20°C")
+  ),
+  "Likupang" = list(
+    tagline="Hidden Gem Diving & Eco-Tourism Sulawesi Utara", emoji="🤿",
+    best_months="Okt–Apr (terbaik), hindari Jun–Agu (gelombang)", budget_est="Rp 350–700 rb/hari",
+    highlights=c("Pulau Gangga diving & snorkeling premium","Pantai Paal pasir putih terjaga","Bangka Island coral reef","Taman Wisata Alam Batuputih","Mangrove eco-tour"),
+    hotels=list(list(tier="Luxury",name="Gangga Island Resort & Spa",price="Rp 2–5 jt/malam"),
+                list(tier="Mid",name="Likupang Beach Resort",price="Rp 500rb–1.2jt/malam"),
+                list(tier="Budget",name="Homestay lokal Likupang",price="Rp 150–350rb/malam")),
+    transport=c("Dari Manado: 1.5 jam bus/rental","Speed boat ke pulau (Rp 200–500rb)","Ojek lokal (Rp 20–50rb)"),
+    itinerary=list("Hari 1"="Tiba dari Manado → Pantai Paal snorkeling → Mangrove eco-tour sore",
+                   "Hari 2"="Full day Pulau Gangga diving/snorkeling → Sunset di Gangga Island",
+                   "Hari 3"="Bangka Island coral diving → Taman Wisata Batuputih → Kembali Manado"),
+    tips=c("Likupang paling sepi — ideal untuk wisata low-crowd","Dari Manado bisa kombinasi dengan Bunaken","Bawa uang tunai — ATM terbatas di area Likupang")
+  )
+)
+
+fmt_r <- function(x) ifelse(is.nan(x)|is.na(x)|x==0,"N/A",sprintf("%.2f",x))
+rp    <- function(p) p %>%
+  plotly::config(responsive=TRUE, displayModeBar=FALSE) %>%
+  layout(paper_bgcolor="transparent", plot_bgcolor="transparent",
+         font=list(family="'Inter','Segoe UI',sans-serif",size=11.5,color="#134e4a"),
+         margin=list(t=30,b=50,l=55,r=15))
+
+# ── i18n ─────────────────────────────────────────────────────────────────────
+I18N <- list(
+  id = list(
+    app_title="Smart Tourism ID",
+    menu_home="Beranda", menu_dest="Destinasi", menu_sent="Analisis Sentimen",
+    menu_profil="Profil Wisatawan", menu_forecast="Prediksi Permintaan",
+    menu_rec="Rekomendasi", menu_explorer="Explorer Data", menu_settings="Pengaturan AI",
+    si_mode="Mode Tampilan", si_lang="Bahasa / Language", si_data="Sumber Data",
+    si_method="Metode ML (5)", si_dest="6 Destinasi Prioritas",
+    mode_unset="Belum dipilih", mode_govt="Pemerintah", mode_tour="Wisatawan",
+    landing_title="Smart Tourism Dashboard Indonesia",
+    landing_sub="Pilih mode tampilan sesuai kebutuhan Anda",
+    landing_govt_title="Mode Pemerintah",
+    landing_govt_desc="Analisis data untuk pengambilan kebijakan pariwisata",
+    landing_govt_f1="KPI & Skor Komposit",
+    landing_govt_f2="Prediksi SARIMA 26 Minggu",
+    landing_govt_f3="Peta Distribusi Destinasi",
+    landing_govt_f4="Rekomendasi Kebijakan",
+    landing_tour_title="Mode Wisatawan",
+    landing_tour_desc="Panduan perjalanan cerdas berbasis data ML",
+    landing_tour_f1="Info Lengkap 6 Destinasi",
+    landing_tour_f2="AI Travel Advisor (Gemini)",
+    landing_tour_f3="Rekomendasi Hotel & Budget",
+    landing_tour_f4="Itinerary 3 Hari Siap Pakai",
+    landing_hint="Anda dapat beralih mode kapan saja melalui sidebar",
+    box_gallery="Galeri Foto 6 Destinasi Prioritas",
+    box_map="Peta 6 Destinasi Prioritas Indonesia",
+    box_rank="Ranking Destinasi (Skor Komposit)",
+    box_summary="Ringkasan Performa per Destinasi",
+    box_pipeline="Pipeline ML 5 Metode",
+    box_ai_overview="AI Insight — Ringkasan Cerdas (Gemini)",
+    btn_ai_gen="Generate AI Insight",
+    btn_ai_travel="Generate AI Travel Tips",
+    btn_ai_dest="Generate Panduan AI",
+    btn_save="Simpan & Test API",
+    btn_download="Unduh CSV",
+    vb_reviews="Total Ulasan GMaps", vb_acc="SVM Accuracy",
+    vb_clusters="Tipe Wisatawan", vb_dests="Destinasi Prioritas",
+    sec_highlights="Highlights Utama", sec_transport="Transportasi",
+    sec_hotels="Pilihan Akomodasi", sec_itin="Itinerary 3 Hari",
+    sec_tips="Tips Wisatawan", sec_ai_guide="AI Travel Guide — Gemini",
+    menu_home_tour="Jelajahi", menu_rec_tour="Rencanakan", menu_settings_tour="AI Travel Guide"
+  ),
+  en = list(
+    app_title="Smart Tourism ID",
+    menu_home="Home", menu_dest="Destinations", menu_sent="Sentiment Analysis",
+    menu_profil="Tourist Profile", menu_forecast="Demand Forecast",
+    menu_rec="Recommendations", menu_explorer="Data Explorer", menu_settings="AI Settings",
+    si_mode="View Mode", si_lang="Bahasa / Language", si_data="Data Sources",
+    si_method="ML Methods (5)", si_dest="6 Priority Destinations",
+    mode_unset="Not selected", mode_govt="Government", mode_tour="Tourist",
+    landing_title="Smart Tourism Dashboard Indonesia",
+    landing_sub="Choose your preferred view mode",
+    landing_govt_title="Government Mode",
+    landing_govt_desc="Data analytics for tourism policy decisions",
+    landing_govt_f1="KPI & Composite Score",
+    landing_govt_f2="SARIMA 26-Week Forecast",
+    landing_govt_f3="Destination Distribution Map",
+    landing_govt_f4="Policy Recommendations",
+    landing_tour_title="Tourist Mode",
+    landing_tour_desc="Smart travel guide powered by ML data",
+    landing_tour_f1="Complete Info on 6 Destinations",
+    landing_tour_f2="AI Travel Advisor (Gemini)",
+    landing_tour_f3="Hotel & Budget Recommendations",
+    landing_tour_f4="Ready-to-Go 3-Day Itinerary",
+    landing_hint="You can switch modes anytime from the sidebar",
+    box_gallery="Photo Gallery — 6 Priority Destinations",
+    box_map="Map of 6 Priority Destinations",
+    box_rank="Destination Ranking (Composite Score)",
+    box_summary="Performance Summary by Destination",
+    box_pipeline="ML Pipeline — 5 Methods",
+    box_ai_overview="AI Insight — Smart Summary (Gemini)",
+    btn_ai_gen="Generate AI Insight",
+    btn_ai_travel="Generate AI Travel Tips",
+    btn_ai_dest="Generate AI Guide",
+    btn_save="Save & Test API",
+    btn_download="Download CSV",
+    vb_reviews="Total GMaps Reviews", vb_acc="SVM Accuracy",
+    vb_clusters="Tourist Types", vb_dests="Priority Destinations",
+    sec_highlights="Top Highlights", sec_transport="Transportation",
+    sec_hotels="Accommodation Options", sec_itin="3-Day Itinerary",
+    sec_tips="Traveler Tips", sec_ai_guide="AI Travel Guide — Gemini",
+    menu_home_tour="Discover", menu_rec_tour="Plan Trip", menu_settings_tour="AI Travel Guide"
+  )
+)
+
+tr <- function(key, lang="id") {
+  v <- I18N[[lang]][[key]]
+  if (is.null(v)) v <- I18N[["id"]][[key]]
+  if (is.null(v)) key else v
+}
+
+# ── Gemini AI ─────────────────────────────────────────────────────────────────
+call_gemini <- function(prompt, api_key) {
+  if (is.null(api_key) || nchar(trimws(api_key)) == 0) return(NULL)
+  key <- trimws(api_key)
+  models <- c("gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-001")
+  for (mdl in models) {
+    result <- tryCatch({
+      url  <- paste0("https://generativelanguage.googleapis.com/v1beta/models/",
+                     mdl, ":generateContent?key=", key)
+      body <- jsonlite::toJSON(
+        list(contents=list(list(parts=list(list(text=prompt))))), auto_unbox=TRUE)
+      resp <- httr::POST(url, body=body, httr::content_type_json(), httr::timeout(30))
+      sc   <- httr::status_code(resp)
+      if (sc == 200) {
+        r   <- jsonlite::parse_json(httr::content(resp, "text", encoding="UTF-8"))
+        txt <- tryCatch(r$candidates[[1]]$content$parts[[1]]$text, error=function(e) NULL)
+        list(ok=!is.null(txt), text=txt)
+      } else if (sc == 404) {
+        list(ok=FALSE, text=NULL)  # try next model
+      } else {
+        err <- httr::content(resp, "text", encoding="UTF-8")
+        list(ok=FALSE, text=NULL, err=paste("HTTP", sc, "-", err))
+      }
+    }, error=function(e) list(ok=FALSE, text=NULL, err=conditionMessage(e)))
+    if (isTRUE(result$ok)) return(result$text)
+    if (!is.null(result$err)) return(NULL)
+  }
+  NULL
+}
+
+call_gemini_debug <- function(prompt, api_key) {
+  if (is.null(api_key) || nchar(trimws(api_key)) == 0)
+    return(list(ok=FALSE, msg="API key kosong."))
+  key <- trimws(api_key)
+  for (mdl in c("gemini-2.5-flash", "gemini-2.0-flash", "gemini-2.0-flash-001")) {
+    url  <- paste0("https://generativelanguage.googleapis.com/v1beta/models/",
+                   mdl, ":generateContent?key=", key)
+    body <- jsonlite::toJSON(
+      list(contents=list(list(parts=list(list(text=prompt))))), auto_unbox=TRUE)
+    resp <- tryCatch(
+      httr::POST(url, body=body, httr::content_type_json(), httr::timeout(30)),
+      error=function(e) return(list(ok=FALSE, msg=conditionMessage(e)))
+    )
+    if (is.list(resp) && !is.null(resp$ok)) return(resp)
+    sc <- httr::status_code(resp)
+    if (sc == 200) {
+      r   <- jsonlite::parse_json(httr::content(resp, "text", encoding="UTF-8"))
+      txt <- tryCatch(r$candidates[[1]]$content$parts[[1]]$text, error=function(e) "OK")
+      return(list(ok=TRUE, msg=paste("OK via", mdl), text=txt))
+    }
+    if (sc != 404) {
+      err <- httr::content(resp, "text", encoding="UTF-8")
+      return(list(ok=FALSE, msg=paste("HTTP", sc, "via", mdl, ":",
+                                      substr(err, 1, 200))))
+    }
+  }
+  list(ok=FALSE, msg="Semua model tidak tersedia (404).")
+}
+
+# =============================================================================
+# CSS — Tropical Indonesia Palette
+# Primary: Deep Teal | Accent: Coral | Success: Emerald | Info: Violet | Warning: Sunset Gold
+# =============================================================================
+CSS <- "
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root{
+  --teal-900:#042f2e;--teal-800:#134e4a;--teal-700:#115e59;--teal-600:#0f766e;--teal-500:#14b8a6;--teal-400:#2dd4bf;--teal-300:#5eead4;
+  --coral-600:#e11d48;--coral-500:#f43f5e;--coral-400:#fb7185;--coral-300:#fda4af;
+  --emerald-600:#059669;--emerald-500:#10b981;--emerald-400:#34d399;
+  --violet-600:#7c3aed;--violet-500:#8b5cf6;--violet-400:#a78bfa;
+  --amber-600:#d97706;--amber-500:#f59e0b;--amber-400:#fbbf24;
+  --sunset:linear-gradient(90deg,#0f766e 0%,#14b8a6 35%,#fb7185 100%);
+  --tropical:linear-gradient(135deg,#0f766e,#14b8a6,#34d399);
+  --reef:linear-gradient(135deg,#0891b2,#06b6d4,#22d3ee);
+}
+*{font-family:'Inter','Segoe UI',Arial,sans-serif!important;box-sizing:border-box}
+.main-sidebar,.left-side{background:linear-gradient(175deg,#042f2e 0%,#0f3a36 50%,#134e4a 100%)!important;box-shadow:4px 0 22px rgba(4,47,46,.5)!important}
+.logo{background:#042f2e!important;border-bottom:1px solid rgba(94,234,212,.08)!important}
+.main-header .logo{color:#a7f3d0!important;font-weight:800!important;font-size:14.5px!important;letter-spacing:.4px!important}
+.main-header .navbar{background:var(--sunset)!important;box-shadow:0 3px 18px rgba(244,63,94,.35)!important}
+.main-header .navbar .sidebar-toggle{color:#fff!important}
+.main-header .navbar .sidebar-toggle:hover{background:rgba(255,255,255,.18)!important}
+.sidebar-menu>li>a{color:#a7d4ce!important;font-size:12.5px!important;font-weight:500!important;padding:10px 16px!important;margin:2px 8px!important;border-radius:11px!important;border-left:3px solid transparent!important;transition:all .25s!important}
+.sidebar-menu>li>a:hover{background:rgba(20,184,166,.22)!important;color:#5eead4!important;border-left-color:#14b8a6!important;transform:translateX(2px)}
+.sidebar-menu>li.active>a{background:linear-gradient(90deg,rgba(20,184,166,.38),rgba(20,184,166,.04))!important;color:#fff!important;border-left-color:#2dd4bf!important;box-shadow:inset 0 0 18px rgba(20,184,166,.15)!important}
+.sidebar-menu>li>a .fa{color:#5eead4!important;width:22px!important;text-align:center!important;margin-right:9px!important;font-size:13px!important}
+.sidebar-menu>li.active>a .fa{color:#a7f3d0!important;text-shadow:0 0 8px rgba(94,234,212,.5)}
+body,.content-wrapper,.right-side{background:linear-gradient(180deg,#f0fdfa 0%,#ecfeff 100%)!important}
+.content{padding:14px 16px!important}
+.small-box{border-radius:18px!important;overflow:hidden!important;box-shadow:0 6px 22px rgba(15,118,110,.13)!important;transition:transform .25s,box-shadow .25s!important;border:none!important}
+.small-box:hover{transform:translateY(-5px)!important;box-shadow:0 14px 32px rgba(15,118,110,.22)!important}
+.small-box h3{font-size:1.95rem!important;font-weight:800!important}
+.small-box p{font-size:12px!important;font-weight:600!important;letter-spacing:.3px}
+.small-box>.icon-large{font-size:64px!important;opacity:.25!important}
+.small-box.bg-blue{background:linear-gradient(135deg,#0891b2,#06b6d4)!important}
+.small-box.bg-aqua{background:linear-gradient(135deg,#0f766e,#14b8a6)!important}
+.small-box.bg-green{background:linear-gradient(135deg,#059669,#10b981)!important}
+.small-box.bg-purple{background:linear-gradient(135deg,#7c3aed,#8b5cf6)!important}
+.small-box.bg-yellow{background:linear-gradient(135deg,#d97706,#f59e0b)!important;color:#fff!important}
+.small-box.bg-yellow h3,.small-box.bg-yellow p{color:#fff!important}
+.small-box.bg-red{background:linear-gradient(135deg,#e11d48,#f43f5e)!important}
+.small-box.bg-orange{background:linear-gradient(135deg,#ea580c,#fb923c)!important}
+.box{border-radius:18px!important;border:none!important;background:#fff!important;box-shadow:0 3px 16px rgba(15,118,110,.08)!important;margin-bottom:16px!important;transition:box-shadow .25s,transform .25s!important;overflow:hidden}
+.box:hover{box-shadow:0 8px 26px rgba(15,118,110,.14)!important}
+.box-header{background:transparent!important;padding:13px 18px!important;border-bottom:1px solid #e6fffa!important}
+.box-title{font-size:13px!important;font-weight:700!important;color:#134e4a!important;letter-spacing:.2px}
+.box-title .fa{margin-right:8px!important;font-size:13.5px!important}
+.box-body{padding:13px 16px!important}
+.box.box-primary{border-top:4px solid #0f766e!important}.box.box-primary .box-title .fa{color:#0f766e!important}
+.box.box-success{border-top:4px solid #10b981!important}.box.box-success .box-title .fa{color:#10b981!important}
+.box.box-warning{border-top:4px solid #f59e0b!important}.box.box-warning .box-title .fa{color:#d97706!important}
+.box.box-info{border-top:4px solid #8b5cf6!important}.box.box-info .box-title .fa{color:#8b5cf6!important}
+.box.box-danger{border-top:4px solid #f43f5e!important}.box.box-danger .box-title .fa{color:#e11d48!important}
+.si{padding:13px 14px;color:#7eb8b1!important;font-size:11px!important;line-height:1.85!important;border-top:1px solid rgba(94,234,212,.08)!important}
+.si strong{display:block;color:#5eead4!important;font-size:9px!important;letter-spacing:1.3px!important;text-transform:uppercase!important;margin-bottom:4px!important}
+.badge-ml{display:inline-block;background:linear-gradient(90deg,rgba(20,184,166,.25),rgba(94,234,212,.15));color:#5eead4;font-size:9px;font-weight:800;padding:3px 10px;border-radius:20px;margin:2px 2px 0 0;letter-spacing:.6px;border:1px solid rgba(20,184,166,.3)}
+.ai-panel{background:linear-gradient(135deg,#ecfeff,#fef3f2);border:1px solid #ccfbf1;border-radius:14px;padding:14px 16px;margin-top:12px}
+.ai-panel .ai-header{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:800;color:#0f766e;letter-spacing:.3px}
+.ai-panel .ai-body{font-size:12.5px;color:#1f2937;line-height:1.75}
+.ai-chat-input{background:#fff;border:1px solid #ccfbf1;border-radius:10px;padding:9px 12px;font-size:12.5px;width:100%;margin-top:8px;outline:none;resize:none}
+.ai-chat-input:focus{border-color:#14b8a6;box-shadow:0 0 0 3px rgba(20,184,166,.15)}
+.ai-send-btn{background:var(--tropical);color:#fff;border:none;border-radius:9px;padding:8px 17px;font-size:12px;font-weight:700;cursor:pointer;margin-top:6px;transition:all .25s;box-shadow:0 3px 10px rgba(15,118,110,.25)}
+.ai-send-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(15,118,110,.35)}
+.ai-response{background:#fff;border:1px solid #ccfbf1;border-radius:10px;padding:11px 14px;margin-top:8px;font-size:12.5px;color:#1f2937;line-height:1.75;max-height:250px;overflow-y:auto}
+.dest-card{background:linear-gradient(135deg,#ecfeff,#fef3f2);border:1px solid #a7f3d0;border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:transform .2s}
+.dest-card:hover{transform:translateY(-2px)}
+.dest-card h4{font-size:14px;font-weight:800;color:#134e4a;margin:0 0 6px}
+.dest-card p{font-size:12px;color:#374151;margin:3px 0;line-height:1.6}
+.dest-score{display:inline-block;background:var(--tropical);color:#fff;font-size:11px;font-weight:800;padding:3px 12px;border-radius:20px;margin-top:6px;letter-spacing:.3px}
+.cluster-badge{display:inline-block;font-size:11px;font-weight:800;padding:4px 13px;border-radius:20px;margin:3px 3px 0 0;letter-spacing:.3px}
+table.dataTable thead th{background:linear-gradient(180deg,#f0fdfa,#ccfbf1)!important;color:#0f766e!important;font-weight:700!important;font-size:11px!important;letter-spacing:.7px!important;text-transform:uppercase!important;border-bottom:2px solid #14b8a6!important;padding:11px 14px!important}
+table.dataTable tbody tr:hover td{background:#ecfeff!important}
+table.dataTable tbody td{font-size:12.5px!important;color:#1f2937!important;padding:9px 14px!important}
+.form-control,.selectize-input{border-radius:10px!important;border:1.5px solid #ccfbf1!important;font-size:12.5px!important;transition:all .2s}
+.form-control:focus,.selectize-input.focus{border-color:#14b8a6!important;box-shadow:0 0 0 3px rgba(20,184,166,.15)!important}
+.leaflet-container{border-radius:14px!important;box-shadow:inset 0 0 0 2px rgba(20,184,166,.15)}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#14b8a6,#0f766e);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#0f766e,#134e4a)}
+hr{border-color:#ccfbf1!important;margin:10px 0!important}
+.sl{font-size:10px!important;color:#0f766e!important;font-weight:800!important;letter-spacing:.9px!important;text-transform:uppercase!important;margin:8px 0 4px!important}
+.tag-pill{display:inline-block;padding:3px 11px;border-radius:20px;font-size:11px;font-weight:700;margin:2px}
+.thinking{color:#14b8a6;font-style:italic;font-size:12px}
+.photo-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.photo-card{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 5px 18px rgba(15,118,110,.18);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.photo-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 14px 32px rgba(15,118,110,.28)}
+.photo-card img{width:100%;height:140px;object-fit:cover;display:block;transition:transform .4s}
+.photo-card:hover img{transform:scale(1.08)}
+.photo-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(4,47,46,.85));padding:10px 13px;color:#fff}
+.photo-title{font-size:12.5px;font-weight:800;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.photo-subtitle{font-size:10.5px;opacity:.92;color:#a7f3d0}
+.maps-link{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff!important;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:20px;text-decoration:none!important;margin:5px 2px 0;transition:all .25s;box-shadow:0 2px 8px rgba(15,118,110,.3)}
+.maps-link:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(15,118,110,.45)}
+.booking-btns{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.bk-btn{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px;text-decoration:none!important;transition:all .25s;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.bk-btn:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(0,0,0,.2)}
+.bk-btn.tvk{background:linear-gradient(90deg,#0064d2,#0078e7);color:#fff!important}
+.bk-btn.bkc{background:linear-gradient(90deg,#003580,#1e4e9c);color:#fff!important}
+.bk-btn.tkt{background:linear-gradient(90deg,#e82529,#fc4448);color:#fff!important}
+.bk-btn.abn{background:linear-gradient(90deg,#ff5a5f,#ff7a7f);color:#fff!important}
+.ai-insight-box{background:linear-gradient(135deg,#ecfeff 0%,#fdf4ff 100%);border:1px solid #ccfbf1;border-radius:14px;padding:15px 17px;margin-top:8px;box-shadow:0 2px 12px rgba(20,184,166,.08)}
+.ai-insight-text{font-size:12.5px;color:#1f2937;line-height:1.85;white-space:pre-wrap}
+.ai-btn{background:linear-gradient(90deg,#0f766e,#14b8a6,#8b5cf6);background-size:200% 100%;color:#fff!important;border:none;border-radius:10px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer;transition:all .35s;letter-spacing:.3px;box-shadow:0 3px 12px rgba(20,184,166,.3)}
+.ai-btn:hover{background-position:100% 0;transform:translateY(-1px);box-shadow:0 6px 18px rgba(139,92,246,.4)}
+.landing-overlay{position:fixed;inset:0;background:rgba(4,47,46,.88);z-index:9999;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.landing-box{background:#fff;border-radius:22px;padding:38px 42px;max-width:820px;width:95%;box-shadow:0 28px 70px rgba(4,47,46,.45);border:1px solid #ccfbf1}
+.landing-title{text-align:center;font-size:24px;font-weight:800;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px;letter-spacing:.3px}
+.landing-sub{text-align:center;font-size:13px;color:#4b5563;margin-bottom:28px;font-weight:500}
+.landing-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.landing-card{border-radius:16px;padding:26px 22px;cursor:pointer;transition:all .3s;border:2px solid transparent;text-align:center;position:relative;overflow:hidden}
+.landing-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent);opacity:0;transition:opacity .3s}
+.landing-card:hover::before{opacity:1}
+.landing-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(0,0,0,.2)}
+.landing-card.govt{background:linear-gradient(135deg,#1e1b4b,#4338ca,#6366f1);color:#fff}
+.landing-card.govt:hover{border-color:#a78bfa}
+.landing-card.tour{background:linear-gradient(135deg,#0f766e,#14b8a6,#34d399);color:#fff}
+.landing-card.tour:hover{border-color:#fda4af}
+.landing-card .lc-icon{font-size:52px;margin-bottom:14px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+.landing-card .lc-title{font-size:18px;font-weight:800;margin-bottom:8px;letter-spacing:.3px}
+.landing-card .lc-desc{font-size:12px;opacity:.92;line-height:1.7}
+.landing-card .lc-features{margin-top:14px;font-size:11.5px;opacity:.9;line-height:2;text-align:left;padding:10px 14px;background:rgba(0,0,0,.18);border-radius:10px}
+.mode-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer;transition:all .25s;letter-spacing:.3px}
+.mode-badge.govt{background:linear-gradient(90deg,rgba(99,102,241,.3),rgba(139,92,246,.3));color:#c4b5fd;border:1px solid rgba(167,139,250,.45)}
+.mode-badge.tour{background:linear-gradient(90deg,rgba(20,184,166,.3),rgba(52,211,153,.3));color:#5eead4;border:1px solid rgba(94,234,212,.45)}
+.mode-badge:hover{opacity:.85;transform:translateY(-1px)}
+.lang-btn{background:rgba(255,255,255,.08);color:#a7d4ce!important;border:1px solid rgba(94,234,212,.18);border-radius:9px;padding:5px 13px;font-size:11px;font-weight:700;cursor:pointer;transition:all .25s;margin:4px 6px 0 0;letter-spacing:.3px}
+.lang-btn:hover{background:rgba(20,184,166,.18);color:#5eead4!important}
+.lang-btn.active{background:linear-gradient(90deg,rgba(20,184,166,.4),rgba(94,234,212,.25))!important;color:#a7f3d0!important;border-color:#14b8a6!important;box-shadow:0 0 12px rgba(20,184,166,.3)}
+.dest-hero{position:relative;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 6px 22px rgba(15,118,110,.18)}
+.dest-hero img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .4s}
+.dest-hero:hover img{transform:scale(1.04)}
+.dest-hero-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(4,47,46,.88));padding:20px 22px}
+.dest-hero-title{font-size:23px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.dest-hero-tag{font-size:13px;color:#a7f3d0;margin-top:4px;font-weight:500}
+.dest-sec-title{font-size:12px;font-weight:800;color:#0f766e;letter-spacing:.9px;text-transform:uppercase;margin:14px 0 9px;padding-bottom:5px;border-bottom:2px solid #ccfbf1;display:flex;align-items:center;gap:6px}
+.dest-highlight-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.dest-highlight-item{background:linear-gradient(135deg,#ecfeff,#f0fdfa);border:1px solid #ccfbf1;border-radius:9px;padding:8px 12px;font-size:12px;color:#134e4a;display:flex;align-items:center;gap:6px;font-weight:500;transition:all .2s}
+.dest-highlight-item:hover{background:linear-gradient(135deg,#ccfbf1,#a7f3d0);transform:translateX(2px)}
+.dest-hotel-row{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:10px;margin-bottom:7px;font-size:12px;transition:all .2s}
+.dest-hotel-row:hover{transform:translateX(3px)}
+.dest-hotel-row.lux{background:linear-gradient(90deg,#fef3c7,#fde68a);border-left:3px solid #f59e0b}
+.dest-hotel-row.mid{background:linear-gradient(90deg,#d1fae5,#a7f3d0);border-left:3px solid #10b981}
+.dest-hotel-row.bgt{background:linear-gradient(90deg,#cffafe,#a5f3fc);border-left:3px solid #06b6d4}
+.dest-itin-day{border-left:4px solid #14b8a6;padding:9px 15px;margin-bottom:9px;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#ecfeff,#fff);font-size:12px;color:#1f2937;line-height:1.7;transition:all .2s}
+.dest-itin-day:hover{border-left-color:#0f766e;transform:translateX(2px)}
+.dest-itin-label{font-size:11px;font-weight:800;color:#0f766e;margin-bottom:3px;letter-spacing:.5px;text-transform:uppercase}
+.dest-tip-item{display:flex;gap:8px;padding:8px 0;font-size:12px;color:#374151;border-bottom:1px solid #ecfeff;line-height:1.6}
+.data-status-row{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:10px;margin-bottom:6px;background:linear-gradient(90deg,#f0fdfa,#fff);font-size:12px;border-left:3px solid #ccfbf1;transition:all .2s}
+.data-status-row:hover{border-left-color:#14b8a6;background:linear-gradient(90deg,#ccfbf1,#fff)}
+.data-status-ok{color:#059669;font-weight:800}
+.data-status-missing{color:#e11d48;font-weight:800}
+.dest-tab-btn{background:#fff!important;color:#0f766e!important;border:1.5px solid #ccfbf1!important;transition:all .25s!important}
+.dest-tab-btn:hover{background:linear-gradient(90deg,#ccfbf1,#a7f3d0)!important;transform:translateY(-2px)!important;box-shadow:0 5px 14px rgba(20,184,166,.2)!important}
+.dest-tab-btn.active-dest{background:var(--tropical)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 14px rgba(15,118,110,.35)!important}
+.btn-success{background:linear-gradient(90deg,#059669,#10b981)!important;border:none!important;color:#fff!important;border-radius:10px!important;font-weight:700!important;box-shadow:0 3px 10px rgba(16,185,129,.3)!important;transition:all .25s!important}
+.btn-success:hover{transform:translateY(-1px)!important;box-shadow:0 6px 16px rgba(16,185,129,.45)!important}
+.skin-blue .main-header .navbar .nav>li>a:hover,
+.skin-blue .main-header .navbar .nav>.active>a{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.shiny-notification{background:linear-gradient(135deg,#0f766e,#14b8a6)!important;color:#fff!important;border-radius:12px!important;border:none!important;box-shadow:0 8px 24px rgba(15,118,110,.4)!important}
+
+/* ── TOURIST MODE ──────────────────────────────────────────────────────────── */
+.tour-hero-banner{background:linear-gradient(135deg,#042f2e 0%,#0f766e 50%,#14b8a6 100%);border-radius:20px;padding:28px 32px;margin-bottom:18px;position:relative;overflow:hidden;}
+.tour-hero-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(20,184,166,.18),transparent 65%);pointer-events:none;}
+.tour-hero-title{font-size:24px;font-weight:800;color:#fff;letter-spacing:.3px;margin-bottom:6px;text-shadow:0 2px 8px rgba(0,0,0,.25);}
+.tour-hero-sub{font-size:13px;color:#a7f3d0;font-weight:500;line-height:1.6;margin-bottom:4px;}
+.tour-hero-hint{font-size:11px;color:rgba(167,243,208,.7);margin-top:14px;font-style:italic;}
+.tour-type-label{font-size:11px;font-weight:700;color:#a7f3d0;letter-spacing:.8px;text-transform:uppercase;margin:16px 0 8px;}
+.tour-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.tour-type-card{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .25s;color:#fff;user-select:none;}
+.tour-type-card:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);transform:translateY(-2px);}
+.tour-type-card.active{background:rgba(255,255,255,.3);border-color:#a7f3d0;box-shadow:0 0 0 3px rgba(167,243,208,.25);}
+.tt-icon{font-size:24px;margin-bottom:5px;}
+.tt-label{font-size:10.5px;font-weight:700;letter-spacing:.2px;}
+
+.tour-dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.tour-dest-card{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(15,118,110,.1);cursor:pointer;transition:all .3s;border:2px solid transparent;}
+.tour-dest-card:hover{transform:translateY(-7px);box-shadow:0 16px 36px rgba(15,118,110,.22);border-color:#2dd4bf;}
+.tour-dest-card.matched{border-color:#2dd4bf;box-shadow:0 4px 22px rgba(20,184,166,.28);}
+.tour-dest-card.dimmed{opacity:.45;transform:none!important;box-shadow:0 2px 8px rgba(15,118,110,.06)!important;}
+.tour-dest-card img{width:100%;height:155px;object-fit:cover;display:block;transition:transform .4s;}
+.tour-dest-card:hover img{transform:scale(1.07);}
+.tdc-body{padding:13px 14px;}
+.tdc-name{font-size:14px;font-weight:800;color:#134e4a;margin-bottom:2px;}
+.tdc-tag{font-size:11px;color:#0f766e;font-style:italic;margin-bottom:9px;line-height:1.4;}
+.tdc-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.tour-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+.tour-badge.score{background:#0f766e;color:#fff;}
+.tour-badge.vibe{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;}
+.tour-badge.match{background:#ede9fe;color:#4c1d95;border:1px solid #c4b5fd;}
+.tdc-actions{display:flex;gap:7px;}
+.tour-action-btn{flex:1;text-align:center;padding:7px 5px;border-radius:9px;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none!important;display:block;}
+.tour-action-btn.explore{background:linear-gradient(90deg,#0f766e,#14b8a6);color:#fff!important;}
+.tour-action-btn.explore:hover{opacity:.88;transform:translateY(-1px);}
+.tour-action-btn.book{background:linear-gradient(90deg,#0064d2,#0083ff);color:#fff!important;}
+.tour-action-btn.book:hover{opacity:.88;transform:translateY(-1px);}
+
+.tour-vibe-section{background:linear-gradient(135deg,#ecfeff,#fafffe);border:1px solid #a5f3fc;border-radius:12px;padding:13px 15px;margin-top:4px;}
+.tour-vibe-headline{font-size:13px;font-weight:800;color:#0e7490;margin-bottom:10px;}
+.tour-vibe-row{display:flex;align-items:center;gap:8px;margin:5px 0;}
+.tour-vibe-lbl{font-size:11.5px;color:#374151;width:62px;flex-shrink:0;font-weight:500;}
+.tour-vibe-track{flex:1;height:9px;background:#e5e7eb;border-radius:5px;overflow:hidden;}
+.tour-vibe-fill{height:100%;border-radius:5px;transition:width .6s ease;}
+.tour-vibe-pos{background:linear-gradient(90deg,#10b981,#34d399);}
+.tour-vibe-neu{background:linear-gradient(90deg,#f59e0b,#fbbf24);}
+.tour-vibe-neg{background:linear-gradient(90deg,#ef4444,#f87171);}
+.tour-vibe-pct{font-size:11.5px;font-weight:700;width:36px;text-align:right;color:#374151;}
+
+.tour-topic-wrap{margin-top:10px;}
+.tour-topic-tag{display:inline-flex;align-items:center;gap:4px;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;margin:3px 3px 0 0;white-space:nowrap;}
+
+.tour-quote-section{background:#fff;border:1px solid #ccfbf1;border-radius:14px;padding:14px 16px;}
+.tour-quote-title{font-size:12px;font-weight:800;color:#0f766e;letter-spacing:.7px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.tour-review-card{background:linear-gradient(135deg,#f0fdfa,#fafffe);border:1px solid #ccfbf1;border-radius:10px;padding:11px 13px 11px 18px;margin-bottom:8px;position:relative;}
+.tour-review-card::before{content:'\"';font-size:32px;line-height:1;color:#14b8a6;opacity:.22;position:absolute;top:6px;left:7px;font-family:Georgia,serif;}
+.tour-review-text{font-size:12px;color:#1f2937;line-height:1.75;font-style:italic;}
+.tour-review-meta{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.tour-star{color:#f59e0b;font-size:11px;font-weight:700;}
+.tour-review-src{font-size:10px;color:#9ca3af;}
+
+/* ── DESIGN SYSTEM OVERHAUL ─────────────────────────────────────────────────── */
+body,.content-wrapper,.right-side{background:#f5f7fa!important}
+.box{background:#fff!important;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04)!important;border-radius:16px!important;border:1px solid #f0f2f5!important;margin-bottom:14px!important;transition:box-shadow .2s!important}
+.box:hover{box-shadow:0 4px 20px rgba(0,0,0,.09)!important;transform:none!important}
+.box-header{background:#fff!important;border-bottom:1px solid #f0f2f5!important;border-radius:16px 16px 0 0!important}
+.box-title{font-size:13px!important;font-weight:700!important;color:#111827!important}
+.box-body{padding:14px 16px!important}
+.small-box{border-radius:14px!important}
+.content{padding:14px!important}
+
+/* ── KPI CARD — big number style ─────────────────────────────────────────────  */
+.kpi-card{background:#fff;border-radius:16px;padding:20px 22px;border:1px solid #f0f2f5;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:box-shadow .25s,transform .25s;position:relative;overflow:hidden;animation:kpiIn .5s ease forwards;opacity:0}
+.kpi-card:hover{box-shadow:0 6px 22px rgba(0,0,0,.1);transform:translateY(-2px)}
+.kpi-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 16px 16px}
+.kpi-card.c-teal::after{background:linear-gradient(90deg,#0f766e,#14b8a6)}
+.kpi-card.c-coral::after{background:linear-gradient(90deg,#e11d48,#f43f5e)}
+.kpi-card.c-violet::after{background:linear-gradient(90deg,#7c3aed,#8b5cf6)}
+.kpi-card.c-amber::after{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.kpi-card.c-green::after{background:linear-gradient(90deg,#059669,#10b981)}
+.kpi-icon{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.kpi-icon.c-teal{background:#f0fdf4}.kpi-icon.c-coral{background:#fff1f2}.kpi-icon.c-violet{background:#f5f3ff}.kpi-icon.c-amber{background:#fffbeb}.kpi-icon.c-green{background:#f0fdf4}
+.kpi-lbl{font-size:10px;font-weight:700;color:#9ca3af;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:8px}
+.kpi-val{font-size:28px;font-weight:800;color:#111827;line-height:1.1;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.kpi-sub1{font-size:11.5px;color:#6b7280;margin-bottom:3px}
+.kpi-sub2{font-size:11.5px;color:#0f766e;font-weight:600;cursor:default}
+.kpi-grid{display:grid;gap:14px;margin-bottom:14px}
+.kpi-grid-3{grid-template-columns:repeat(3,1fr)}
+.kpi-grid-4{grid-template-columns:repeat(4,1fr)}
+@keyframes kpiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.kpi-card:nth-child(1){animation-delay:.05s}.kpi-card:nth-child(2){animation-delay:.12s}.kpi-card:nth-child(3){animation-delay:.19s}.kpi-card:nth-child(4){animation-delay:.26s}
+
+/* ── GREETING SECTION ───────────────────────────────────────────────────────── */
+.dash-greeting{padding:4px 0 18px}
+.dash-greeting-title{font-size:22px;font-weight:800;color:#111827;letter-spacing:-.3px}
+.dash-greeting-sub{font-size:13px;color:#6b7280;margin-top:5px;line-height:1.6}
+.dash-greeting-badge{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;color:#065f46;border:1px solid #bbf7d0;border-radius:20px;padding:4px 12px;font-size:11px;font-weight:700;margin-top:8px}
+
+/* ── TOURIST 2-COL DESTINATION CARDS ────────────────────────────────────────── */
+.tour-dest-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tdl-card{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);cursor:pointer;transition:all .3s;border:1.5px solid transparent}
+.tdl-card:hover{transform:translateY(-5px);box-shadow:0 10px 28px rgba(0,0,0,.12);border-color:#14b8a6}
+.tdl-card.matched{border-color:#14b8a6;box-shadow:0 4px 20px rgba(20,184,166,.2)}
+.tdl-card.dimmed{opacity:.38;transform:none!important;box-shadow:none!important}
+.tdl-card img{width:100%;height:170px;object-fit:cover;display:block;transition:transform .4s}
+.tdl-card:hover img{transform:scale(1.05)}
+.tdl-body{padding:14px 16px}
+.tdl-name{font-size:15px;font-weight:800;color:#111827;margin-bottom:2px}
+.tdl-tag{font-size:11.5px;color:#6b7280;margin-bottom:9px;font-style:italic;line-height:1.4}
+.tdl-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.tdl-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700}
+.tdl-badge.sc{background:#0f766e;color:#fff}
+.tdl-badge.pct{background:#f0fdf4;color:#065f46;border:1px solid #bbf7d0}
+.tdl-badge.tp{background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe}
+.tdl-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tdl-btn{text-align:center;padding:8px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none!important;transition:all .2s;display:block}
+.tdl-btn.ex{background:#0f766e;color:#fff!important}
+.tdl-btn.ex:hover{background:#0d6660;transform:translateY(-1px)}
+.tdl-btn.bk{background:#f0fdf4;color:#065f46!important;border:1.5px solid #bbf7d0}
+.tdl-btn.bk:hover{background:#dcfce7;transform:translateY(-1px)}
+
+/* ── MAP PANEL (right column) ───────────────────────────────────────────────── */
+.map-panel{background:#fff;border-radius:16px;border:1px solid #f0f2f5;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow:hidden;margin-bottom:14px}
+.map-panel-hd{padding:13px 16px;font-size:13px;font-weight:700;color:#111827;border-bottom:1px solid #f0f2f5;display:flex;align-items:center;gap:7px}
+
+/* ── GOVT RANKING LIST ──────────────────────────────────────────────────────── */
+.exec-rank-row{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:10px;margin-bottom:6px;background:#fafafa;border:1px solid #f0f2f5;transition:all .2s;cursor:default}
+.exec-rank-row:hover{background:#f0fdf4;border-color:#bbf7d0}
+.exec-rank-num{font-size:13px;font-weight:800;color:#d1d5db;width:20px;flex-shrink:0}
+.exec-rank-num.top{color:#f59e0b}
+.exec-rank-name{font-size:13px;font-weight:700;color:#111827;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exec-rank-bar-wrap{flex:1.5}
+.exec-rank-bar-bg{height:7px;background:#f3f4f6;border-radius:4px;overflow:hidden}
+.exec-rank-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#0f766e,#14b8a6);transition:width .8s ease}
+.exec-rank-score{font-size:12px;font-weight:700;color:#0f766e;width:32px;text-align:right;flex-shrink:0}
+
+/* ── TIGHT ROW (no extra gutter) ────────────────────────────────────────────── */
+.row-tight{margin-left:-7px!important;margin-right:-7px!important}
+.row-tight>[class*=col-]{padding-left:7px!important;padding-right:7px!important}
+
+/* ── TYPE SELECTOR (updated) ────────────────────────────────────────────────── */
+.type-selector-wrap{background:#fff;border-radius:16px;border:1px solid #f0f2f5;padding:16px 18px;margin-bottom:14px}
+.type-selector-label{font-size:10.5px;font-weight:700;color:#9ca3af;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.tour-type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tour-type-card{background:#f8fafc;border:1.5px solid #f0f2f5;border-radius:11px;padding:11px 8px;text-align:center;cursor:pointer;transition:all .22s;user-select:none}
+.tour-type-card:hover{background:#f0fdf4;border-color:#bbf7d0}
+.tour-type-card.active{background:#0f766e;border-color:#0f766e;color:#fff}
+.tour-type-card.active .tt-icon,.tour-type-card.active .tt-label{color:#fff!important}
+.tt-icon{font-size:22px;margin-bottom:5px;display:block}
+.tt-label{font-size:10.5px;font-weight:700;color:#374151;letter-spacing:.1px}
+
+/* ── SMOOTH CARD GRID ANIMATION ─────────────────────────────────────────────── */
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.tdl-card{animation:cardIn .4s ease forwards;opacity:0}
+.tdl-card:nth-child(1){animation-delay:.05s}.tdl-card:nth-child(2){animation-delay:.1s}
+.tdl-card:nth-child(3){animation-delay:.15s}.tdl-card:nth-child(4){animation-delay:.2s}
+.tdl-card:nth-child(5){animation-delay:.25s}.tdl-card:nth-child(6){animation-delay:.3s}
+"
+
+# =============================================================================
+# UI
+# =============================================================================
+ui <- dashboardPage(
+  skin = "blue",
+  dashboardHeader(
+    title = tagList(icon("umbrella-beach"), tags$span("Smart Tourism ID")),
+    titleWidth = 240
+  ),
+
+  dashboardSidebar(width = 240,
+    tags$head(
+      tags$style(HTML(CSS)),
+      tags$link(rel="icon", href="data:,")
+    ),
+    uiOutput("ui_sidebar_menu"),
+    uiOutput("ui_sidebar_info")
+  ),
+
+  dashboardBody(
+    tabItems(
+
+      # ======================================================================
+      # TAB 1: BERANDA
+      # ======================================================================
+      tabItem(tabName="overview",
+        uiOutput("ui_overview_content")
+      ),
+
+      # ======================================================================
+      # TAB: DESTINASI
+      # ======================================================================
+      tabItem(tabName="destinasi",
+        fluidRow(
+          box(width=12, status="primary",
+            tags$div(style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;",
+              lapply(DEST_6, function(d) {
+                geo <- DEST_GEO %>% filter(destination_name==d)
+                ic  <- if(nrow(geo)>0) geo$icon else "🏖"
+                actionButton(paste0("dest_btn_",gsub("[^a-zA-Z]","",d)),
+                  paste(ic, sub(" Bali| Lombok","",d)),
+                  class="btn btn-default btn-sm dest-tab-btn",
+                  `data-dest`=d,
+                  style="border-radius:20px;font-size:12px;font-weight:600;margin:3px;")
+              })
+            ),
+            tags$script(HTML("
+              $(document).on('click','.dest-tab-btn',function(){
+                var d = $(this).attr('data-dest');
+                Shiny.setInputValue('sel_dest_page', d, {priority:'event'});
+                $('.dest-tab-btn').removeClass('active-dest');
+                $(this).addClass('active-dest');
+              });
+            "))
+          )
+        ),
+        uiOutput("ui_dest_page")
+      ),
+
+      # ======================================================================
+      # TAB 2: ANALISIS SENTIMEN
+      # ======================================================================
+      tabItem(tabName="sentiment",
+        fluidRow(
+          box(title=tagList(icon("filter"),"Filter"),
+              width=3, status="warning", solidHeader=TRUE,
+              selectInput("sel_dest_sent","Destinasi:",
+                          choices=c("Semua Destinasi"="Semua",setNames(DEST_6,DEST_6)),
+                          selected="Semua"),
+              hr(),
+              tags$p(class="sl","Evaluasi SVM #1 (Destination)"),
+              uiOutput("ui_eval_dest"),
+              hr(),
+              tags$p(class="sl","Evaluasi SVM #2 (Google Play)"),
+              uiOutput("ui_eval_play"),
+              hr(),
+              tags$p(class="sl","Statistik Terpilih"),
+              uiOutput("ui_sent_stats"),
+              hr(),
+              tags$div(style="font-size:11px;color:#718096;line-height:1.9;",
+                tags$b("Sumber Data:"), tags$br(),
+                "📍 Google Maps (1.342 ulasan)", tags$br(),
+                "📱 Google Play (381 ulasan)", tags$br(),
+                "🌐 TripAdvisor (2.680 thread)"), tags$br(),
+              tags$div(style="font-size:11px;color:#718096;",
+                tags$b("Teknik:"), " TF-IDF + SVM radial kernel",tags$br(),
+                tags$b("Threshold:"), " prob ≥ 0.97 = Positif",tags$br(),
+                tags$b("Imbalance:"), " class weight neg=8, pos=1")
+          ),
+          box(title=tagList(icon("chart-column"),"Distribusi Sentimen per Destinasi"),
+              width=5, status="primary",
+              plotlyOutput("chart_sent_bar", height=280),
+              hr(),
+              plotlyOutput("chart_avg_rating", height=190)),
+          box(title=tagList(icon("chart-pie"),"Proporsi Sentimen Global"),
+              width=4, status="success",
+              plotlyOutput("chart_pie", height=240),
+              hr(),
+              tags$p(class="sl","Catatan Metodologi"),
+              tags$div(style="font-size:11.5px;color:#4a5568;line-height:1.8;",
+                tags$b("SVM #1:"), " Destination sentiment dari 1.204 Google Maps ulasan.",
+                tags$br(),
+                tags$b("3-Class:"), " Positif (prob≥0.97) · Netral · Negatif (prob≤0.70)",
+                tags$br(),
+                tags$b("Tourist Bias:"), " Turis yang puas lebih sering menulis ulasan.",
+                tags$br(),
+                tags$b("SVM #2:"), " Kepuasan aplikasi travel (Google Play)."
+              )
+          )
+        ),
+        fluidRow(
+          box(title=tagList(icon("mobile-screen-button"),"Kepuasan Aplikasi Travel (Google Play SVM #2)"),
+              width=6, status="info",
+              plotlyOutput("chart_app_sat", height=320)),
+          box(title=tagList(icon("hashtag"),"Topik Dominan per Destinasi (LDA)"),
+              width=6, status="primary",
+              plotlyOutput("chart_topic_overview", height=320))
+        )
+      ),
+
+      # ======================================================================
+      # TAB 3: PROFIL WISATAWAN (K-MEANS)
+      # ======================================================================
+      tabItem(tabName="profil",
+        fluidRow(
+          box(title=tagList(icon("chart-pie"),"Proporsi Tipe Wisatawan (K-Means, k=4)"),
+              width=5, status="primary",
+              plotlyOutput("chart_cluster_pie", height=340)),
+          box(title=tagList(icon("chart-bar"),"Komposisi Wisatawan per Destinasi"),
+              width=7, status="success",
+              plotlyOutput("chart_cluster_dest", height=340))
+        ),
+        fluidRow(
+          box(title=tagList(icon("user-tag"),"Profil 4 Tipe Wisatawan"),
+              width=8, status="info",
+              uiOutput("ui_cluster_profiles")),
+          box(title=tagList(icon("compass-drafting"),"Destinasi Terbaik per Tipe Wisatawan"),
+              width=4, status="warning",
+              uiOutput("ui_cluster_recommendation"))
+        )
+      ),
+
+      # ======================================================================
+      # TAB 4: PREDIKSI PERMINTAAN
+      # ======================================================================
+      tabItem(tabName="forecast",
+        fluidRow(
+          box(title=tagList(icon("sliders"),"Pilih Destinasi"),
+              width=2, status="warning", solidHeader=TRUE,
+              checkboxGroupInput("sel_dest_fc","",
+                choices=c("Labuan Bajo","Likupang","Mandalika","Danau Toba","Canggu","Ubud"),
+                selected=c("Canggu","Ubud","Labuan Bajo")),
+              hr(),
+              tags$div(style="font-size:11px;color:#718096;line-height:2;",
+                tags$b("Model:"), " SARIMA auto.arima",tags$br(),
+                tags$b("Horizon:"), " 26 minggu",tags$br(),
+                tags$b("CI:"), " 80% & 95%",tags$br(),
+                tags$b("Data:"), " Google Trends Weekly"
+              )
+          ),
+          box(title=tagList(icon("chart-area"),"Tren Historis + Prediksi 26 Minggu (SARIMA)"),
+              width=10, status="primary",
+              plotlyOutput("chart_forecast", height=360))
+        ),
+        fluidRow(
+          box(title=tagList(icon("plane-arrival"),"Kedatangan Wisman Aktual (Kemenpar 2023-2026)"),
+              width=7, status="success",
+              plotlyOutput("chart_wisman", height=310)),
+          box(title=tagList(icon("table-list"),"Tabel Prediksi 4 Minggu ke Depan"),
+              width=5, status="info",
+              DTOutput("tbl_forecast_next"))
+        )
+      ),
+
+      # ======================================================================
+      # TAB 5: REKOMENDASI
+      # ======================================================================
+      tabItem(tabName="rekomendasi",
+        fluidRow(
+          box(title=tagList(icon("bullseye"),"Radar Multi-Dimensi 6 Destinasi"),
+              width=6, status="primary",
+              plotlyOutput("chart_radar", height=410)),
+          box(title=tagList(icon("medal"),"Ranking Komposit Destinasi"),
+              width=6, status="success",
+              plotlyOutput("chart_ranking", height=410))
+        ),
+        fluidRow(
+          box(title=tagList(icon("heart"),"Rekomendasi Destinasi untuk Wisatawan"),
+              width=6, status="info",
+              selectInput("sel_tourist_type","Tipe Wisatawan Anda:",
+                          choices=c("Semua Tipe"="all",
+                                    "Wisatawan Pantai & Kuliner"="Wisatawan Pantai & Kuliner",
+                                    "Petualang Alam"="Petualang Alam",
+                                    "Wisatawan Budaya"="Wisatawan Budaya",
+                                    "Agrowisata & Pedesaan"="Agrowisata & Pedesaan")),
+              uiOutput("ui_tourist_rec"),
+              tags$hr(),
+              actionButton("btn_ai_rekomendasi", "Generate AI Travel Tips",
+                           icon=icon("plane-departure"), class="ai-btn"),
+              tags$br(), tags$br(),
+              uiOutput("ui_ai_rekomendasi")),
+          box(title=tagList(icon("landmark"),"Rekomendasi Kebijakan Pemerintah"),
+              width=6, status="warning",
+              uiOutput("ui_policy_rec"))
+        ),
+        fluidRow(
+          box(title=tagList(icon("scale-balanced"),"Matriks Perbandingan Lengkap"),
+              width=12, status="primary",
+              DTOutput("tbl_compare"))
+        )
+      ),
+
+      # ======================================================================
+      # TAB 6: EXPLORER DATA
+      # ======================================================================
+      tabItem(tabName="explorer",
+        fluidRow(
+          box(title=tagList(icon("filter"),"Filter Data"),
+              width=3, status="warning", solidHeader=TRUE,
+              selectInput("exp_dest","Destinasi:",
+                          choices=c("Semua"="all",setNames(DEST_6,DEST_6))),
+              selectInput("exp_sent","Sentimen:",
+                          choices=c("Semua"="all","Positif"="positive",
+                                    "Netral"="neutral","Negatif"="negative")),
+              sliderInput("exp_rating","Rating:", min=1, max=5, value=c(1,5)),
+              hr(),
+              downloadButton("btn_download","Unduh CSV", class="btn-success btn-sm"),
+              hr(),
+              tags$p(class="sl","Hasil Filter"),
+              uiOutput("ui_exp_stats"),
+              hr(),
+              tags$div(style="font-size:11px;color:#718096;line-height:1.9;",
+                tags$b("Ditampilkan:"), " maks. 500 ulasan (acak)", tags$br(),
+                tags$b("Format tanggal:"), " YYYY-MM-DD", tags$br(),
+                tags$b("Prob:"), " probabilitas kelas Positif", tags$br(),
+                tags$b("Unduh:"), " seluruh data terfilter")
+          ),
+          box(title=tagList(icon("comment-dots"),"Ulasan Wisatawan (Google Maps)"),
+              width=9, status="primary",
+              DTOutput("tbl_reviews"))
+        ),
+        fluidRow(
+          box(title=tagList(icon("star-half-stroke"),"Distribusi Rating"),
+              width=6, status="info",
+              plotlyOutput("chart_rating_dist", height=280)),
+          box(title=tagList(icon("calendar-days"),"Timeline Ulasan"),
+              width=6, status="success",
+              plotlyOutput("chart_timeline", height=280))
+        )
+      ),
+
+      # ======================================================================
+      # TAB 7: PENGATURAN AI
+      # ======================================================================
+      tabItem(tabName="settings",
+        fluidRow(
+          box(title=tagList(icon("server"),"Status Data Pipeline"),
+              width=12, status="info",
+              uiOutput("ui_data_status")
+          )
+        ),
+        fluidRow(
+          box(title=tagList(icon("key"),"Konfigurasi Gemini AI"),
+              width=6, status="warning",
+              tags$p(style="font-size:12.5px;color:#4a5568;",
+                "Masukkan Gemini API Key untuk insight AI dinamis. ",
+                "Dashboard tetap berfungsi penuh tanpa API key."),
+              tags$div(style="background:#f0f7ff;border:1px solid #d6e8ff;border-radius:9px;padding:10px 12px;margin-bottom:12px;font-size:11.5px;color:#2d3748;",
+                tags$b("🔑 Cara mendapatkan API Key (gratis):"), tags$br(),
+                "1. Buka ", tags$a(href="https://aistudio.google.com/app/apikey", target="_blank", style="color:#3498db;", "aistudio.google.com/app/apikey"), tags$br(),
+                "2. Login dengan akun Google", tags$br(),
+                "3. Klik ", tags$b("\"Create API Key\""), tags$br(),
+                "4. Copy key (format: AIzaSy...) & paste di bawah"
+              ),
+              passwordInput("gemini_key","Gemini API Key:",
+                            value=Sys.getenv("GEMINI_API_KEY",""),
+                            placeholder="AIzaSy...", width="100%"),
+              actionButton("save_key","Simpan & Test API",
+                           icon=icon("check"), class="btn-success"),
+              tags$br(),tags$br(),
+              uiOutput("api_status")
+          ),
+          box(title=tagList(icon("circle-info"),"Tentang Dashboard"),
+              width=6, status="info",
+              tags$div(style="font-size:12.5px;color:#2d3748;line-height:2.0;",
+                tags$h4(style="color:#1a365d;font-weight:700;",
+                        "Smart Tourism Dashboard Indonesia v5.0"),
+                tags$p("Proyek riset — Mata Kuliah Machine Learning"),
+                tags$hr(),
+                tags$b("5 Metode ML Hybrid:"),
+                tags$ol(
+                  tags$li("SVM #1: Destination Sentiment (Google Maps)"),
+                  tags$li("SVM #2: Travel App Satisfaction (Google Play)"),
+                  tags$li("K-Means: Tourist Profiling (4 cluster tipe turis)"),
+                  tags$li("LDA: Topic Modeling (topik diskusi wisatawan)"),
+                  tags$li("SARIMA: Demand Forecasting (prediksi 26 minggu)")
+                ),
+                tags$hr(),
+                tags$b("Multi-Source Data (6 sumber):"),
+                tags$ul(
+                  tags$li("Google Maps Reviews (1.342 ulasan, 6 destinasi)"),
+                  tags$li("Google Play Reviews (aplikasi travel)"),
+                  tags$li("Google Trends (mingguan 2023-2026)"),
+                  tags$li("Kemenpar Wisman (kedatangan bulanan)"),
+                  tags$li("BPS Wisman (data resmi kunjungan)"),
+                  tags$li("TripAdvisor Forum")
+                )
+              )
+          )
+        )
+      )
+    )
+  )
+)
+
+# =============================================================================
+# SERVER
+# =============================================================================
+server <- function(input, output, session) {
+
+  api_key     <- reactiveVal(Sys.getenv("GEMINI_API_KEY", ""))
+  mode_rv     <- reactiveVal(NULL)
+  lang_rv     <- reactiveVal("id")
+  sel_dest_rv <- reactiveVal("Ubud Bali")
+  rv_ai_dest  <- reactiveVal(NULL)
+
+  # ── KPI card helper ──────────────────────────────────────────────────────────
+  kpi_card <- function(label, value, sub1, sub2, color="teal", icon_chr="★") {
+    tags$div(class=paste("kpi-card", paste0("c-",color)),
+      tags$div(class=paste("kpi-icon", paste0("c-",color)), icon_chr),
+      tags$div(class="kpi-lbl", label),
+      tags$div(class="kpi-val", value),
+      tags$div(class="kpi-sub1", sub1),
+      tags$div(class="kpi-sub2", sub2)
+    )
+  }
+
+  # ── Counter animation JS (injected once per content render) ──────────────────
+  counter_js <- tags$script(HTML("
+    (function(){
+      setTimeout(function(){
+        document.querySelectorAll('.kpi-count').forEach(function(el){
+          var raw = parseFloat((el.dataset.target||'0').replace(/[^0-9.]/g,''));
+          if(isNaN(raw)||raw===0){el.textContent=el.dataset.display;return;}
+          var disp=el.dataset.display, dur=900, s=performance.now();
+          function tick(now){
+            var p=Math.min((now-s)/dur,1), ease=1-Math.pow(1-p,3);
+            el.textContent=Math.round(ease*raw).toLocaleString('id-ID');
+            if(p<1) requestAnimationFrame(tick); else el.textContent=disp;
+          }
+          requestAnimationFrame(tick);
+        });
+      },200);
+    })();
+  "))
+
+  # ── Feature 7: Landing page modal ──────────────────────────────────────────
+  observeEvent(input$landing_mode, {
+    if (is.null(input$landing_mode)) {
+      mode_rv(NULL)
+      return()
+    }
+    mode_rv(input$landing_mode)
+    removeModal()
+    if (input$landing_mode == "tour") {
+      updateTabItems(session, "tabs", "destinasi")
+    } else if (input$landing_mode == "govt") {
+      updateTabItems(session, "tabs", "overview")
+    }
+  })
+
+  observeEvent(mode_rv(), {
+    if (is.null(mode_rv())) {
+      lang <- lang_rv()
+      showModal(modalDialog(
+        title=NULL, footer=NULL, size="l", easyClose=FALSE,
+        tags$div(class="landing-box",
+          tags$div(class="landing-title", paste("🇮🇩", tr("landing_title", lang))),
+          tags$div(class="landing-sub", tr("landing_sub", lang)),
+          tags$div(class="landing-cards",
+            tags$div(class="landing-card govt",
+              onclick="Shiny.setInputValue('landing_mode','govt',{priority:'event'})",
+              tags$div(class="lc-icon","🏛️"),
+              tags$div(class="lc-title", tr("landing_govt_title", lang)),
+              tags$div(class="lc-desc", tr("landing_govt_desc", lang)),
+              tags$div(class="lc-features",
+                "📊 ", tr("landing_govt_f1", lang), tags$br(),
+                "📈 ", tr("landing_govt_f2", lang), tags$br(),
+                "🗺️ ", tr("landing_govt_f3", lang), tags$br(),
+                "📋 ", tr("landing_govt_f4", lang))
+            ),
+            tags$div(class="landing-card tour",
+              onclick="Shiny.setInputValue('landing_mode','tour',{priority:'event'})",
+              tags$div(class="lc-icon","✈️"),
+              tags$div(class="lc-title", tr("landing_tour_title", lang)),
+              tags$div(class="lc-desc", tr("landing_tour_desc", lang)),
+              tags$div(class="lc-features",
+                "🏝️ ", tr("landing_tour_f1", lang), tags$br(),
+                "🤖 ", tr("landing_tour_f2", lang), tags$br(),
+                "🏨 ", tr("landing_tour_f3", lang), tags$br(),
+                "📅 ", tr("landing_tour_f4", lang))
+            )
+          ),
+          tags$div(style="text-align:center;margin-top:20px;",
+            tags$small(style="color:#0f766e;font-size:11.5px;font-weight:600;",
+                       icon("circle-info"), " ", tr("landing_hint", lang)))
+        )
+      ))
+    }
+  }, ignoreNULL=FALSE)
+
+  observeEvent(input$set_lang, { lang_rv(input$set_lang) })
+
+  # ── Feature 6+7: Reactive sidebar menu (lang + mode aware) ─────────────────
+  # Menu icons per item — distinctive set, not just generic
+  menu_specs <- list(
+    list(tab="overview",    key="menu_home",     key_tour="menu_home_tour",    icon="compass",                show_in=c("govt","tour","none")),
+    list(tab="destinasi",   key="menu_dest",                                   icon="umbrella-beach",         show_in=c("tour","none")),
+    list(tab="sentiment",   key="menu_sent",                                   icon="face-smile-beam",        show_in=c("govt","none")),
+    list(tab="profil",      key="menu_profil",                                 icon="user-group",             show_in=c("govt","none")),
+    list(tab="forecast",    key="menu_forecast",                               icon="chart-line",             show_in=c("govt","none")),
+    list(tab="rekomendasi", key="menu_rec",      key_tour="menu_rec_tour",     icon="map",                    show_in=c("govt","tour","none")),
+    list(tab="explorer",    key="menu_explorer",                               icon="magnifying-glass-chart", show_in=c("govt","none")),
+    list(tab="settings",    key="menu_settings", key_tour="menu_settings_tour",icon="robot",                  show_in=c("govt","tour","none"))
+  )
+
+  output$ui_sidebar_menu <- renderUI({
+    lang <- lang_rv()
+    m    <- mode_rv()
+    mkey <- if (is.null(m)) "none" else m
+    items <- Filter(function(s) mkey %in% s$show_in, menu_specs)
+    collapse_js <- if (!is.null(m) && m == "tour") {
+      tags$script("setTimeout(function(){$('body').addClass('sidebar-collapse');},50);")
+    } else {
+      tags$script("setTimeout(function(){$('body').removeClass('sidebar-collapse');},50);")
+    }
+    tagList(
+      do.call(sidebarMenu, c(
+        list(id = "tabs"),
+        lapply(items, function(s) {
+          key_use <- if (mkey == "tour" && !is.null(s$key_tour)) s$key_tour else s$key
+          menuItem(tr(key_use, lang), tabName=s$tab, icon=icon(s$icon))
+        })
+      )),
+      collapse_js
+    )
+  })
+
+  output$ui_sidebar_info <- renderUI({
+    lang <- lang_rv()
+    cur  <- lang
+    m    <- mode_rv()
+    mode_block <- if (is.null(m)) {
+      tags$div(style="font-size:11px;color:#7eb8b1;margin-top:3px;font-style:italic;",
+               icon("circle-question"), " ", tr("mode_unset", lang))
+    } else {
+      label <- if (m == "govt") paste("🏛️", tr("mode_govt", lang)) else paste("✈️", tr("mode_tour", lang))
+      tags$div(style="margin-top:4px;",
+        tags$span(class=paste("mode-badge", m),
+          onclick="Shiny.setInputValue('landing_mode',null,{priority:'event'})",
+          label, tags$span(style="opacity:.7;margin-left:5px;font-size:10px;","↺"))
+      )
+    }
+
+    tags$div(class="si",
+      tags$strong(icon("eye"), " ", tr("si_mode", lang)),
+      mode_block,
+      tags$hr(),
+      tags$strong(icon("language"), " ", tr("si_lang", lang)),
+      tags$div(style="display:flex;gap:6px;margin-top:4px;",
+        tags$button(class=paste("lang-btn", if(cur=="id") "active" else ""),
+          onclick="Shiny.setInputValue('set_lang','id',{priority:'event'})", "🇮🇩 ID"),
+        tags$button(class=paste("lang-btn", if(cur=="en") "active" else ""),
+          onclick="Shiny.setInputValue('set_lang','en',{priority:'event'})", "🇬🇧 EN")
+      ),
+      tags$hr(),
+      tags$strong(icon("database"), " ", tr("si_data", lang)),
+      "Google Maps · TripAdvisor · Google Trends", tags$br(),
+      "BPS · Kemenpar · Google Play",
+      tags$hr(),
+      tags$strong(icon("brain"), " ", tr("si_method", lang)),
+      tags$span(class="badge-ml","SVM×2"),
+      tags$span(class="badge-ml","K-Means"),
+      tags$span(class="badge-ml","LDA"),
+      tags$span(class="badge-ml","SARIMA"),
+      tags$hr(),
+      tags$strong(icon("location-dot"), " ", tr("si_dest", lang)),
+      "Bali · Labuan Bajo · Mandalika", tags$br(),
+      "Danau Toba · Likupang"
+    )
+  })
+
+  observeEvent(input$save_key, {
+    key  <- trimws(input$gemini_key)
+    api_key(key)
+    if (nchar(key) == 0) {
+      output$api_status <- renderUI(
+        tags$div(style="color:#718096;", icon("info-circle"), " Mode statis (tanpa API key)."))
+      return()
+    }
+    output$api_status <- renderUI(
+      tags$div(style="color:#3498db;font-style:italic;", icon("spinner"), " Testing API..."))
+    result <- call_gemini_debug("Reply with: API OK", key)
+    output$api_status <- renderUI({
+      if (isTRUE(result$ok))
+        tags$div(style="color:#27ae60;font-weight:600;", icon("check-circle"),
+                 paste(" API Key valid!", result$msg))
+      else
+        tags$div(
+          tags$div(style="color:#e74c3c;font-weight:600;", icon("times-circle"),
+                   " API bermasalah."),
+          tags$div(style="font-size:11px;color:#718096;margin-top:5px;word-break:break-all;",
+                   result$msg),
+          tags$br(),
+          tags$div(style="font-size:11.5px;color:#4a5568;",
+                   "💡 Dapatkan API Key gratis: ",
+                   tags$a(href="https://aistudio.google.com/app/apikey", target="_blank",
+                          style="color:#3498db;", "aistudio.google.com/app/apikey"))
+        )
+    })
+  })
+
+  # ============================================================
+  # TAB 1: BERANDA — mode-aware content
+  # ============================================================
+  output$ui_overview_content <- renderUI({
+    m <- mode_rv()
+
+    # ── GOVERNMENT MODE ──────────────────────────────────────────────────────
+    if (is.null(m) || m != "tour") {
+      acc_str <- tryCatch({
+        row1 <- if (nrow(model_eval)>0)
+          model_eval %>% filter(grepl("GMaps|Dest", model, ignore.case=TRUE)) %>% slice(1)
+          else if (nrow(model_eval)>0) model_eval[1,] else NULL
+        if (!is.null(row1) && nrow(row1)>0 && "accuracy" %in% names(row1))
+          sprintf("%.1f%%", as.numeric(row1$accuracy)*100) else "96.6%"
+      }, error=function(e) "96.6%")
+
+      tagList(
+        counter_js,
+
+        # ── Greeting ────────────────────────────────────────
+        tags$div(class="dash-greeting",
+          tags$div(class="dash-greeting-title", "📊 Smart Tourism Dashboard"),
+          tags$div(class="dash-greeting-sub",
+            "Analisis Hybrid ML · 5 Metode · 6 Destinasi Prioritas Nasional Indonesia"),
+          tags$span(class="dash-greeting-badge",
+            "✦ Data diperbarui:", format(Sys.Date(), "%d %B %Y"))
+        ),
+
+        # ── 4 KPI Cards ─────────────────────────────────────
+        tags$div(class="kpi-grid kpi-grid-4",
+          kpi_card(
+            "TOTAL ULASAN DIANALISIS",
+            tags$span(class="kpi-count",
+              `data-target`=as.character(nrow(labeled)),
+              `data-display`=format(nrow(labeled),big.mark=","),
+              format(nrow(labeled),big.mark=",")),
+            "Google Maps · 6 destinasi",
+            "Lihat Explorer Data ›",
+            "teal", "💬"
+          ),
+          kpi_card(
+            "SVM ACCURACY",
+            acc_str,
+            "Destination Sentiment Model",
+            "Radial Kernel · TF-IDF ›",
+            "green", "🎯"
+          ),
+          kpi_card(
+            "KLASTER WISATAWAN",
+            "4 Tipe",
+            "K-Means Profiling",
+            "Lihat Profil Wisatawan ›",
+            "violet", "👥"
+          ),
+          kpi_card(
+            "DESTINASI PRIORITAS",
+            "6",
+            "Program Nasional 2045",
+            "Bali · Flores · Lombok · dll ›",
+            "amber", "📍"
+          )
+        ),
+
+        # ── Map + Ranking ────────────────────────────────────
+        fluidRow(class="row-tight",
+          column(7,
+            tags$div(class="map-panel",
+              tags$div(class="map-panel-hd",
+                icon("map-location-dot"), "Peta 6 Destinasi Prioritas Indonesia"),
+              leafletOutput("map_dest", height=360)
+            )
+          ),
+          column(5,
+            box(width=NULL,
+              title=tagList(icon("ranking-star"),"Ranking Skor Komposit"),
+              uiOutput("ui_govt_ranking")
+            )
+          )
+        ),
+
+        # ── Summary + Pipeline ───────────────────────────────
+        fluidRow(class="row-tight",
+          column(8,
+            box(width=NULL,
+              title=tagList(icon("table"),"Ringkasan Performa per Destinasi"),
+              DTOutput("tbl_summary"))
+          ),
+          column(4,
+            box(width=NULL,
+              title=tagList(icon("gears"),"Pipeline ML — 5 Metode"),
+              uiOutput("ui_pipeline_info"))
+          )
+        ),
+
+        # ── AI Insight ───────────────────────────────────────
+        box(width=12,
+          title=tagList(icon("wand-magic-sparkles"),"AI Insight — Ringkasan Cerdas (Gemini)"),
+          tags$div(style="display:flex;align-items:center;gap:10px;margin-bottom:10px;",
+            actionButton("btn_ai_overview","Generate AI Insight",
+                         icon=icon("lightbulb"),class="ai-btn"),
+            tags$span(style="font-size:11.5px;color:#9ca3af;",
+                      "Analisis strategis berdasarkan seluruh output pipeline ML")
+          ),
+          uiOutput("ui_ai_overview")
+        )
+      )
+
+    # ── TOURIST MODE ─────────────────────────────────────────────────────────
+    } else {
+      best_dest <- if (nrow(dest_scores)>0)
+        dest_scores %>% arrange(desc(composite_score)) %>% slice(1)
+        else tibble(destination_name="Ubud Bali", composite_score=92.7)
+      most_loved <- if (nrow(sentiment_by)>0)
+        sentiment_by %>% arrange(desc(positive_pct)) %>% slice(1)
+        else tibble(destination_name="Danau Toba", positive_pct=86.3)
+
+      best_name  <- sub(" Bali| Lombok","", best_dest$destination_name[1])
+      loved_name <- sub(" Bali| Lombok","", most_loved$destination_name[1])
+
+      tagList(
+        counter_js,
+
+        # ── Greeting ────────────────────────────────────────
+        tags$div(class="dash-greeting",
+          tags$div(class="dash-greeting-title", "🇮🇩 Jelajahi Indonesia"),
+          tags$div(class="dash-greeting-sub",
+            "Temukan 6 destinasi prioritas terbaik Indonesia, dipandu data ML dari ulasan wisatawan nyata"),
+          tags$span(class="dash-greeting-badge",
+            "✦", format(nrow(labeled),big.mark=","), "ulasan dianalisis")
+        ),
+
+        # ── Main 2-col layout ────────────────────────────────
+        fluidRow(class="row-tight",
+          column(8,
+
+            # 3 KPI cards
+            tags$div(class="kpi-grid kpi-grid-3",
+              kpi_card(
+                "DESTINASI TERBAIK",
+                tags$span(class="kpi-count",
+                  `data-target`=as.character(round(best_dest$composite_score[1])),
+                  `data-display`=paste0(round(best_dest$composite_score[1])," pt"),
+                  paste0(round(best_dest$composite_score[1])," pt")),
+                paste("★", best_name),
+                "Skor komposit tertinggi ›",
+                "teal", "★"
+              ),
+              kpi_card(
+                "PALING DICINTAI",
+                tags$span(class="kpi-count",
+                  `data-target`=as.character(round(most_loved$positive_pct[1])),
+                  `data-display`=paste0(round(most_loved$positive_pct[1]),"%"),
+                  paste0(round(most_loved$positive_pct[1]),"%")),
+                paste("❤", loved_name),
+                "Ulasan positif wisatawan ›",
+                "coral", "❤"
+              ),
+              kpi_card(
+                "ULASAN DIANALISIS",
+                tags$span(class="kpi-count",
+                  `data-target`=as.character(nrow(labeled)),
+                  `data-display`=format(nrow(labeled),big.mark=","),
+                  format(nrow(labeled),big.mark=",")),
+                "Google Maps Reviews",
+                "Terverifikasi ML ›",
+                "violet", "💬"
+              )
+            ),
+
+            # Type selector
+            tags$div(class="type-selector-wrap",
+              tags$div(class="type-selector-label", "Saya adalah wisatawan tipe:"),
+              tags$div(class="tour-type-grid",
+                tags$div(class="tour-type-card", onclick="selectTourType('pantai',this)",
+                  tags$span(class="tt-icon","🏄"),
+                  tags$span(class="tt-label","Pantai & Kuliner")),
+                tags$div(class="tour-type-card", onclick="selectTourType('alam',this)",
+                  tags$span(class="tt-icon","🧗"),
+                  tags$span(class="tt-label","Petualang Alam")),
+                tags$div(class="tour-type-card", onclick="selectTourType('budaya',this)",
+                  tags$span(class="tt-icon","🏛️"),
+                  tags$span(class="tt-label","Wisatawan Budaya")),
+                tags$div(class="tour-type-card", onclick="selectTourType('agro',this)",
+                  tags$span(class="tt-icon","🌾"),
+                  tags$span(class="tt-label","Agrowisata"))
+              ),
+              tags$script(HTML("
+                var _ttMap={pantai:['Canggu Bali','Mandalika Lombok'],
+                             alam:['Labuan Bajo','Likupang'],
+                             budaya:['Danau Toba','Ubud Bali'],
+                             agro:['Ubud Bali','Danau Toba']};
+                function selectTourType(t,el){
+                  document.querySelectorAll('.tour-type-card').forEach(function(c){c.classList.remove('active');});
+                  el.classList.add('active');
+                  var m=_ttMap[t]||[];
+                  document.querySelectorAll('.tdl-card').forEach(function(c){
+                    var n=c.getAttribute('data-dest');
+                    if(m.indexOf(n)>=0){c.classList.add('matched');c.classList.remove('dimmed');}
+                    else{c.classList.remove('matched');c.classList.add('dimmed');}
+                  });
+                }
+              "))
+            ),
+
+            # 2-col destination cards
+            uiOutput("ui_tour_dest_cards")
+          ),
+
+          column(4,
+            # Sticky map panel
+            tags$div(class="map-panel",
+              tags$div(class="map-panel-hd",
+                icon("map-location-dot")," Peta Destinasi Indonesia"),
+              leafletOutput("map_dest", height=420)
+            ),
+            # Quick sentiment snapshot
+            {
+              if (nrow(sentiment_by)>0) {
+                df_s <- sentiment_by %>%
+                  arrange(desc(positive_pct)) %>%
+                  select(destination_name, positive_pct)
+                tags$div(class="map-panel", style="margin-top:14px;",
+                  tags$div(class="map-panel-hd", icon("heart")," Tingkat Kepuasan"),
+                  tags$div(style="padding:10px 14px;",
+                    lapply(seq_len(nrow(df_s)), function(i) {
+                      r    <- df_s[i,]
+                      nm   <- sub(" Bali| Lombok","", r$destination_name)
+                      pct  <- round(r$positive_pct, 0)
+                      tags$div(style="margin-bottom:9px;",
+                        tags$div(style="display:flex;justify-content:space-between;margin-bottom:3px;",
+                          tags$span(style="font-size:11.5px;font-weight:600;color:#374151;", nm),
+                          tags$span(style="font-size:11.5px;font-weight:700;color:#0f766e;",
+                                    paste0(pct, "%"))
+                        ),
+                        tags$div(style="height:5px;background:#f3f4f6;border-radius:3px;overflow:hidden;",
+                          tags$div(style=paste0("height:100%;width:",pct,
+                                               "%;background:linear-gradient(90deg,#0f766e,#14b8a6);",
+                                               "border-radius:3px;"))
+                        )
+                      )
+                    })
+                  )
+                )
+              } else tags$div()
+            }
+          )
+        )
+      )
+    }
+  })
+
+  # Tourist destination cards — 2-col clean grid
+  output$ui_tour_dest_cards <- renderUI({
+    dest_order <- if (nrow(dest_scores) > 0)
+      dest_scores %>% arrange(desc(composite_score)) %>% pull(destination_name)
+      else DEST_6
+
+    CLUSTER_MATCH <- list(
+      "Canggu Bali"      = "Pantai & Kuliner",
+      "Ubud Bali"        = "Budaya & Agrowisata",
+      "Labuan Bajo"      = "Petualang Alam",
+      "Mandalika Lombok" = "Pantai & MotoGP",
+      "Danau Toba"       = "Budaya & Alam",
+      "Likupang"         = "Diving & Eco"
+    )
+
+    tags$div(class="tour-dest-grid-2",
+      lapply(dest_order, function(d) {
+        photo <- if (d %in% names(DEST_PHOTOS)) DEST_PHOTOS[[d]] else NULL
+        bk    <- if (d %in% names(BOOKING_LINKS)) BOOKING_LINKS[[d]] else NULL
+        info  <- DEST_INFO[[d]]
+        geo   <- DEST_GEO %>% filter(destination_name == d)
+
+        scr <- if (nrow(dest_scores) > 0) {
+          s <- dest_scores %>% filter(destination_name == d)
+          if (nrow(s) > 0) round(s$composite_score[1], 0) else 50
+        } else 50
+
+        pos_pct <- if (nrow(sentiment_by) > 0) {
+          s <- sentiment_by %>% filter(destination_name == d)
+          if (nrow(s) > 0) round(s$positive_pct[1], 0) else 80
+        } else 80
+
+        ico <- if (nrow(geo) > 0) geo$icon[1] else "🏖"
+        ml  <- CLUSTER_MATCH[[d]]
+
+        tags$div(class="tdl-card", `data-dest`=d,
+          if (!is.null(photo)) tags$img(src=photo, alt=d),
+          tags$div(class="tdl-body",
+            tags$div(class="tdl-name", paste(ico, d)),
+            tags$div(class="tdl-tag", info$tagline),
+            tags$div(class="tdl-badges",
+              tags$span(class="tdl-badge sc", paste0("★ ", scr, " pt")),
+              tags$span(class="tdl-badge pct", paste0("❤ ", pos_pct, "% suka")),
+              if (!is.null(ml)) tags$span(class="tdl-badge tp", paste0("✓ ", ml))
+            ),
+            tags$div(class="tdl-actions",
+              tags$a(href="javascript:void(0)", class="tdl-btn ex",
+                onclick=paste0(
+                  "event.stopPropagation();",
+                  "Shiny.setInputValue('sel_dest_page','",d,"',{priority:'event'});",
+                  "Shiny.setInputValue('goto_destinasi',Date.now(),{priority:'event'});"),
+                "Jelajahi"
+              ),
+              if (!is.null(bk))
+                tags$a(href=bk$traveloka, target="_blank", class="tdl-btn bk",
+                  onclick="event.stopPropagation();", "Book")
+            )
+          )
+        )
+      })
+    )
+  })
+
+  # Navigate to destinasi tab when triggered from discover cards
+  observeEvent(input$goto_destinasi, {
+    updateTabItems(session, "tabs", "destinasi")
+  }, ignoreNULL=TRUE)
+
+  # ── Government: clean ranking list ────────────────────────────────────────
+  output$ui_govt_ranking <- renderUI({
+    df <- if (nrow(dest_scores)>0) {
+      dest_scores %>% arrange(desc(composite_score)) %>%
+        select(destination_name, composite_score)
+    } else {
+      tibble(destination_name=DEST_6,
+             composite_score=c(92.7,62.1,57.5,54.8,48.2,45.5))
+    }
+    max_s <- max(df$composite_score, na.rm=TRUE)
+    tags$div(style="padding:4px 0;",
+      lapply(seq_len(nrow(df)), function(i) {
+        r     <- df[i,]
+        scr   <- round(r$composite_score, 1)
+        pct_w <- round(scr / max_s * 100, 0)
+        col   <- DEST_PAL[r$destination_name]
+        if (is.na(col)) col <- "#14b8a6"
+        rank_cls <- if (i <= 3) "exec-rank-num top" else "exec-rank-num"
+        tags$div(class="exec-rank-row",
+          tags$span(class=rank_cls, paste0("#", i)),
+          tags$span(class="exec-rank-name",
+            DEST_GEO %>% filter(destination_name==r$destination_name) %>%
+              pull(icon) %>% first() %>% {if(length(.)>0) paste(., r$destination_name) else r$destination_name}
+          ),
+          tags$div(class="exec-rank-bar-wrap",
+            tags$div(class="exec-rank-bar-bg",
+              tags$div(class="exec-rank-bar-fill",
+                style=paste0("width:",pct_w,"%;background:",col,";"))
+            )
+          ),
+          tags$span(class="exec-rank-score", paste0(scr))
+        )
+      })
+    )
+  })
+
+  output$vb_reviews <- renderValueBox(
+    valueBox(format(nrow(labeled), big.mark=","), "Total Ulasan GMaps",
+             icon=icon("comments"), color="blue"))
+
+  output$vb_accuracy <- renderValueBox({
+    row1 <- if (nrow(model_eval)>0) model_eval[1,] else NULL
+    acc  <- if (!is.null(row1) && "accuracy" %in% names(row1))
+      sprintf("%.1f%%", as.numeric(row1$accuracy)*100) else "N/A"
+    valueBox(acc, "SVM Accuracy", icon=icon("bullseye"), color="green")
+  })
+
+  output$vb_clusters <- renderValueBox(
+    valueBox(if(nrow(cluster_prof)>0) nrow(cluster_prof) else 4,
+             "Klaster Tipe Turis",
+             icon=icon("users"), color="yellow"))
+
+  output$vb_dests <- renderValueBox(
+    valueBox(6, "Destinasi Prioritas", icon=icon("map-marker"), color="purple"))
+
+  output$map_dest <- renderLeaflet({
+    df <- DEST_GEO
+    if (nrow(sentiment_by)>0)
+      df <- left_join(df, sentiment_by %>%
+                        select(destination_name, positive_pct, avg_rating),
+                      by="destination_name")
+    else { df$positive_pct <- 75; df$avg_rating <- NA_real_ }
+    df$positive_pct[is.na(df$positive_pct)] <- 75
+    df$avg_rating[is.nan(df$avg_rating)|is.na(df$avg_rating)] <- NA_real_
+    bar_c   <- unname(DEST_PAL[df$destination_name])
+    bar_c[is.na(bar_c)] <- "#888"
+
+    # Composite score for size
+    if (nrow(dest_scores)>0) {
+      df <- left_join(df, dest_scores %>% select(destination_name, composite_score),
+                      by="destination_name")
+      df$composite_score[is.na(df$composite_score)] <- 50
+    } else { df$composite_score <- 50 }
+
+    photo_urls <- DEST_PHOTOS[df$destination_name]
+    maps_urls  <- MAPS_LINKS[df$destination_name]
+    popup_html <- paste0(
+      "<div style='font-family:Inter,sans-serif;min-width:220px;padding:0;overflow:hidden;border-radius:8px;'>",
+      "<img src='", photo_urls, "' style='width:100%;height:110px;object-fit:cover;display:block;'>",
+      "<div style='padding:10px 12px;'>",
+      "<b style='font-size:14px;'>", df$icon, " ", df$destination_name,"</b><br>",
+      "<em style='color:#718096;font-size:11px;'>",df$desc,"</em>",
+      "<hr style='margin:5px 0;border-color:#e2e8f0;'>",
+      "<b>Region:</b> ", df$region, "<br>",
+      "<b>Sentimen Positif:</b> ", round(df$positive_pct,0), "%<br>",
+      "<b>Avg Rating:</b> ", fmt_r(df$avg_rating), " ★<br>",
+      "<b>Skor Komposit:</b> ", round(df$composite_score,1),"/100<br>",
+      "<a href='", maps_urls, "' target='_blank' style='display:inline-block;margin-top:7px;",
+      "background:#4285f4;color:#fff;font-size:11px;font-weight:600;padding:4px 12px;",
+      "border-radius:20px;text-decoration:none;'>📍 Buka Google Maps</a>",
+      "</div></div>"
+    )
+    leaflet(df) %>%
+      addProviderTiles(providers$CartoDB.Positron) %>%
+      addCircleMarkers(~lng, ~lat,
+                       radius      = ~6 + composite_score/12,
+                       color       = bar_c,
+                       fillColor   = bar_c,
+                       fillOpacity = .85,
+                       weight      = 2.5,
+                       opacity     = 1,
+                       popup       = popup_html,
+                       label       = ~paste0(icon, " ", destination_name)) %>%
+      setView(lng=113, lat=-3, zoom=5)
+  })
+
+  output$chart_ranking_mini <- renderPlotly({
+    df <- if (nrow(dest_scores)>0) dest_scores else {
+      sentiment_by %>% mutate(composite_score = positive_pct * 0.5)
+    }
+    df <- df %>% arrange(composite_score)
+    bar_c <- unname(DEST_PAL[df$destination_name])
+    bar_c[is.na(bar_c)] <- "#3498db"
+    plot_ly(df, x=~composite_score, y=~reorder(destination_name, composite_score),
+            type="bar", orientation="h",
+            marker=list(color=bar_c),
+            text=~round(composite_score,1), textposition="outside",
+            hovertemplate="%{y}: %{x:.1f}<extra></extra>") %>%
+      layout(xaxis=list(title="Skor Komposit (0-100)", range=c(0,115)),
+             yaxis=list(title=""), showlegend=FALSE) %>% rp()
+  })
+
+  output$tbl_summary <- renderDT({
+    df <- dash_summary
+    if (nrow(df)==0) return(datatable(tibble()))
+    df %>%
+      mutate(
+        avg_rating = round(ifelse(is.nan(avg_rating)|is.na(avg_rating)|avg_rating==0,
+                                  NA_real_, avg_rating), 2),
+        across(where(is.numeric), ~round(.x, 1))
+      ) %>%
+      datatable(options=list(pageLength=6, dom="t", scrollX=TRUE),
+                rownames=FALSE, class="compact hover stripe") %>%
+      formatStyle("positive_pct",
+                  background=styleColorBar(c(0,100),"#d4efdf"),
+                  backgroundSize="98% 70%", backgroundRepeat="no-repeat",
+                  backgroundPosition="center")
+  })
+
+  output$ui_pipeline_info <- renderUI({
+    tags$div(
+      lapply(list(
+        list(n=1, icon="comments", col="#3498db", label="SVM Destination Sentiment",
+             desc="1.204 ulasan GMaps → 3 kelas sentimen (SVM radial kernel)"),
+        list(n=2, icon="mobile",   col="#27ae60", label="SVM App Satisfaction",
+             desc="Google Play reviews → satisfied/dissatisfied classifier"),
+        list(n=3, icon="users",    col="#e67e22", label="K-Means Tourist Profiling",
+             desc="TF-IDF review text → 4 klaster tipe wisatawan (k=4)"),
+        list(n=4, icon="tags",     col="#8e44ad", label="LDA Topic Modeling",
+             desc="Gibbs sampling → topik diskusi dominan per destinasi"),
+        list(n=5, icon="line-chart",col="#c0392b",label="SARIMA Demand Forecasting",
+             desc="Auto.arima → prediksi tren pencarian 26 minggu ke depan")
+      ), function(m) {
+        tags$div(
+          style=paste0("display:flex;align-items:flex-start;gap:10px;",
+                       "padding:9px 0;border-bottom:1px solid #f0f4f8;"),
+          tags$div(style=paste0("background:",m$col,";color:#fff;border-radius:50%;",
+                                "width:28px;height:28px;display:flex;align-items:center;",
+                                "justify-content:center;flex-shrink:0;font-size:12px;"),
+                   as.character(m$n)),
+          tags$div(
+            tags$div(style="font-size:12.5px;font-weight:600;color:#1a202c;", m$label),
+            tags$div(style="font-size:11px;color:#718096;", m$desc)
+          )
+        )
+      })
+    )
+  })
+
+  # ============================================================
+  # TAB 2: ANALISIS SENTIMEN
+  # ============================================================
+  sent_filt <- reactive({
+    df <- sentiment_by
+    if (nrow(df)==0) return(tibble())
+    dest <- input$sel_dest_sent
+    if (!is.null(dest) && dest != "Semua") df <- filter(df, destination_name==dest)
+    df
+  })
+
+  output$ui_sent_stats <- renderUI({
+    df <- sent_filt()
+    lbl <- if ("sentiment_label" %in% names(labeled)) "sentiment_label" else NULL
+    if (nrow(df) == 0 || is.null(lbl)) return(tags$em(style="color:#718096;font-size:11px;", "Filter belum aktif"))
+    df_reviews <- labeled
+    dest <- input$sel_dest_sent
+    if (!is.null(dest) && dest != "Semua")
+      df_reviews <- filter(df_reviews, destination_name == dest)
+    n_total <- nrow(df_reviews)
+    n_pos   <- sum(df_reviews[[lbl]] == "positive", na.rm=TRUE)
+    n_neg   <- sum(df_reviews[[lbl]] == "negative", na.rm=TRUE)
+    n_neu   <- sum(df_reviews[[lbl]] == "neutral",  na.rm=TRUE)
+    tags$div(style="font-size:11.5px;line-height:2.1;color:#4a5568;",
+      tags$span(style="font-weight:600;", "Total ulasan: "), n_total, tags$br(),
+      tags$span(style="color:#27ae60;font-weight:600;", "✓ Positif: "), n_pos,
+      tags$span(style="color:#718096;", paste0(" (", round(n_pos/max(n_total,1)*100,1), "%)")), tags$br(),
+      tags$span(style="color:#f39c12;font-weight:600;", "○ Netral: "),  n_neu,
+      tags$span(style="color:#718096;", paste0(" (", round(n_neu/max(n_total,1)*100,1), "%)")), tags$br(),
+      tags$span(style="color:#e74c3c;font-weight:600;", "✗ Negatif: "), n_neg,
+      tags$span(style="color:#718096;", paste0(" (", round(n_neg/max(n_total,1)*100,1), "%)"))
+    )
+  })
+
+  output$ui_eval_dest <- renderUI({
+    if (nrow(model_eval)==0) return(tags$em("Data tidak tersedia."))
+    row1 <- model_eval %>% filter(grepl("GMaps|Destination", model, ignore.case=TRUE)) %>%
+      slice(1)
+    if (nrow(row1)==0) row1 <- model_eval[1,]
+    tags$div(style="font-size:11.5px;color:#4a5568;line-height:2;",
+      tags$span(style="color:#27ae60;font-weight:600;",
+                sprintf("Accuracy: %.1f%%", as.numeric(row1$accuracy)*100)), tags$br(),
+      sprintf("F1: %.3f  |  Kappa: %.4f",
+              as.numeric(row1$f1), as.numeric(row1$kappa))
+    )
+  })
+
+  output$ui_eval_play <- renderUI({
+    if (nrow(model_eval)==0) return(tags$em("Data tidak tersedia."))
+    row2 <- model_eval %>% filter(grepl("Play|App", model, ignore.case=TRUE)) %>% slice(1)
+    if (nrow(row2)==0) return(tags$em(style="color:#718096;", "Jalankan pipeline dulu."))
+    tags$div(style="font-size:11.5px;color:#4a5568;line-height:2;",
+      tags$span(style="color:#27ae60;font-weight:600;",
+                sprintf("Accuracy: %.1f%%", as.numeric(row2$accuracy)*100)), tags$br(),
+      sprintf("F1: %.3f  |  Kappa: %.4f",
+              as.numeric(row2$f1), as.numeric(row2$kappa))
+    )
+  })
+
+  output$chart_sent_bar <- renderPlotly({
+    df <- sent_filt()
+    if (nrow(df)==0) return(NULL)
+    cols_avail <- intersect(c("positive_pct","neutral_pct","negative_pct"), names(df))
+    df_long <- df %>%
+      select(destination_name, all_of(cols_avail)) %>%
+      pivot_longer(all_of(cols_avail), names_to="sent", values_to="pct") %>%
+      mutate(sent=recode(sent,
+        positive_pct="Positif", neutral_pct="Netral", negative_pct="Negatif"))
+    plot_ly(df_long, x=~destination_name, y=~pct, color=~sent,
+            colors=c(Positif="#27ae60",Netral="#f39c12",Negatif="#e74c3c"),
+            type="bar",
+            hovertemplate="%{x}: %{y:.1f}%<extra>%{fullData.name}</extra>") %>%
+      layout(barmode="stack",
+             xaxis=list(title="", tickangle=-20),
+             yaxis=list(title="%", range=c(0,108)),
+             legend=list(orientation="h", y=-0.35)) %>% rp()
+  })
+
+  output$chart_avg_rating <- renderPlotly({
+    df <- sent_filt() %>%
+      filter(!is.nan(avg_rating), !is.na(avg_rating), avg_rating > 0)
+    if (nrow(df)==0) return(NULL)
+    bar_c <- unname(DEST_PAL[df$destination_name])
+    bar_c[is.na(bar_c)] <- "#3498db"
+    plot_ly(df, x=~destination_name, y=~avg_rating, type="bar",
+            marker=list(color=bar_c),
+            hovertemplate="%{x}: %{y:.2f} ★<extra></extra>") %>%
+      layout(xaxis=list(title="", tickangle=-20),
+             yaxis=list(title="Avg Rating ★", range=c(0,5.5)),
+             showlegend=FALSE) %>% rp()
+  })
+
+  output$chart_pie <- renderPlotly({
+    if (nrow(labeled)==0 || !"sentiment_label" %in% names(labeled)) return(NULL)
+    df <- labeled %>% filter(!is.na(sentiment_label)) %>%
+      count(sentiment=sentiment_label)
+    cols <- unname(SENT_COLS[df$sentiment])
+    cols[is.na(cols)] <- "#ccc"
+    plot_ly(df, labels=~sentiment, values=~n, type="pie",
+            marker=list(colors=cols, line=list(color="#fff",width=2)),
+            textinfo="label+percent",
+            hovertemplate="%{label}: %{value}<extra></extra>",
+            hole=0.4) %>%
+      layout(showlegend=TRUE,
+             legend=list(orientation="h", y=-.1, x=.5, xanchor="center"),
+             annotations=list(list(
+               text=paste0("<b>",sum(df$n),"</b><br>ulasan"),
+               x=.5,y=.5,showarrow=FALSE,font=list(size=12,color="#2d3748")
+             ))) %>% rp()
+  })
+
+  output$chart_app_sat <- renderPlotly({
+    if (nrow(app_sat)==0) {
+      return(plot_ly() %>%
+               layout(title=list(text="Jalankan pipeline untuk data Google Play",
+                                 font=list(size=13,color="#718096"))))
+    }
+    app_long <- app_sat %>%
+      select(app_name, satisfied_pct) %>%
+      mutate(dissatisfied_pct = 100 - satisfied_pct) %>%
+      pivot_longer(c(satisfied_pct, dissatisfied_pct),
+                   names_to="type", values_to="pct") %>%
+      mutate(type=recode(type,
+        satisfied_pct="Puas", dissatisfied_pct="Tidak Puas"))
+    plot_ly(app_long, x=~app_name, y=~pct, color=~type,
+            colors=c(Puas="#27ae60","Tidak Puas"="#e74c3c"),
+            type="bar",
+            hovertemplate="%{x}: %{y:.1f}%<extra>%{fullData.name}</extra>") %>%
+      layout(barmode="stack",
+             xaxis=list(title="Aplikasi Travel", tickangle=-20),
+             yaxis=list(title="%", range=c(0,108)),
+             legend=list(orientation="h", y=-0.35)) %>% rp()
+  })
+
+  output$chart_topic_overview <- renderPlotly({
+    if (nrow(lda_by_dest)==0) return(NULL)
+    df <- lda_by_dest %>%
+      filter(destination_name %in% DEST_6) %>%
+      mutate(topic_lbl=paste("Topik",dominant_topic))
+    plot_ly(df, x=~destination_name, y=~pct, color=~topic_lbl,
+            colors=TOPIC_PAL, type="bar",
+            hovertemplate="%{x}: %{y:.1f}%<extra>%{fullData.name}</extra>") %>%
+      layout(barmode="stack",
+             xaxis=list(title="", tickangle=-20),
+             yaxis=list(title="% Dokumen", range=c(0,108)),
+             legend=list(orientation="h", y=-0.35, font=list(size=10))) %>% rp()
+  })
+
+  # ============================================================
+  # TAB 3: PROFIL WISATAWAN (K-MEANS)
+  # ============================================================
+  output$chart_cluster_pie <- renderPlotly({
+    if (nrow(cluster_prof)==0) {
+      return(plot_ly() %>% layout(title="Jalankan pipeline untuk K-Means"))
+    }
+    plot_ly(cluster_prof, labels=~cluster_label, values=~n_reviews,
+            type="pie",
+            marker=list(colors=CLUSTER_PAL, line=list(color="#fff",width=2)),
+            textinfo="label+percent",
+            hovertemplate="%{label}: %{value} ulasan<extra></extra>",
+            hole=0.35) %>%
+      layout(showlegend=TRUE,
+             legend=list(orientation="h", y=-.12, x=.5, xanchor="center")) %>% rp()
+  })
+
+  output$chart_cluster_dest <- renderPlotly({
+    if (nrow(cluster_dest)==0) {
+      return(plot_ly() %>% layout(title="Jalankan pipeline untuk K-Means"))
+    }
+    n_clusters <- length(unique(cluster_dest$cluster_label))
+    pal <- setNames(CLUSTER_PAL[seq_len(n_clusters)],
+                    unique(cluster_dest$cluster_label))
+    plot_ly(cluster_dest, x=~destination_name, y=~pct,
+            color=~cluster_label, colors=pal,
+            type="bar",
+            hovertemplate="%{x}: %{y:.1f}%<extra>%{fullData.name}</extra>") %>%
+      layout(barmode="stack",
+             xaxis=list(title="", tickangle=-20),
+             yaxis=list(title="% Wisatawan", range=c(0,108)),
+             legend=list(orientation="h", y=-0.35)) %>% rp()
+  })
+
+  output$ui_cluster_profiles <- renderUI({
+    if (nrow(cluster_prof)==0) {
+      return(tags$p(style="color:#718096;font-size:13px;",
+        "Jalankan R/preprocessing_ml.R untuk menghasilkan profil klaster."))
+    }
+    pal_map <- c("#e74c3c","#3498db","#f39c12","#27ae60")
+    tags$div(
+      lapply(seq_len(nrow(cluster_prof)), function(i) {
+        row <- cluster_prof[i,]
+        col <- if (i <= length(pal_map)) pal_map[i] else "#888"
+        icon_map <- c("🧗","🏛️","🍜","🏨")
+        ic   <- if (i <= length(icon_map)) icon_map[i] else "👤"
+        tags$div(
+          style=paste0("border-left:4px solid ",col,";padding:10px 14px;",
+                       "margin-bottom:10px;border-radius:0 10px 10px 0;",
+                       "background:linear-gradient(90deg,",
+                       gsub("$","15",col,fixed=TRUE),"10,#fff)"),
+          tags$div(style="display:flex;align-items:center;gap:8px;margin-bottom:5px;",
+            tags$span(style=paste0("font-size:18px;"), ic),
+            tags$span(style="font-size:13px;font-weight:700;color:#1a202c;",
+                      row$cluster_label),
+            tags$span(style=paste0("background:",col,";color:#fff;font-size:10px;",
+                                   "font-weight:700;padding:2px 10px;border-radius:20px;"),
+                      paste0(row$pct_reviews, "% wisatawan"))
+          ),
+          tags$div(style="font-size:11.5px;color:#4a5568;",
+            tags$b("Kata Kunci: "),
+            paste(strsplit(row$top_words,", ")[[1]][1:8], collapse=" · ")
+          )
+        )
+      })
+    )
+  })
+
+  output$ui_cluster_recommendation <- renderUI({
+    recs <- list(
+      "Wisatawan Pantai & Kuliner" = list(d=c("Canggu Bali","Mandalika Lombok"), r="Surf, pantai eksotis & kuliner lokal"),
+      "Petualang Alam"             = list(d=c("Labuan Bajo","Likupang"),          r="Komodo & diving world-class"),
+      "Wisatawan Budaya"           = list(d=c("Danau Toba","Ubud Bali"),           r="Heritage Batak & tradisi Bali"),
+      "Agrowisata & Pedesaan"      = list(d=c("Ubud Bali","Danau Toba"),           r="Sawah, desa & pengalaman lokal")
+    )
+    pal_map <- c("Wisatawan Pantai & Kuliner"="#2980b9","Petualang Alam"="#27ae60",
+                 "Wisatawan Budaya"="#8e44ad","Agrowisata & Pedesaan"="#e67e22")
+    tags$div(
+      lapply(names(recs), function(tipe) {
+        r   <- recs[[tipe]]
+        col <- pal_map[[tipe]]
+        tags$div(
+          style=paste0("padding:9px 12px;margin-bottom:9px;",
+                       "background:linear-gradient(135deg,#f8faff,#f0f7f0);",
+                       "border-radius:10px;border:1px solid #dde;"),
+          tags$div(style=paste0("font-size:12px;font-weight:700;color:",col,";"),
+                   tipe),
+          tags$div(style="font-size:11.5px;color:#2d3748;margin-top:3px;",
+            paste0("✓ ", paste(r$d, collapse=" & ")),
+            tags$br(),
+            tags$em(style="color:#718096;font-size:11px;", r$r)
+          )
+        )
+      })
+    )
+  })
+
+  # ============================================================
+  # TAB 4: PREDIKSI PERMINTAAN
+  # ============================================================
+  output$chart_forecast <- renderPlotly({
+    if (nrow(sarima_fc)==0 || nrow(trends_hist)==0) return(NULL)
+    sel <- input$sel_dest_fc
+    if (length(sel)==0) return(NULL)
+    FC_PAL <- setNames(colorRampPalette(brewer.pal(6,"Set1"))(6),
+                       c("Labuan Bajo","Likupang","Mandalika","Danau Toba","Canggu","Ubud"))
+    p <- plot_ly()
+    for (kw in sel) {
+      col <- FC_PAL[kw]
+      dn  <- KEYWORD_MAP[kw]
+      h   <- trends_hist %>% filter(keyword==kw | destination_name==dn) %>% arrange(date)
+      if (nrow(h)>0)
+        p <- p %>% add_trace(data=h, x=~as.Date(date), y=~search_index,
+                              type="scatter", mode="lines",
+                              name=paste(kw,"(hist)"),
+                              line=list(color=col, width=2),
+                              hovertemplate=paste0(kw,": %{y}<extra></extra>"))
+      fc <- sarima_fc %>% filter(destination_name==dn | keyword==kw)
+      if (nrow(fc)>0)
+        p <- p %>%
+          add_ribbons(data=fc, x=~as.Date(date),
+                      ymin=~lower_95, ymax=~upper_95,
+                      fillcolor=paste0(col,"20"),
+                      line=list(color="transparent"),
+                      showlegend=FALSE, hoverinfo="skip") %>%
+          add_trace(data=fc, x=~as.Date(date), y=~forecast,
+                    type="scatter", mode="lines",
+                    name=paste(kw,"(prediksi)"),
+                    line=list(color=col, width=2, dash="dot"),
+                    hovertemplate=paste0(kw," fc: %{y:.1f}<extra></extra>"))
+    }
+    p %>% layout(
+      xaxis=list(title="Tanggal"),
+      yaxis=list(title="Google Trends Score (0-100)"),
+      legend=list(orientation="h", y=-0.28, font=list(size=10)),
+      hovermode="x unified"
+    ) %>% rp()
+  })
+
+  output$chart_wisman <- renderPlotly({
+    if (nrow(wisman_dest)==0) {
+      return(plot_ly() %>%
+               layout(title=list(text="Data Kemenpar belum diproses",
+                                 font=list(size=13,color="#718096"))))
+    }
+    df <- wisman_dest %>%
+      filter(!is.na(arrivals)) %>%
+      mutate(date=as.Date(date))
+    pal <- c("Bali (Canggu+Ubud)"="#8e44ad","Mandalika Lombok"="#27ae60","Likupang"="#16a085")
+    p <- plot_ly()
+    for (dest in unique(df$destination_name)) {
+      d   <- filter(df, destination_name==dest)
+      col <- if (dest %in% names(pal)) pal[dest] else "#3498db"
+      p   <- p %>% add_trace(data=d, x=~date, y=~arrivals,
+                              type="scatter", mode="lines+markers",
+                              name=dest, line=list(color=col,width=2.5),
+                              marker=list(color=col,size=5),
+                              hovertemplate=paste0(dest,": %{y:,.0f}<extra></extra>"))
+    }
+    p %>% layout(
+      xaxis=list(title=""),
+      yaxis=list(title="Kedatangan Wisman"),
+      legend=list(orientation="h", y=-0.25),
+      hovermode="x unified"
+    ) %>% rp()
+  })
+
+  output$tbl_forecast_next <- renderDT({
+    if (nrow(sarima_fc)==0) return(datatable(tibble()))
+    sel <- input$sel_dest_fc
+    df  <- sarima_fc
+    if (length(sel)>0) {
+      nms <- KEYWORD_MAP[sel]
+      df  <- df %>% filter(destination_name %in% nms | keyword %in% sel)
+    }
+    df %>%
+      arrange(date) %>% slice_head(n=24) %>%
+      select(Destinasi=destination_name, Tanggal=date,
+             Prediksi=forecast, Lo95=lower_95, Hi95=upper_95) %>%
+      mutate(across(where(is.numeric), ~round(.x,1))) %>%
+      datatable(options=list(pageLength=8, dom="t", scrollX=TRUE),
+                rownames=FALSE, class="compact hover")
+  })
+
+  # ============================================================
+  # TAB 5: REKOMENDASI
+  # ============================================================
+  compare_data <- reactive({
+    if (nrow(dest_scores)>0) return(dest_scores)
+    if (nrow(sentiment_by)==0) return(tibble())
+    sentiment_by %>%
+      mutate(
+        sent_score    = positive_pct,
+        rat_score     = rescale(pmax(ifelse(is.nan(avg_rating)|is.na(avg_rating)|avg_rating==0,
+                                            0,avg_rating),0), to=c(0,100)),
+        vol_score     = rescale(total_reviews, to=c(0,100)),
+        trend_score   = 50,
+        composite_score=rowMeans(cbind(sent_score,rat_score,vol_score,trend_score),na.rm=TRUE)
+      )
+  })
+
+  output$chart_radar <- renderPlotly({
+    df <- compare_data()
+    if (nrow(df)==0) return(NULL)
+    dims <- c("Sentimen+","Rating","Tren Digital","Volume Ulasan")
+    cols <- c("sent_score","rat_score","trend_score","vol_score")
+    p <- plot_ly(type="scatterpolar", fill="toself", mode="markers")
+    for (i in seq_len(nrow(df))) {
+      v   <- as.numeric(df[i, cols])
+      col <- DEST_PAL[df$destination_name[i]]
+      p <- p %>% add_trace(
+        r=c(v,v[1]), theta=c(dims,dims[1]),
+        name=df$destination_name[i],
+        line=list(color=col, width=2),
+        fillcolor=paste0(col,"35"),
+        hovertemplate=paste0(df$destination_name[i],
+                             "<br>%{theta}: %{r:.1f}<extra></extra>")
+      )
+    }
+    p %>% layout(
+      polar=list(radialaxis=list(visible=TRUE, range=c(0,110),
+                                 gridcolor="#e2e8f0", tickfont=list(size=9))),
+      legend=list(font=list(size=10))
+    ) %>% rp()
+  })
+
+  output$chart_ranking <- renderPlotly({
+    df <- compare_data()
+    if (nrow(df)==0) return(NULL)
+    score_col <- if ("composite_score" %in% names(df)) "composite_score" else "sent_score"
+    df$score_ <- df[[score_col]]
+    df <- df %>% arrange(score_)
+    bar_c <- unname(DEST_PAL[df$destination_name])
+    bar_c[is.na(bar_c)] <- "#3498db"
+    plot_ly(df, x=~score_, y=~reorder(destination_name, score_),
+            type="bar", orientation="h",
+            marker=list(color=bar_c),
+            text=~round(score_,1), textposition="outside",
+            hovertemplate="%{y}: %{x:.1f}<extra></extra>") %>%
+      layout(xaxis=list(title="Skor Komposit (0-100)", range=c(0,115)),
+             yaxis=list(title=""), showlegend=FALSE) %>% rp()
+  })
+
+  output$ui_tourist_rec <- renderUI({
+    sel   <- input$sel_tourist_type
+    recs <- list(
+      all                          = list("Ubud Bali"="#8e44ad","Labuan Bajo"="#d35400",
+                                          "Mandalika Lombok"="#27ae60"),
+      "Wisatawan Pantai & Kuliner" = list("Canggu Bali"="#2980b9","Mandalika Lombok"="#27ae60"),
+      "Petualang Alam"             = list("Labuan Bajo"="#d35400","Likupang"="#16a085"),
+      "Wisatawan Budaya"           = list("Danau Toba"="#c0392b","Ubud Bali"="#8e44ad"),
+      "Agrowisata & Pedesaan"      = list("Ubud Bali"="#8e44ad","Danau Toba"="#c0392b")
+    )
+    key     <- if (sel %in% names(recs)) sel else "all"
+    pick    <- recs[[key]]
+    descs <- c(
+      "Ubud Bali"="Budaya, yoga, rice terrace & villa premium",
+      "Labuan Bajo"="Komodo dragon, diving & pemandangan dramatis",
+      "Mandalika Lombok"="Pantai eksotis, MotoGP circuit & pasir putih",
+      "Canggu Bali"="Surf, café hopping & digital nomad lifestyle",
+      "Danau Toba"="Danau vulkanik, budaya Batak & agrowisata",
+      "Likupang"="Diving world-class, ekosistem terumbu karang unik"
+    )
+    tags$div(
+      lapply(seq_along(pick), function(i) {
+        d   <- names(pick)[i]
+        col <- pick[[i]]
+        geo <- DEST_GEO %>% filter(destination_name==d)
+        scr <- if (nrow(dest_scores)>0) {
+          s <- dest_scores %>% filter(destination_name==d)
+          if (nrow(s)>0) s$composite_score[1] else 70
+        } else 70
+        photo_url <- if (d %in% names(DEST_PHOTOS)) DEST_PHOTOS[[d]] else NULL
+        maps_url  <- if (d %in% names(MAPS_LINKS))  MAPS_LINKS[[d]]  else "#"
+        bk        <- if (d %in% names(BOOKING_LINKS)) BOOKING_LINKS[[d]] else NULL
+        tags$div(
+          style=paste0("border:1px solid #dde;border-radius:12px;",
+                       "margin-bottom:10px;overflow:hidden;"),
+          if (!is.null(photo_url)) tags$div(
+            style="position:relative;",
+            tags$img(src=photo_url,
+                     style="width:100%;height:110px;object-fit:cover;display:block;"),
+            tags$div(
+              style=paste0("position:absolute;bottom:0;left:0;right:0;",
+                           "background:linear-gradient(transparent,rgba(0,0,0,.65));",
+                           "padding:7px 12px;"),
+              tags$span(style="color:#fff;font-size:11px;font-weight:700;",
+                        paste0(if(nrow(geo)>0) geo$icon else "🏖", " ", d))
+            )
+          ),
+          tags$div(
+            style="padding:11px 14px;background:linear-gradient(135deg,#f8faff,#f0faf8);",
+            tags$div(
+              style="display:flex;justify-content:space-between;align-items:center;",
+              tags$div(
+                tags$div(style=paste0("font-size:13.5px;font-weight:700;color:",col,";"),
+                         paste0(if(nrow(geo)>0) geo$icon else "🏖", " ", d)),
+                tags$div(style="font-size:11.5px;color:#4a5568;margin-top:2px;", descs[d])
+              ),
+              tags$span(style=paste0("background:",col,";color:#fff;font-size:11px;",
+                                     "font-weight:700;padding:3px 12px;border-radius:20px;"),
+                        paste0(round(scr,0)," pt"))
+            ),
+            tags$div(
+              style="margin-top:7px;",
+              tags$a(href=maps_url, target="_blank", class="maps-link",
+                     "📍 Lihat di Google Maps"),
+              if (!is.null(bk)) tags$div(
+                class="booking-btns",
+                tags$a(href=bk$traveloka, target="_blank", class="bk-btn tvk", "Traveloka"),
+                tags$a(href=bk$booking,   target="_blank", class="bk-btn bkc", "Booking.com"),
+                tags$a(href=bk$tiket,     target="_blank", class="bk-btn tkt", "Tiket.com"),
+                tags$a(href=bk$airbnb,    target="_blank", class="bk-btn abn", "Airbnb")
+              )
+            )
+          )
+        )
+      })
+    )
+  })
+
+  output$ui_policy_rec <- renderUI({
+    recs <- list(
+      list(dest="Likupang",        priority="Tinggi",  col="#e74c3c",
+           action="Kampanye digital 'Hidden Gem Indonesia' — gap besar antara potensi ekologis vs awareness"),
+      list(dest="Mandalika Lombok",priority="Tinggi",  col="#e74c3c",
+           action="Leverage momentum MotoGP untuk wisata sepanjang tahun, bukan hanya event"),
+      list(dest="Danau Toba",      priority="Sedang",  col="#f39c12",
+           action="Pengembangan heritage tourism + Toba Caldera UNESCO Global Geopark"),
+      list(dest="Labuan Bajo",     priority="Sedang",  col="#f39c12",
+           action="Kelola carrying capacity Taman Nasional Komodo & diversifikasi paket wisata"),
+      list(dest="Canggu Bali",     priority="Monitor", col="#3498db",
+           action="Regulasi digital nomad ecosystem & sustainable tourism framework"),
+      list(dest="Ubud Bali",       priority="Baik",    col="#27ae60",
+           action="Pertahankan kualitas — fokus pada preservation budaya & pengalaman autentik")
+    )
+    tags$div(
+      lapply(recs, function(r) {
+        tags$div(
+          style=paste0("padding:9px 13px;margin-bottom:8px;",
+                       "border-left:3px solid ",r$col,";",
+                       "background:#f8faff;border-radius:0 9px 9px 0;"),
+          tags$div(style="display:flex;justify-content:space-between;",
+            tags$span(style="font-size:12.5px;font-weight:700;color:#1a202c;",r$dest),
+            tags$span(style=paste0("background:",r$col,";color:#fff;",
+                                   "font-size:10px;font-weight:700;",
+                                   "padding:2px 9px;border-radius:20px;"),
+                      r$priority)
+          ),
+          tags$div(style="font-size:11.5px;color:#4a5568;margin-top:3px;", r$action)
+        )
+      })
+    )
+  })
+
+  output$tbl_compare <- renderDT({
+    df <- compare_data()
+    if (nrow(df)==0) return(datatable(tibble()))
+    score_col <- if ("composite_score" %in% names(df)) "composite_score" else "sent_score"
+    display <- data.frame(
+      Destinasi       = df$destination_name,
+      `Sentimen+ (%)` = round(df$sent_score, 1),
+      Rating          = round(df$rat_score, 1),
+      `Tren Digital`  = round(df$trend_score, 1),
+      Volume          = round(df$vol_score, 1),
+      Komposit        = round(df[[score_col]], 1),
+      check.names     = FALSE
+    ) %>% arrange(desc(Komposit))
+    datatable(display,
+              options=list(dom="t", scrollX=TRUE, pageLength=10),
+              rownames=FALSE, class="compact hover stripe") %>%
+      formatStyle("Komposit",
+                  background=styleColorBar(c(0,100),"#d4efdf"),
+                  backgroundSize="98% 70%", backgroundRepeat="no-repeat",
+                  backgroundPosition="center")
+  })
+
+  # ============================================================
+  # TAB 6: EXPLORER DATA
+  # ============================================================
+  reviews_filt <- reactive({
+    df <- labeled
+    if (nrow(df)==0) return(tibble())
+    if (!is.null(input$exp_dest) && input$exp_dest != "all")
+      df <- filter(df, destination_name == input$exp_dest)
+    sent_col <- if ("sentiment_label" %in% names(df)) "sentiment_label" else NULL
+    if (!is.null(sent_col) && !is.null(input$exp_sent) && input$exp_sent != "all")
+      df <- filter(df, .data[[sent_col]] == input$exp_sent)
+    if (!is.null(input$exp_rating))
+      df <- filter(df, rating >= input$exp_rating[1], rating <= input$exp_rating[2])
+    df
+  })
+
+  output$ui_exp_stats <- renderUI({
+    df <- reviews_filt()
+    tags$div(style="font-size:11.5px;line-height:2.1;color:#4a5568;",
+      tags$span(style="font-weight:600;", "Ditemukan: "), nrow(df), " ulasan", tags$br(),
+      if (nrow(df) > 0 && "rating" %in% names(df)) {
+        avg <- mean(df$rating, na.rm=TRUE)
+        tags$span(paste0("Avg rating: ", round(avg, 2), " ★"))
+      },
+      if (nrow(df) > 0 && "sentiment_label" %in% names(df)) {
+        n_pos <- sum(df$sentiment_label == "positive", na.rm=TRUE)
+        tags$div(paste0("Positif: ", n_pos, " (", round(n_pos/max(nrow(df),1)*100,0), "%)"))
+      }
+    )
+  })
+
+  output$tbl_reviews <- renderDT({
+    df <- reviews_filt()
+    if (nrow(df)==0) return(datatable(tibble()))
+    sent_col <- if ("sentiment_label" %in% names(df)) "sentiment_label" else NULL
+    display <- df %>%
+      select(
+        Destinasi = destination_name,
+        Rating    = rating,
+        Sentimen  = if (!is.null(sent_col)) all_of(sent_col) else starts_with("rating"),
+        Prob      = prob_positive,
+        Ulasan    = review_text,
+        Tanggal   = review_date
+      ) %>%
+      slice_sample(n = min(500, nrow(df)))
+    dt <- datatable(display,
+                    options=list(pageLength=10, scrollX=TRUE, dom="ftp"),
+                    rownames=FALSE, class="compact")
+    if ("Sentimen" %in% names(display))
+      dt <- dt %>% formatStyle("Sentimen",
+        color=styleEqual(c("positive","negative","neutral"),
+                         c("#27ae60","#e74c3c","#f39c12")),
+        fontWeight="bold")
+    dt
+  })
+
+  output$btn_download <- downloadHandler(
+    filename = function() paste0("reviews_export_", Sys.Date(), ".csv"),
+    content  = function(file) write_csv(reviews_filt(), file)
+  )
+
+  output$chart_rating_dist <- renderPlotly({
+    df <- reviews_filt()
+    if (nrow(df)==0 || !"rating" %in% names(df)) return(NULL)
+    d  <- df %>% filter(!is.na(rating), rating > 0) %>%
+      count(rating=factor(rating, levels=1:5))
+    pal <- c("#e74c3c","#e67e22","#f39c12","#2ecc71","#27ae60")
+    plot_ly(d, x=~rating, y=~n, type="bar",
+            marker=list(color=pal, line=list(color="#fff",width=1)),
+            hovertemplate="Rating %{x}: %{y} ulasan<extra></extra>") %>%
+      layout(xaxis=list(title="Rating ★"),
+             yaxis=list(title="Jumlah Ulasan"),
+             showlegend=FALSE) %>% rp()
+  })
+
+  output$chart_timeline <- renderPlotly({
+    df <- reviews_filt()
+    if (nrow(df)==0 || !"review_date" %in% names(df)) return(NULL)
+    d <- df %>%
+      mutate(month=floor_date(as.Date(review_date, format="%Y-%m-%d"), "month")) %>%
+      filter(!is.na(month)) %>%
+      count(month, destination_name)
+    if (nrow(d)==0) return(NULL)
+    p <- plot_ly()
+    for (dn in unique(d$destination_name)) {
+      dd  <- filter(d, destination_name==dn)
+      col <- DEST_PAL[dn]
+      p   <- p %>% add_trace(data=dd, x=~month, y=~n, type="scatter",
+                              mode="lines+markers", name=dn,
+                              line=list(color=col,width=2),
+                              marker=list(color=col,size=4))
+    }
+    p %>% layout(xaxis=list(title=""), yaxis=list(title="Jumlah Ulasan"),
+                 legend=list(orientation="h",y=-0.3,font=list(size=10)),
+                 hovermode="x unified") %>% rp()
+  })
+
+  # ============================================================
+  # FEATURE 5: HALAMAN DESTINASI LENGKAP
+  # ============================================================
+  observeEvent(input$sel_dest_page, {
+    sel_dest_rv(input$sel_dest_page)
+    rv_ai_dest(NULL)
+  })
+
+  output$ui_dest_page <- renderUI({
+    d    <- sel_dest_rv()
+    info <- DEST_INFO[[d]]
+    geo  <- DEST_GEO %>% filter(destination_name == d)
+    photo <- if (d %in% names(DEST_PHOTOS)) DEST_PHOTOS[[d]] else NULL
+    maps_url <- if (d %in% names(MAPS_LINKS)) MAPS_LINKS[[d]] else "#"
+    bk   <- if (d %in% names(BOOKING_LINKS)) BOOKING_LINKS[[d]] else NULL
+    scr  <- if (nrow(dest_scores)>0) {
+      s <- dest_scores %>% filter(destination_name==d)
+      if (nrow(s)>0) round(s$composite_score[1],1) else "—"
+    } else "—"
+
+    tier_class <- list(Luxury="lux", Mid="mid", Budget="bgt")
+    tier_icon  <- list(Luxury="⭐⭐⭐⭐⭐", Mid="⭐⭐⭐", Budget="⭐⭐")
+
+    fluidRow(
+      column(5,
+        box(width=NULL, status="primary",
+          if (!is.null(photo)) tags$div(class="dest-hero",
+            tags$img(src=photo, alt=d),
+            tags$div(class="dest-hero-overlay",
+              tags$div(class="dest-hero-title", paste(info$emoji, d)),
+              tags$div(class="dest-hero-tag", info$tagline)
+            )
+          ),
+          tags$div(style="padding:4px 0;",
+            tags$div(style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;",
+              tags$span(style="background:#3498db;color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;",
+                        paste0("⭐ ", scr, " pt")),
+              tags$span(style="background:#27ae60;color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;",
+                        paste0("📅 ", info$best_months)),
+              tags$span(style="background:#8e44ad;color:#fff;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:700;",
+                        paste0("💰 ", info$budget_est))
+            ),
+            tags$a(href=maps_url, target="_blank", class="maps-link",
+                   style="margin-bottom:8px;display:inline-flex;",
+                   "📍 Buka Google Maps"),
+            if (!is.null(bk)) tags$div(class="booking-btns",
+              tags$a(href=bk$traveloka, target="_blank", class="bk-btn tvk", "Traveloka"),
+              tags$a(href=bk$booking,   target="_blank", class="bk-btn bkc", "Booking.com"),
+              tags$a(href=bk$tiket,     target="_blank", class="bk-btn tkt", "Tiket.com"),
+              tags$a(href=bk$airbnb,    target="_blank", class="bk-btn abn", "Airbnb")
+            )
+          ),
+          tags$div(class="dest-sec-title","🌟 Highlights Utama"),
+          tags$div(class="dest-highlight-grid",
+            lapply(info$highlights, function(h)
+              tags$div(class="dest-highlight-item", "✓", h))
+          ),
+          tags$div(class="dest-sec-title","🚌 Transportasi"),
+          tags$ul(style="font-size:12px;color:#4a5568;line-height:2;padding-left:18px;",
+            lapply(info$transport, tags$li)),
+
+          # ── Vibe Check ──────────────────────────────────────
+          {
+            sent_row <- if (nrow(sentiment_by) > 0)
+              sentiment_by %>% filter(destination_name == d) else tibble()
+            if (nrow(sent_row) > 0) {
+              pos <- round(sent_row$positive_pct[1], 1)
+              neu <- round(sent_row$neutral_pct[1],  1)
+              neg <- round(sent_row$negative_pct[1], 1)
+              rating_val <- sent_row$avg_rating[1]
+              rating_str <- if (!is.na(rating_val) && !is.nan(rating_val) && rating_val > 0)
+                paste0(" · ⭐ ", round(rating_val, 2), " / 5.0") else ""
+              tagList(
+                tags$div(class="dest-sec-title", paste0("💬 Vibe Check", rating_str)),
+                tags$div(class="tour-vibe-section",
+                  tags$div(class="tour-vibe-headline",
+                    paste0(pos, "% wisatawan memberikan ulasan positif")),
+                  tags$div(class="tour-vibe-row",
+                    tags$span(class="tour-vibe-lbl", "Positif"),
+                    tags$div(class="tour-vibe-track",
+                      tags$div(class="tour-vibe-fill tour-vibe-pos",
+                               style=paste0("width:",pos,"%"))),
+                    tags$span(class="tour-vibe-pct",
+                              style="color:#10b981;", paste0(pos, "%"))
+                  ),
+                  tags$div(class="tour-vibe-row",
+                    tags$span(class="tour-vibe-lbl", "Netral"),
+                    tags$div(class="tour-vibe-track",
+                      tags$div(class="tour-vibe-fill tour-vibe-neu",
+                               style=paste0("width:",neu,"%"))),
+                    tags$span(class="tour-vibe-pct",
+                              style="color:#f59e0b;", paste0(neu, "%"))
+                  ),
+                  tags$div(class="tour-vibe-row",
+                    tags$span(class="tour-vibe-lbl", "Negatif"),
+                    tags$div(class="tour-vibe-track",
+                      tags$div(class="tour-vibe-fill tour-vibe-neg",
+                               style=paste0("width:",neg,"%"))),
+                    tags$span(class="tour-vibe-pct",
+                              style="color:#ef4444;", paste0(neg, "%"))
+                  )
+                )
+              )
+            } else tags$div()
+          },
+
+          # ── Topic Tags from LDA ──────────────────────────────
+          {
+            lda_dest_row <- if (nrow(lda_by_dest) > 0)
+              lda_by_dest %>% filter(destination_name == d) %>%
+                arrange(desc(pct)) %>% slice_head(n=3)
+              else tibble()
+            if (nrow(lda_dest_row) > 0) {
+              tagList(
+                tags$div(class="dest-sec-title","🏷️ Paling Banyak Dibahas"),
+                tags$div(class="tour-topic-wrap",
+                  lapply(lda_dest_row$dominant_topic, function(t) {
+                    lbl <- if (!is.null(TOPIC_LABELS[as.character(t)]) &&
+                               !is.na(TOPIC_LABELS[as.character(t)]))
+                      TOPIC_LABELS[as.character(t)] else paste("Topik", t)
+                    tags$span(class="tour-topic-tag", "🏷", lbl)
+                  })
+                )
+              )
+            } else tags$div()
+          }
+        )
+      ),
+      column(7,
+        box(width=NULL, status="success",
+          tags$div(class="dest-sec-title","🏨 Pilihan Akomodasi"),
+          lapply(info$hotels, function(h) {
+            cls <- tier_class[[h$tier]]
+            ic  <- tier_icon[[h$tier]]
+            tags$div(class=paste("dest-hotel-row", cls),
+              tags$div(
+                tags$span(style="font-weight:700;", ic, " ", h$name), tags$br(),
+                tags$span(style="color:#718096;font-size:11px;", h$tier, " · ", h$price)
+              )
+            )
+          }),
+          tags$div(class="dest-sec-title","📅 Itinerary 3 Hari"),
+          lapply(names(info$itinerary), function(day)
+            tags$div(class="dest-itin-day",
+              tags$div(class="dest-itin-label", day),
+              info$itinerary[[day]]
+            )
+          ),
+          tags$div(class="dest-sec-title","💡 Tips Wisatawan"),
+          lapply(seq_along(info$tips), function(i)
+            tags$div(class="dest-tip-item",
+              tags$span(style="color:#0f766e;font-weight:800;flex-shrink:0;", paste0(i, ".")),
+              info$tips[[i]]
+            )
+          )
+        ),
+
+        # ── Review Quotes ────────────────────────────────────
+        {
+          quotes <- if (nrow(labeled) > 0 && "sentiment_label" %in% names(labeled)) {
+            labeled %>%
+              filter(destination_name == d,
+                     sentiment_label == "positive",
+                     nchar(trimws(review_text)) >= 40,
+                     nchar(trimws(review_text)) <= 260) %>%
+              arrange(desc(prob_positive)) %>%
+              slice_head(n = 3)
+          } else tibble()
+          if (nrow(quotes) > 0) {
+            tags$div(class="tour-quote-section", style="margin-bottom:16px;",
+              tags$div(class="tour-quote-title",
+                icon("comments"), " Cerita Wisatawan"),
+              lapply(seq_len(nrow(quotes)), function(i) {
+                q <- quotes[i,]
+                stars <- paste(rep("★", min(round(q$rating), 5)), collapse="")
+                txt   <- trimws(q$review_text)
+                if (nchar(txt) > 200) txt <- paste0(substr(txt, 1, 197), "…")
+                tags$div(class="tour-review-card",
+                  tags$div(class="tour-review-text", txt),
+                  tags$div(class="tour-review-meta",
+                    tags$span(class="tour-star", stars),
+                    tags$span(class="tour-review-src", "Google Maps")
+                  )
+                )
+              })
+            )
+          } else tags$div()
+        },
+
+        box(width=NULL, status="info",
+          title=tagList(icon("wand-magic-sparkles"),"AI Travel Guide — Gemini"),
+          actionButton("btn_ai_dest", "Generate Panduan AI",
+                       icon=icon("lightbulb"), class="ai-btn"),
+          tags$br(), tags$br(),
+          uiOutput("ui_ai_dest_output")
+        )
+      )
+    )
+  })
+
+  observeEvent(input$btn_ai_dest, {
+    d   <- sel_dest_rv()
+    key <- api_key()
+    if (nchar(trimws(key)) == 0) {
+      rv_ai_dest("⚠️ Masukkan Gemini API Key di tab Pengaturan AI.")
+      return()
+    }
+    info <- DEST_INFO[[d]]
+    withProgress(message="Generating panduan AI...", value=0.6, {
+      prompt <- paste0(
+        "Anda adalah travel blogger & expert wisata Indonesia. Buat panduan perjalanan singkat ",
+        "untuk ", d, " (", info$tagline, ") dalam bahasa Indonesia. ",
+        "Sertakan: (1) 3 alasan wajib dikunjungi, (2) aktivitas tersembunyi/off-beaten-path, ",
+        "(3) tips budget terbaik, (4) waktu ideal dan prediksi tren kunjungan. ",
+        "Format: 4 bagian pendek, masing-masing 2-3 kalimat. Tone: informatif tapi menarik."
+      )
+      result <- call_gemini(prompt, key)
+      rv_ai_dest(if (!is.null(result)) result else "❌ Gagal menghubungi Gemini API.")
+    })
+  })
+
+  output$ui_ai_dest_output <- renderUI({
+    txt <- rv_ai_dest()
+    if (is.null(txt))
+      return(tags$p(style="color:#718096;font-size:12px;font-style:italic;",
+                    "Klik tombol untuk panduan AI personal tentang destinasi ini."))
+    if (startsWith(txt, "⚠️") || startsWith(txt, "❌"))
+      return(tags$div(style="color:#e74c3c;font-size:12.5px;", txt))
+    tags$div(class="ai-insight-box",
+      tags$div(style="font-size:12px;font-weight:700;color:#2c5282;margin-bottom:8px;",
+               paste0("✨ Gemini AI — ", sel_dest_rv())),
+      tags$div(class="ai-insight-text", HTML(gsub("\n","<br>",txt)))
+    )
+  })
+
+  # ============================================================
+  # FEATURE 8: DATA STATUS
+  # ============================================================
+  output$ui_data_status <- renderUI({
+    files <- list(
+      list(label="labeled_reviews.csv",   key=labeled,      n_col="destination_name"),
+      list(label="sentiment_by_dest.csv", key=sentiment_by, n_col="destination_name"),
+      list(label="tourist_clusters.csv",  key=clusters,     n_col=NULL),
+      list(label="lda_top_terms.csv",     key=lda_terms,    n_col=NULL),
+      list(label="sarima_forecast.csv",   key=sarima_fc,    n_col="destination_name"),
+      list(label="wisman_monthly.csv",    key=wisman_m,     n_col=NULL),
+      list(label="destination_scores.csv",key=dest_scores,  n_col="destination_name"),
+      list(label="app_satisfaction.csv",  key=app_sat,      n_col=NULL),
+      list(label="googleplay_labeled.csv",key=play_labeled, n_col=NULL)
+    )
+    total_reviews <- nrow(labeled)
+    tags$div(
+      tags$div(style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;",
+        tags$div(style="background:#e8f5e9;border-radius:10px;padding:12px 16px;text-align:center;",
+          tags$div(style="font-size:22px;font-weight:800;color:#27ae60;", total_reviews),
+          tags$div(style="font-size:11px;color:#4a5568;", "Total Ulasan GMaps")),
+        tags$div(style="background:#e3f2fd;border-radius:10px;padding:12px 16px;text-align:center;",
+          tags$div(style="font-size:22px;font-weight:800;color:#1565c0;", nrow(dest_scores)),
+          tags$div(style="font-size:11px;color:#4a5568;", "Destinasi Teranalisis")),
+        tags$div(style="background:#f3e5f5;border-radius:10px;padding:12px 16px;text-align:center;",
+          tags$div(style="font-size:22px;font-weight:800;color:#7b1fa2;",
+                   sum(sapply(files, function(f) nrow(f$key) > 0))),
+          tags$div(style="font-size:11px;color:#4a5568;", paste0("File Tersedia / ", length(files))))
+      ),
+      tags$div(style="font-size:11.5px;font-weight:700;color:#4a5568;letter-spacing:.8px;text-transform:uppercase;margin-bottom:8px;",
+               "Status File Output Pipeline ML"),
+      lapply(files, function(f) {
+        ok  <- nrow(f$key) > 0
+        cls <- if (ok) "data-status-ok" else "data-status-missing"
+        lbl <- if (ok) paste0("✓ ", nrow(f$key), " baris") else "✗ Belum diproses"
+        path <- file.path(PROC_DIR, f$label)
+        mtime <- if (file.exists(path))
+          format(file.mtime(path), "%Y-%m-%d %H:%M") else "—"
+        tags$div(class="data-status-row",
+          tags$span(style="font-weight:600;", f$label),
+          tags$div(style="display:flex;gap:16px;align-items:center;",
+            tags$span(class=cls, lbl),
+            tags$span(style="color:#a0aec0;font-size:11px;", mtime)
+          )
+        )
+      }),
+      tags$div(style="margin-top:12px;padding:10px 14px;background:#fffbeb;border-radius:9px;border:1px solid #f6e05e;font-size:12px;color:#744210;",
+        tags$b("💡 Update data: "), "Jalankan ", tags$code("Rscript R/preprocessing_ml.R"),
+        " dari folder root project untuk memperbarui semua file output pipeline."
+      )
+    )
+  })
+
+  # ============================================================
+  # PHOTO GALLERY (Beranda)
+  # ============================================================
+  output$ui_photo_gallery <- renderUI({
+    tags$div(class="photo-gallery",
+      lapply(DEST_6, function(d) {
+        geo   <- DEST_GEO %>% filter(destination_name == d)
+        scr   <- if (nrow(dest_scores) > 0) {
+          s <- dest_scores %>% filter(destination_name == d)
+          if (nrow(s) > 0) round(s$composite_score[1], 0) else "—"
+        } else "—"
+        photo_url <- if (d %in% names(DEST_PHOTOS)) DEST_PHOTOS[[d]] else NULL
+        maps_url  <- if (d %in% names(MAPS_LINKS))  MAPS_LINKS[[d]]  else "#"
+        region    <- if (nrow(geo) > 0) geo$region    else ""
+        ico       <- if (nrow(geo) > 0) geo$icon      else "🏖"
+        tags$div(
+          class="photo-card",
+          onclick=paste0("window.open('", maps_url, "','_blank')"),
+          if (!is.null(photo_url))
+            tags$img(src=photo_url, alt=d),
+          tags$div(class="photo-overlay",
+            tags$div(class="photo-title", paste0(ico, " ", d)),
+            tags$div(class="photo-subtitle", paste0("Skor: ", scr, " · ", region))
+          )
+        )
+      })
+    )
+  })
+
+  rv_ai_overview    <- reactiveVal(NULL)
+  rv_ai_rekomendasi <- reactiveVal(NULL)
+
+  # ============================================================
+  # GEMINI AI INSIGHT
+  # ============================================================
+  observeEvent(input$btn_ai_overview, {
+    key <- api_key()
+    if (nchar(trimws(key)) == 0) {
+      rv_ai_overview("⚠️ Masukkan Gemini API Key di tab Pengaturan AI terlebih dahulu.")
+      return()
+    }
+    withProgress(message = "Menghubungi Gemini AI...", value = 0.6, {
+      scores_txt <- if (nrow(dest_scores) > 0) {
+        df_s <- dest_scores %>% arrange(desc(composite_score))
+        paste(sprintf("%s (%.1f)", df_s$destination_name, df_s$composite_score), collapse = ", ")
+      } else {
+        "Ubud Bali (92.7), Danau Toba (62.1), Labuan Bajo (57.5), Mandalika (54.8), Canggu (48.2), Likupang (45.5)"
+      }
+      prompt <- paste0(
+        "Anda adalah konsultan pariwisata senior Indonesia. Berikan insight strategis ",
+        "dalam bahasa Indonesia (4-5 poin bullet, singkat dan actionable) berdasarkan data ML berikut:\n\n",
+        "Ranking destinasi (skor komposit 0-100): ", scores_txt, "\n",
+        "SVM #1 Accuracy: 96.57% | K-Means: 4 cluster | LDA: 7 topik | SARIMA: 26 minggu\n",
+        "Segmen wisatawan: Wisatawan Pantai & Kuliner (62.4%), Petualang Alam (13.1%), ",
+        "Agrowisata & Pedesaan (12.4%), Wisatawan Budaya (12.1%)\n\n",
+        "Fokus pada: destinasi prioritas untuk promosi, destinasi yang perlu intervensi, dan peluang untapped."
+      )
+      result <- call_gemini(prompt, key)
+      rv_ai_overview(if (!is.null(result)) result else "❌ Gagal menghubungi Gemini API. Periksa API key Anda.")
+    })
+  })
+
+  output$ui_ai_overview <- renderUI({
+    txt <- rv_ai_overview()
+    if (is.null(txt))
+      return(tags$p(style="color:#718096;font-size:12px;font-style:italic;",
+                    "Klik tombol untuk generate insight AI berdasarkan hasil pipeline ML."))
+    if (startsWith(txt, "⚠️") || startsWith(txt, "❌"))
+      return(tags$div(style="color:#e74c3c;font-size:12.5px;margin-top:4px;", txt))
+    tags$div(class="ai-insight-box",
+      tags$div(style="font-size:12px;font-weight:700;color:#2c5282;margin-bottom:8px;",
+               "✨ Gemini AI Analysis"),
+      tags$div(class="ai-insight-text", HTML(gsub("\n", "<br>", txt)))
+    )
+  })
+
+  observeEvent(input$btn_ai_rekomendasi, {
+    key <- api_key()
+    sel <- input$sel_tourist_type
+    if (nchar(trimws(key)) == 0) {
+      rv_ai_rekomendasi("⚠️ Masukkan Gemini API Key di tab Pengaturan AI terlebih dahulu.")
+      return()
+    }
+    tipe_txt <- switch(sel,
+      all                          = "semua tipe wisatawan",
+      "Wisatawan Pantai & Kuliner" = "wisatawan pantai & kuliner (surf, kuliner, pantai eksotis)",
+      "Petualang Alam"             = "petualang alam (diving, trekking, wildlife)",
+      "Wisatawan Budaya"           = "wisatawan budaya (heritage, tradisi, museum)",
+      "Agrowisata & Pedesaan"      = "wisatawan agrowisata & pedesaan (sawah, desa, pengalaman lokal)",
+      "semua tipe wisatawan"
+    )
+    withProgress(message = "Generating rekomendasi AI...", value = 0.6, {
+      prompt <- paste0(
+        "Anda adalah travel advisor berpengalaman. Berikan rekomendasi perjalanan personal ",
+        "(4 poin bullet, bahasa Indonesia, singkat dan actionable) untuk ", tipe_txt,
+        " yang ingin mengunjungi destinasi prioritas Indonesia (Bali, Labuan Bajo, Mandalika, ",
+        "Danau Toba, Likupang). Sertakan: waktu terbaik, aktivitas utama, tips hemat, dan satu hidden gem."
+      )
+      result <- call_gemini(prompt, key)
+      rv_ai_rekomendasi(if (!is.null(result)) result else "❌ Gagal menghubungi Gemini API.")
+    })
+  })
+
+  output$ui_ai_rekomendasi <- renderUI({
+    txt <- rv_ai_rekomendasi()
+    if (is.null(txt))
+      return(tags$p(style="color:#718096;font-size:12px;font-style:italic;",
+                    "Pilih tipe wisatawan, lalu klik tombol untuk rekomendasi personal dari Gemini AI."))
+    if (startsWith(txt, "⚠️") || startsWith(txt, "❌"))
+      return(tags$div(style="color:#e74c3c;font-size:12.5px;margin-top:4px;", txt))
+    tags$div(class="ai-insight-box",
+      tags$div(style="font-size:12px;font-weight:700;color:#2c5282;margin-bottom:8px;",
+               "✨ Gemini AI Travel Tips"),
+      tags$div(class="ai-insight-text", HTML(gsub("\n", "<br>", txt)))
+    )
+  })
+
+}
+
+shinyApp(ui, server)

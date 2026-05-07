@@ -1,0 +1,85 @@
+destination_name,dominant_topic,count,pct
+Bali Bali,1,30,7.9
+Bali Bali,2,26,6.8
+Bali Bali,3,80,20.9
+Bali Bali,4,20,5.2
+Bali Bali,5,15,3.9
+Bali Bali,6,202,52.9
+Bali Bali,7,9,2.4
+"Bali, Canggu",3,1,100
+"Bali, Labuan Bajo",1,1,50
+"Bali, Labuan Bajo",6,1,50
+"Bali, Likupang",1,2,50
+"Bali, Likupang",2,1,25
+"Bali, Likupang",4,1,25
+"Bali, Lombok",1,2,12.5
+"Bali, Lombok",3,1,6.2
+"Bali, Lombok",6,13,81.2
+"Bali, Ubud",3,1,11.1
+"Bali, Ubud",6,8,88.9
+Canggu Bali,1,6,2.4
+Canggu Bali,2,15,6
+Canggu Bali,3,183,73.5
+Canggu Bali,4,8,3.2
+Canggu Bali,5,21,8.4
+Canggu Bali,6,9,3.6
+Canggu Bali,7,7,2.8
+"Canggu, Ubud",6,1,100
+Danau Toba,1,7,3
+Danau Toba,2,184,77.6
+Danau Toba,3,5,2.1
+Danau Toba,4,19,8
+Danau Toba,5,9,3.8
+Danau Toba,6,2,0.8
+Danau Toba,7,11,4.6
+Labuan Bajo,1,212,62.2
+Labuan Bajo,2,20,5.9
+Labuan Bajo,3,24,7
+Labuan Bajo,4,31,9.1
+Labuan Bajo,5,14,4.1
+Labuan Bajo,6,25,7.3
+Labuan Bajo,7,15,4.4
+"Labuan Bajo, Likupang",1,1,100
+Likupang,1,43,17.4
+Likupang,2,14,5.7
+Likupang,3,20,8.1
+Likupang,4,18,7.3
+Likupang,5,130,52.6
+Likupang,6,7,2.8
+Likupang,7,15,6.1
+Lombok,1,6,9.5
+Lombok,2,4,6.3
+Lombok,3,11,17.5
+Lombok,4,4,6.3
+Lombok,5,5,7.9
+Lombok,6,31,49.2
+Lombok,7,2,3.2
+"Lombok, Labuan Bajo",1,9,56.2
+"Lombok, Labuan Bajo",2,1,6.2
+"Lombok, Labuan Bajo",6,6,37.5
+"Lombok, Mandalika",4,1,100
+Mandalika,4,1,50
+Mandalika,6,1,50
+Mandalika Lombok,1,5,2.3
+Mandalika Lombok,2,12,5.6
+Mandalika Lombok,3,6,2.8
+Mandalika Lombok,4,185,85.6
+Mandalika Lombok,5,2,0.9
+Mandalika Lombok,7,6,2.8
+Other,1,171,6.6
+Other,2,133,5.2
+Other,3,669,26
+Other,4,196,7.6
+Other,5,131,5.1
+Other,6,1201,46.6
+Other,7,76,2.9
+Ubud Bali,1,8,2.3
+Ubud Bali,2,8,2.3
+Ubud Bali,3,22,6.4
+Ubud Bali,4,13,3.8
+Ubud Bali,5,20,5.8
+Ubud Bali,6,97,28.2
+Ubud Bali,7,176,51.2
+"Ubud, Labuan Bajo",1,1,50
+"Ubud, Labuan Bajo",6,1,50
+"Ubud, Lombok",6,1,100

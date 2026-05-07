@@ -1,0 +1,1504 @@
+[01:07:35] ============================================================
+[01:07:35] Google Maps Scraper - Playwright
+[01:07:35] Target: 200 reviews per destination
+[01:07:35] ============================================================
+[01:07:43] 
+[START] Mandalika Lombok (need 200 more, have 0)
+[01:07:43]   Navigating to Mandalika Lombok...
+[01:10:02]       Scrolled 150x, loaded ~0 elements
+[01:10:02]       Extracted 0 reviews via JS
+[01:10:02] [FAIL] Mandalika Lombok: 0 reviews scraped
+[01:10:07] 
+[START] Canggu Bali (need 200 more, have 0)
+[01:10:07]   Navigating to Canggu Bali...
+[01:12:25]       Scrolled 150x, loaded ~0 elements
+[01:12:25]       Extracted 0 reviews via JS
+[01:12:25] [FAIL] Canggu Bali: 0 reviews scraped
+[01:12:29] 
+[START] Ubud Bali (need 200 more, have 0)
+[01:12:30]   Navigating to Ubud Bali...
+[01:14:50]       Scrolled 150x, loaded ~0 elements
+[01:14:50]       Extracted 0 reviews via JS
+[01:14:50] [FAIL] Ubud Bali: 0 reviews scraped
+[01:14:54] 
+[START] Labuan Bajo (need 200 more, have 0)
+[01:14:54]   Navigating to Labuan Bajo...
+[01:17:17]       Scrolled 150x, loaded ~0 elements
+[01:17:17]       Extracted 0 reviews via JS
+[01:17:17] [FAIL] Labuan Bajo: 0 reviews scraped
+[01:17:22] 
+[START] Danau Toba (need 200 more, have 0)
+[01:17:22]   Navigating to Danau Toba...
+[01:19:43]       Scrolled 150x, loaded ~0 elements
+[01:19:43]       Extracted 0 reviews via JS
+[01:19:43] [FAIL] Danau Toba: 0 reviews scraped
+[01:19:47] 
+[START] Likupang (need 200 more, have 0)
+[01:19:47]   Navigating to Likupang...
+[01:20:21] ============================================================
+[01:20:21] Google Maps Scraper (Playwright) - Fixed Version
+[01:20:21] Target: 200 reviews per destination
+[01:20:21] ============================================================
+[01:20:22] 
+[START] Mandalika Lombok — need 200 more (have 0)
+[01:20:22]   Opening: https://www.google.com/maps/place/Mandalika,+Pujut,+Central+Lombok+Reg...
+[01:20:28]   WARNING: Could not find reviews tab for Mandalika Lombok, trying anyway...
+[01:20:28]     Found scroll container: div.m6QErb[aria-label]
+[01:20:35]     No new reviews after 8 scrolls, stopping
+[01:20:35]   ERROR: Mandalika Lombok: 'charmap' codec can't encode character '\u2192' in position 27: character maps to <undefined>
+[01:20:35] [FAIL] Mandalika Lombok: 0 reviews — check debug screenshot
+[01:20:40] 
+[START] Canggu Bali — need 200 more (have 0)
+[01:20:40]   Opening: https://www.google.com/maps/place/Canggu+Beach/@-8.6478,115.1278,15z...
+[01:20:49]     Clicked reviews tab via: button.hh2c6:nth-child(2)
+[01:20:49]     Found scroll container: div.m6QErb[aria-label]
+[01:20:56]     No new reviews after 8 scrolls, stopping
+[01:20:56]   ERROR: Canggu Bali: 'charmap' codec can't encode character '\u2192' in position 27: character maps to <undefined>
+[01:20:57] [FAIL] Canggu Bali: 0 reviews — check debug screenshot
+[01:21:03] 
+[START] Ubud Bali — need 200 more (have 0)
+[01:21:03]   Opening: https://www.google.com/maps/place/Ubud+Palace/@-8.5069,115.2625,15z...
+[01:21:10]   WARNING: Could not find reviews tab for Ubud Bali, trying anyway...
+[01:21:10]     Found scroll container: div.m6QErb[aria-label]
+[01:21:17]     No new reviews after 8 scrolls, stopping
+[01:21:17]   ERROR: Ubud Bali: 'charmap' codec can't encode character '\u2192' in position 27: character maps to <undefined>
+[01:21:17] [FAIL] Ubud Bali: 0 reviews — check debug screenshot
+[01:21:23] 
+[START] Labuan Bajo — need 200 more (have 0)
+[01:21:23]   Opening: https://www.google.com/maps/place/Komodo+National+Park/@-8.55,119.57,1...
+[01:21:29]   WARNING: Could not find reviews tab for Labuan Bajo, trying anyway...
+[01:21:29]     Found scroll container: div.m6QErb[aria-label]
+[01:21:35]     No new reviews after 8 scrolls, stopping
+[01:21:35]   ERROR: Labuan Bajo: 'charmap' codec can't encode character '\u2192' in position 27: character maps to <undefined>
+[01:21:35] [FAIL] Labuan Bajo: 0 reviews — check debug screenshot
+[01:21:40] 
+[START] Danau Toba — need 200 more (have 0)
+[01:21:40]   Opening: https://www.google.com/maps/place/Lake+Toba/@2.6,98.8,9z...
+[01:21:49]     Clicked reviews tab via: button.hh2c6:nth-child(2)
+[01:21:49]     Found scroll container: div.m6QErb[aria-label]
+[01:21:55]     No new reviews after 8 scrolls, stopping
+[01:21:55]   ERROR: Danau Toba: 'charmap' codec can't encode character '\u2192' in position 27: character maps to <undefined>
+[01:21:55] [FAIL] Danau Toba: 0 reviews — check debug screenshot
+[01:22:00] 
+[START] Likupang — need 200 more (have 0)
+[01:22:00]   Opening: https://www.google.com/maps/place/Likupang+Beach/@1.6708,125.0522,14z...
+[01:22:07]   WARNING: Could not find reviews tab for Likupang, trying anyway...
+[01:22:07]     Found scroll container: div.m6QErb[aria-label]
+[01:22:08]       Scrolled 150x, loaded ~0 elements
+[01:22:08]       Extracted 0 reviews via JS
+[01:22:08] [FAIL] Likupang: 0 reviews scraped
+[01:22:13]     No new reviews after 8 scrolls, stopping
+[01:22:13]   ERROR: Likupang: 'charmap' codec can't encode character '\u2192' in position 27: character maps to <undefined>
+[01:22:13] [FAIL] Likupang: 0 reviews — check debug screenshot
+[01:22:13] 
+============================================================
+[01:22:13] Scraping selesai!
+[01:22:13] ============================================================
+[01:22:17] 
+============================================================
+[01:22:17] SELESAI
+[01:22:17] Output: data\raw\gmaps_reviews_playwright.csv
+[01:22:17] ============================================================
+[01:22:19] ==========================================================
+[01:22:19] Google Maps Scraper v3 (Playwright)
+[01:22:19] Target: 200 reviews per destination
+[01:22:19] ==========================================================
+[01:22:20] 
+[START] Mandalika Lombok (need 200, have 0)
+[01:22:20]   [Mandalika Lombok] Navigating...
+[01:22:29]     WARNING: Could not find Reviews tab
+[01:22:35]     Stale at 0 cards after 5 scrolls — stopping
+[01:22:35]     Total cards loaded: ~0 (after 5 scrolls)
+[01:22:35]   [Mandalika Lombok] Extracted 0 reviews
+[01:22:35]   [Mandalika Lombok] DEBUG screenshot: debug_Mandalika_Lombok.png
+[01:22:35]   [Mandalika Lombok] ERROR: 'charmap' codec can't encode character '\ue8b6' in position 50: character maps to <undefined>
+[01:22:35] [FAIL] Mandalika Lombok: 0 reviews
+[01:22:38] 
+[START] Canggu Bali (need 200, have 0)
+[01:22:38]   [Canggu Bali] Navigating...
+[01:22:48]     WARNING: Could not find Reviews tab
+[01:22:55]     Stale at 0 cards after 5 scrolls — stopping
+[01:22:55]     Total cards loaded: ~0 (after 5 scrolls)
+[01:22:55]   [Canggu Bali] Extracted 0 reviews
+[01:22:55]   [Canggu Bali] DEBUG screenshot: debug_Canggu_Bali.png
+[01:22:55]   [Canggu Bali] ERROR: 'charmap' codec can't encode character '\ue8b6' in position 45: character maps to <undefined>
+[01:22:55] [FAIL] Canggu Bali: 0 reviews
+[01:23:00] 
+[START] Ubud Bali (need 200, have 0)
+[01:23:00]   [Ubud Bali] Navigating...
+[01:23:09]     WARNING: Could not find Reviews tab
+[01:23:16]     Stale at 0 cards after 5 scrolls — stopping
+[01:23:16]     Total cards loaded: ~0 (after 5 scrolls)
+[01:23:16]   [Ubud Bali] Extracted 0 reviews
+[01:23:16]   [Ubud Bali] DEBUG screenshot: debug_Ubud_Bali.png
+[01:23:16]   [Ubud Bali] ERROR: 'charmap' codec can't encode character '\ue8b6' in position 43: character maps to <undefined>
+[01:23:16] [FAIL] Ubud Bali: 0 reviews
+[01:23:21] 
+[START] Labuan Bajo (need 200, have 0)
+[01:23:21]   [Labuan Bajo] Navigating...
+[01:23:33]     WARNING: Could not find Reviews tab
+[01:23:39]     Stale at 0 cards after 5 scrolls — stopping
+[01:23:39]     Total cards loaded: ~0 (after 5 scrolls)
+[01:23:39]   [Labuan Bajo] Extracted 0 reviews
+[01:23:39]   [Labuan Bajo] DEBUG screenshot: debug_Labuan_Bajo.png
+[01:23:39]   [Labuan Bajo] ERROR: 'charmap' codec can't encode character '\ue8b6' in position 45: character maps to <undefined>
+[01:23:39] [FAIL] Labuan Bajo: 0 reviews
+[01:23:45] 
+[START] Danau Toba (need 200, have 0)
+[01:23:45]   [Danau Toba] Navigating...
+[01:23:57]     Clicked button: Ulasan
+[01:24:02]     Stale at 0 cards after 5 scrolls — stopping
+[01:24:02]     Total cards loaded: ~0 (after 5 scrolls)
+[01:24:02]   [Danau Toba] Extracted 0 reviews
+[01:24:02]   [Danau Toba] DEBUG screenshot: debug_Danau_Toba.png
+[01:24:02]   [Danau Toba] ERROR: 'charmap' codec can't encode character '\ue8b6' in position 44: character maps to <undefined>
+[01:24:02] [FAIL] Danau Toba: 0 reviews
+[01:24:06] 
+[START] Likupang (need 200, have 0)
+[01:24:06]   [Likupang] Navigating...
+[01:24:14]     WARNING: Could not find Reviews tab
+[01:24:19]     Stale at 0 cards after 5 scrolls — stopping
+[01:24:19]     Total cards loaded: ~0 (after 5 scrolls)
+[01:24:19]   [Likupang] Extracted 0 reviews
+[01:24:20]   [Likupang] DEBUG screenshot: debug_Likupang.png
+[01:24:20]   [Likupang] ERROR: 'charmap' codec can't encode character '\ue8b6' in position 42: character maps to <undefined>
+[01:24:20] [FAIL] Likupang: 0 reviews
+[01:24:25] 
+==========================================================
+[01:24:25] SELESAI
+[01:24:25]   -- destination_name: 1
+[01:24:25] Output: data\raw\gmaps_reviews_playwright.csv
+[01:24:25] ==========================================================
+[01:24:46] ==========================================================
+[01:24:46] Google Maps Scraper v4 (Playwright)
+[01:24:46] Target: 200 per destination
+[01:24:46] Browser will open — DO NOT close it
+[01:24:46] ==========================================================
+[01:24:46] 
+========================================
+[01:24:46] [START] Mandalika Lombok — need 200 more
+[01:24:46] ========================================
+[01:24:46] 
+  --- Query: Pantai Kuta Mandalika Lombok wisata ---
+[01:24:46]     Search: Pantai Kuta Mandalika Lombok wisata
+[01:24:53]     Clicked first result via: a[class*="hfpxzc"]
+[01:24:57]     Clicked tab 'Ulasan'
+[01:25:03]     Loaded ~109 review cards (5 scrolls)
+[01:25:03]   +10 new reviews (total: 10)
+[01:25:09] 
+  --- Query: Pantai Tanjung Aan Lombok ---
+[01:25:09]     Search: Pantai Tanjung Aan Lombok
+[01:25:13]   Could not open place for: Pantai Tanjung Aan Lombok
+[01:25:13] 
+  --- Query: Mandalika Beach Lombok ---
+[01:25:13]     Search: Mandalika Beach Lombok
+[01:25:16]   Could not open place for: Mandalika Beach Lombok
+[01:25:16] [PARTIAL] Mandalika Lombok: +10 saved
+[01:25:25] 
+========================================
+[01:25:25] [START] Canggu Bali — need 200 more
+[01:25:25] ========================================
+[01:25:25] 
+  --- Query: Pantai Batu Bolong Canggu Bali ---
+[01:25:25]     Search: Pantai Batu Bolong Canggu Bali
+[01:25:28]   Could not open place for: Pantai Batu Bolong Canggu Bali
+[01:25:28] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[01:25:28]     Search: Pantai Berawa Canggu Bali
+[01:25:32]   Could not open place for: Pantai Berawa Canggu Bali
+[01:25:32] 
+  --- Query: Echo Beach Canggu Bali ---
+[01:25:32]     Search: Echo Beach Canggu Bali
+[01:25:35]   Could not open place for: Echo Beach Canggu Bali
+[01:25:36] [FAIL] Canggu Bali: 0 reviews — check debug_*.png screenshots
+[01:25:43] 
+========================================
+[01:25:43] [START] Ubud Bali — need 200 more
+[01:25:43] ========================================
+[01:25:43] 
+  --- Query: Tegallalang Rice Terraces Ubud Bali ---
+[01:25:43]     Search: Tegallalang Rice Terraces Ubud Bali
+[01:25:47]   Could not open place for: Tegallalang Rice Terraces Ubud Bali
+[01:25:47] 
+  --- Query: Sacred Monkey Forest Sanctuary Ubud ---
+[01:25:47]     Search: Sacred Monkey Forest Sanctuary Ubud
+[01:25:53]     Clicked first result via: a[class*="hfpxzc"]
+[01:25:58]     Clicked tab 'Ulasan'
+[01:26:03]     Loaded ~122 review cards (5 scrolls)
+[01:26:03]   +10 new reviews (total: 10)
+[01:26:11] 
+  --- Query: Puri Saren Ubud Palace Bali ---
+[01:26:11]     Search: Puri Saren Ubud Palace Bali
+[01:26:17]     Clicked first result via: a[class*="hfpxzc"]
+[01:26:21]     Clicked tab 'Ulasan'
+[01:26:27]     Loaded ~102 review cards (5 scrolls)
+[01:26:27]   +10 new reviews (total: 20)
+[01:26:34] [PARTIAL] Ubud Bali: +20 saved
+[01:26:42] 
+========================================
+[01:26:42] [START] Labuan Bajo — need 200 more
+[01:26:42] ========================================
+[01:26:42] 
+  --- Query: Komodo National Park Labuan Bajo ---
+[01:26:42]     Search: Komodo National Park Labuan Bajo
+[01:26:46]   Could not open place for: Komodo National Park Labuan Bajo
+[01:26:46] 
+  --- Query: Pink Beach Komodo Labuan Bajo ---
+[01:26:46]     Search: Pink Beach Komodo Labuan Bajo
+[01:26:49] ==========================================================
+[01:26:49] Google Maps Scraper v4 (Playwright)
+[01:26:49] Target: 200 per destination
+[01:26:49] Browser will open — DO NOT close it
+[01:26:49] ==========================================================
+[01:26:50] 
+========================================
+[01:26:50] [START] Mandalika Lombok — need 190 more
+[01:26:50] ========================================
+[01:26:51] 
+  --- Query: Pantai Kuta Mandalika Lombok wisata ---
+[01:26:51]     Search: Pantai Kuta Mandalika Lombok wisata
+[01:26:53]     Clicked first result via: a[class*="hfpxzc"]
+[01:26:57]     Clicked tab 'Ulasan'
+[01:26:58]     Clicked first result via: a[class*="hfpxzc"]
+[01:27:02]     Clicked tab 'Ulasan'
+[01:27:03]     Loaded ~103 review cards (5 scrolls)
+[01:27:03]   +10 new reviews (total: 10)
+[01:27:08]     Loaded ~109 review cards (5 scrolls)
+[01:27:08]   +10 new reviews (total: 10)
+[01:27:10] 
+  --- Query: Batu Cermin Cave Labuan Bajo ---
+[01:27:10]     Search: Batu Cermin Cave Labuan Bajo
+[01:27:14]   Could not open place for: Batu Cermin Cave Labuan Bajo
+[01:27:14] [PARTIAL] Labuan Bajo: +10 saved
+[01:27:15] 
+  --- Query: Pantai Tanjung Aan Lombok ---
+[01:27:15]     Search: Pantai Tanjung Aan Lombok
+[01:27:19]     Place panel already open
+[01:27:21] 
+========================================
+[01:27:21] [START] Danau Toba — need 200 more
+[01:27:21] ========================================
+[01:27:21] 
+  --- Query: Danau Toba Parapat Sumatra Utara ---
+[01:27:21]     Search: Danau Toba Parapat Sumatra Utara
+[01:27:23]     Clicked tab 'Ulasan'
+[01:27:25]   Could not open place for: Danau Toba Parapat Sumatra Utara
+[01:27:25] 
+  --- Query: Pulau Samosir Danau Toba ---
+[01:27:25]     Search: Pulau Samosir Danau Toba
+[01:27:29]     Loaded ~104 review cards (5 scrolls)
+[01:27:29]   +10 new reviews (total: 20)
+[01:27:32]   Could not open place for: Pulau Samosir Danau Toba
+[01:27:32] 
+  --- Query: Bukit Indah Simarjarunjung Toba ---
+[01:27:32]     Search: Bukit Indah Simarjarunjung Toba
+[01:27:34] 
+  --- Query: Mandalika Beach Lombok ---
+[01:27:34]     Search: Mandalika Beach Lombok
+[01:27:38]     Place panel already open
+[01:27:40]   Could not open place for: Bukit Indah Simarjarunjung Toba
+[01:27:40] [FAIL] Danau Toba: 0 reviews — check debug_*.png screenshots
+[01:27:42]     Clicked tab 'Ulasan'
+[01:27:46] 
+========================================
+[01:27:46] [START] Likupang — need 200 more
+[01:27:46] ========================================
+[01:27:46] 
+  --- Query: Pantai Pulisan Likupang Sulawesi Utara ---
+[01:27:46]     Search: Pantai Pulisan Likupang Sulawesi Utara
+[01:27:47]     Loaded ~108 review cards (5 scrolls)
+[01:27:47]   +10 new reviews (total: 30)
+[01:27:50]   Could not open place for: Pantai Pulisan Likupang Sulawesi Utara
+[01:27:50] 
+  --- Query: Pantai Paal Likupang Minahasa Utara ---
+[01:27:50]     Search: Pantai Paal Likupang Minahasa Utara
+[01:27:54]   Could not open place for: Pantai Paal Likupang Minahasa Utara
+[01:27:54] 
+  --- Query: Pantai Bahoi Likupang ---
+[01:27:54]     Search: Pantai Bahoi Likupang
+[01:27:55] [PARTIAL] Mandalika Lombok: +30 saved
+[01:28:00] 
+========================================
+[01:28:00] [START] Canggu Bali — need 200 more
+[01:28:00] ========================================
+[01:28:01] 
+  --- Query: Pantai Batu Bolong Canggu Bali ---
+[01:28:01]     Search: Pantai Batu Bolong Canggu Bali
+[01:28:01]     Clicked first result via: a[class*="hfpxzc"]
+[01:28:03]     Could not find reviews tab
+[01:28:04]     Place panel already open
+[01:28:07]     Loaded ~0 review cards (4 scrolls)
+[01:28:07]   +0 new reviews (total: 0)
+[01:28:08]     Clicked button 'Ulasan'
+[01:28:14]     Loaded ~0 review cards (4 scrolls)
+[01:28:14]   +0 new reviews (total: 0)
+[01:28:16] [FAIL] Likupang: 0 reviews — check debug_*.png screenshots
+[01:28:20] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[01:28:20]     Search: Pantai Berawa Canggu Bali
+[01:28:24]     Place panel already open
+[01:28:24] 
+==========================================================
+[01:28:24] SELESAI — RINGKASAN
+[01:28:24]   destination_name: PARTIAL (1)
+[01:28:24]   Mandalika Lombok: PARTIAL (10)
+[01:28:24]   Ubud Bali: PARTIAL (20)
+[01:28:24]   Labuan Bajo: PARTIAL (10)
+[01:28:24] Output: data\raw\gmaps_reviews_playwright.csv
+[01:28:24] ==========================================================
+[01:28:24] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[01:28:28]     Clicked button 'Ulasan'
+[01:28:33]     Loaded ~73 review cards (5 scrolls)
+[01:28:33]   +10 new reviews (total: 10)
+[01:28:40] 
+  --- Query: Echo Beach Canggu Bali ---
+[01:28:40]     Search: Echo Beach Canggu Bali
+[01:28:44]     Could not detect place panel
+[01:28:44]   Could not open place for: Echo Beach Canggu Bali
+[01:28:44] [PARTIAL] Canggu Bali: +10 saved
+[01:28:52] 
+========================================
+[01:28:52] [START] Ubud Bali — need 180 more
+[01:28:52] ========================================
+[01:28:52] 
+  --- Query: Tegallalang Rice Terraces Ubud Bali ---
+[01:28:52]     Search: Tegallalang Rice Terraces Ubud Bali
+[01:28:56]     Place panel already open
+[01:29:00]     Clicked button 'Ulasan'
+[01:29:05]     Loaded ~0 review cards (4 scrolls)
+[01:29:05]   +0 new reviews (total: 0)
+[01:29:12] 
+  --- Query: Sacred Monkey Forest Sanctuary Ubud ---
+[01:29:12]     Search: Sacred Monkey Forest Sanctuary Ubud
+[01:29:19]     Clicked first result via: a[class*="hfpxzc"]
+[01:29:23]     Clicked tab 'Ulasan'
+[01:29:29]     Loaded ~122 review cards (5 scrolls)
+[01:29:29]   +10 new reviews (total: 10)
+[01:29:37] 
+  --- Query: Puri Saren Ubud Palace Bali ---
+[01:29:37]     Search: Puri Saren Ubud Palace Bali
+[01:29:44]     Clicked first result via: a[class*="hfpxzc"]
+[01:29:48]     Clicked tab 'Ulasan'
+[01:29:55]     Loaded ~102 review cards (5 scrolls)
+[01:29:55]   +10 new reviews (total: 20)
+[01:30:02] [PARTIAL] Ubud Bali: +20 saved
+[01:30:12] 
+========================================
+[01:30:12] [START] Labuan Bajo — need 200 more
+[01:30:12] ========================================
+[01:30:12] 
+  --- Query: Komodo National Park Labuan Bajo ---
+[01:30:12]     Search: Komodo National Park Labuan Bajo
+[01:30:15]     Place panel already open
+[01:30:19]     Clicked button 'Ulasan'
+[01:30:24]     Loaded ~0 review cards (4 scrolls)
+[01:30:24]   +0 new reviews (total: 0)
+[01:30:32] 
+  --- Query: Pink Beach Komodo Labuan Bajo ---
+[01:30:32]     Search: Pink Beach Komodo Labuan Bajo
+[01:30:39]     Clicked first result via: a[class*="hfpxzc"]
+[01:30:43]     Clicked tab 'Ulasan'
+[01:30:49]     Loaded ~103 review cards (5 scrolls)
+[01:30:49]   +10 new reviews (total: 10)
+[01:30:58] 
+  --- Query: Batu Cermin Cave Labuan Bajo ---
+[01:30:58]     Search: Batu Cermin Cave Labuan Bajo
+[01:31:01]     Place panel already open
+[01:31:05]     Clicked tab 'Ulasan'
+[01:31:12]     Loaded ~115 review cards (5 scrolls)
+[01:31:12]   +10 new reviews (total: 20)
+[01:31:18] [PARTIAL] Labuan Bajo: +20 saved
+[01:31:24] 
+========================================
+[01:31:24] [START] Danau Toba — need 200 more
+[01:31:24] ========================================
+[01:31:25] 
+  --- Query: Danau Toba Parapat Sumatra Utara ---
+[01:31:25]     Search: Danau Toba Parapat Sumatra Utara
+[01:31:28]     Could not detect place panel
+[01:31:28]   Could not open place for: Danau Toba Parapat Sumatra Utara
+[01:31:28] 
+  --- Query: Pulau Samosir Danau Toba ---
+[01:31:28]     Search: Pulau Samosir Danau Toba
+[01:31:32]     Place panel already open
+[01:31:36]     Clicked tab 'Ulasan'
+[01:31:41]     Loaded ~113 review cards (5 scrolls)
+[01:31:41]   +10 new reviews (total: 10)
+[01:31:49] 
+  --- Query: Bukit Indah Simarjarunjung Toba ---
+[01:31:49]     Search: Bukit Indah Simarjarunjung Toba
+[01:31:52]     Place panel already open
+[01:31:56]     Clicked tab 'Ulasan'
+[01:32:02]     Loaded ~115 review cards (5 scrolls)
+[01:32:02]   +10 new reviews (total: 20)
+[01:32:07] [PARTIAL] Danau Toba: +20 saved
+[01:32:16] 
+========================================
+[01:32:16] [START] Likupang — need 200 more
+[01:32:16] ========================================
+[01:32:16] 
+  --- Query: Pantai Pulisan Likupang Sulawesi Utara ---
+[01:32:16]     Search: Pantai Pulisan Likupang Sulawesi Utara
+[01:32:20]     Place panel already open
+[01:32:25]     Clicked button 'Ulasan'
+[01:32:29]     Loaded ~0 review cards (4 scrolls)
+[01:32:29]   +0 new reviews (total: 0)
+[01:32:37] 
+  --- Query: Pantai Paal Likupang Minahasa Utara ---
+[01:32:37]     Search: Pantai Paal Likupang Minahasa Utara
+[01:32:40]     Place panel already open
+[01:32:44]     Clicked tab 'Ulasan'
+[01:32:49]     Loaded ~99 review cards (5 scrolls)
+[01:32:49]   +10 new reviews (total: 10)
+[01:32:57] 
+  --- Query: Pantai Bahoi Likupang ---
+[01:32:57]     Search: Pantai Bahoi Likupang
+[01:33:04]     Clicked first result via: a[class*="hfpxzc"]
+[01:33:04]     Could not detect place panel
+[01:33:04]   Could not open place for: Pantai Bahoi Likupang
+[01:33:04] [PARTIAL] Likupang: +10 saved
+[01:33:10] 
+==========================================================
+[01:33:10] SELESAI — RINGKASAN
+[01:33:10]   destination_name: PARTIAL (1)
+[01:33:10]   Mandalika Lombok: PARTIAL (40)
+[01:33:10]   Ubud Bali: PARTIAL (40)
+[01:33:10]   Canggu Bali: PARTIAL (10)
+[01:33:10]   Labuan Bajo: PARTIAL (20)
+[01:33:10]   Danau Toba: PARTIAL (20)
+[01:33:10]   Likupang: PARTIAL (10)
+[01:33:10] Output: data\raw\gmaps_reviews_playwright.csv
+[01:33:10] ==========================================================
+[01:33:10] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[06:51:33] ==========================================================
+[06:51:33] Google Maps Scraper v4 (Playwright)
+[06:51:33] Target: 200 per destination
+[06:51:33] Browser will open — DO NOT close it
+[06:51:33] ==========================================================
+[06:51:34] 
+========================================
+[06:51:34] [START] Mandalika Lombok — need 160 more
+[06:51:34] ========================================
+[06:51:34] 
+  --- Query: Pantai Kuta Mandalika Lombok wisata ---
+[06:51:34]     Search: Pantai Kuta Mandalika Lombok wisata
+[06:51:43]     Clicked first result via: a[class*="hfpxzc"]
+[06:51:49]     Clicked tab 'Ulasan'
+[06:51:55]     Loaded ~109 review cards (5 scrolls)
+[06:51:55]   +10 new reviews (total: 10)
+[06:52:02] 
+  --- Query: Pantai Tanjung Aan Lombok ---
+[06:52:02]     Search: Pantai Tanjung Aan Lombok
+[06:52:07]     Place panel already open
+[06:52:13]     Clicked tab 'Ulasan'
+[06:52:20]     Loaded ~104 review cards (5 scrolls)
+[06:52:20]   +10 new reviews (total: 20)
+[06:52:28] 
+  --- Query: Mandalika Beach Lombok ---
+[06:52:28]     Search: Mandalika Beach Lombok
+[06:52:31]     Place panel already open
+[06:52:37]     Clicked tab 'Ulasan'
+[06:52:43]     Loaded ~108 review cards (5 scrolls)
+[06:52:43]   +10 new reviews (total: 30)
+[06:52:48] [PARTIAL] Mandalika Lombok: +30 saved
+[06:52:56] 
+========================================
+[06:52:56] [START] Canggu Bali — need 190 more
+[06:52:56] ========================================
+[06:52:57] 
+  --- Query: Pantai Batu Bolong Canggu Bali ---
+[06:52:57]     Search: Pantai Batu Bolong Canggu Bali
+[06:53:00]     Place panel already open
+[06:53:06]     Clicked button 'Ulasan'
+[06:53:11]     Loaded ~0 review cards (4 scrolls)
+[06:53:11]   +0 new reviews (total: 0)
+[06:53:18] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[06:53:18]     Search: Pantai Berawa Canggu Bali
+[06:53:21]     Place panel already open
+[06:53:40]     Clicked button 'Ulasan'
+[06:53:46]     Loaded ~73 review cards (5 scrolls)
+[06:53:46]   +10 new reviews (total: 10)
+[06:53:54] 
+  --- Query: Echo Beach Canggu Bali ---
+[06:53:54]     Search: Echo Beach Canggu Bali
+[06:53:57]     Could not detect place panel
+[06:53:57]   Could not open place for: Echo Beach Canggu Bali
+[06:53:57] [PARTIAL] Canggu Bali: +10 saved
+[06:54:03] 
+========================================
+[06:54:03] [START] Ubud Bali — need 160 more
+[06:54:03] ========================================
+[06:54:03] 
+  --- Query: Tegallalang Rice Terraces Ubud Bali ---
+[06:54:03]     Search: Tegallalang Rice Terraces Ubud Bali
+[06:54:07]     Place panel already open
+[06:54:13]     Clicked button 'Ulasan'
+[06:54:17]     Loaded ~0 review cards (4 scrolls)
+[06:54:17]   +0 new reviews (total: 0)
+[06:54:25] 
+  --- Query: Sacred Monkey Forest Sanctuary Ubud ---
+[06:54:25]     Search: Sacred Monkey Forest Sanctuary Ubud
+[06:54:34]     Clicked first result via: a[class*="hfpxzc"]
+[06:54:40]     Clicked tab 'Ulasan'
+[06:54:45]     Loaded ~122 review cards (5 scrolls)
+[06:54:45]   +10 new reviews (total: 10)
+[06:54:54] 
+  --- Query: Puri Saren Ubud Palace Bali ---
+[06:54:54]     Search: Puri Saren Ubud Palace Bali
+[06:55:03]     Clicked first result via: a[class*="hfpxzc"]
+[06:55:09]     Clicked tab 'Ulasan'
+[06:55:14]     Loaded ~78 review cards (5 scrolls)
+[06:55:14]   +10 new reviews (total: 20)
+[06:55:22] [PARTIAL] Ubud Bali: +20 saved
+[06:55:29] 
+========================================
+[06:55:29] [START] Labuan Bajo — need 170 more
+[06:55:29] ========================================
+[06:55:30] 
+  --- Query: Komodo National Park Labuan Bajo ---
+[06:55:30]     Search: Komodo National Park Labuan Bajo
+[06:55:33]     Place panel already open
+[06:55:39]     Clicked button 'Ulasan'
+[06:55:44]     Loaded ~0 review cards (4 scrolls)
+[06:55:44]   +0 new reviews (total: 0)
+[06:55:52] 
+  --- Query: Pink Beach Komodo Labuan Bajo ---
+[06:55:52]     Search: Pink Beach Komodo Labuan Bajo
+[06:56:00]     Clicked first result via: a[class*="hfpxzc"]
+[06:56:06]     Clicked tab 'Ulasan'
+[06:56:12]     Loaded ~103 review cards (5 scrolls)
+[06:56:12]   +10 new reviews (total: 10)
+[06:56:21] 
+  --- Query: Batu Cermin Cave Labuan Bajo ---
+[06:56:21]     Search: Batu Cermin Cave Labuan Bajo
+[06:56:24]     Place panel already open
+[06:56:30]     Clicked tab 'Ulasan'
+[06:56:36]     Loaded ~115 review cards (5 scrolls)
+[06:56:36]   +10 new reviews (total: 20)
+[06:56:45] [PARTIAL] Labuan Bajo: +20 saved
+[06:56:54] 
+========================================
+[06:56:54] [START] Danau Toba — need 180 more
+[06:56:54] ========================================
+[06:56:54] 
+  --- Query: Danau Toba Parapat Sumatra Utara ---
+[06:56:54]     Search: Danau Toba Parapat Sumatra Utara
+[06:56:58]     Could not detect place panel
+[06:56:58]   Could not open place for: Danau Toba Parapat Sumatra Utara
+[06:56:58] 
+  --- Query: Pulau Samosir Danau Toba ---
+[06:56:58]     Search: Pulau Samosir Danau Toba
+[06:57:01]     Place panel already open
+[06:57:07]     Clicked tab 'Ulasan'
+[06:57:13]     Loaded ~113 review cards (5 scrolls)
+[06:57:13]   +10 new reviews (total: 10)
+[06:57:21] 
+  --- Query: Bukit Indah Simarjarunjung Toba ---
+[06:57:21]     Search: Bukit Indah Simarjarunjung Toba
+[06:57:25]     Place panel already open
+[06:57:31]     Clicked tab 'Ulasan'
+[06:57:36]     Loaded ~115 review cards (5 scrolls)
+[06:57:36]   +10 new reviews (total: 20)
+[06:57:43] [PARTIAL] Danau Toba: +20 saved
+[06:57:52] 
+========================================
+[06:57:52] [START] Likupang — need 190 more
+[06:57:52] ========================================
+[06:57:52] 
+  --- Query: Pantai Pulisan Likupang Sulawesi Utara ---
+[06:57:52]     Search: Pantai Pulisan Likupang Sulawesi Utara
+[06:57:55]     Place panel already open
+[06:58:26]     Clicked button 'Ulasan'
+[06:58:31]     Loaded ~0 review cards (4 scrolls)
+[06:58:31]   +0 new reviews (total: 0)
+[06:58:37] 
+  --- Query: Pantai Paal Likupang Minahasa Utara ---
+[06:58:37]     Search: Pantai Paal Likupang Minahasa Utara
+[06:58:40]     Place panel already open
+[06:58:47]     Clicked tab 'Ulasan'
+[06:58:52]     Loaded ~99 review cards (5 scrolls)
+[06:58:52]   +10 new reviews (total: 10)
+[06:59:00] 
+  --- Query: Pantai Bahoi Likupang ---
+[06:59:00]     Search: Pantai Bahoi Likupang
+[06:59:09]     Clicked first result via: a[class*="hfpxzc"]
+[06:59:09]     Could not detect place panel
+[06:59:09]   Could not open place for: Pantai Bahoi Likupang
+[06:59:09] [PARTIAL] Likupang: +10 saved
+[06:59:16] 
+==========================================================
+[06:59:16] SELESAI — RINGKASAN
+[06:59:16]   destination_name: PARTIAL (1)
+[06:59:16]   Mandalika Lombok: PARTIAL (70)
+[06:59:16]   Ubud Bali: PARTIAL (60)
+[06:59:16]   Labuan Bajo: PARTIAL (50)
+[06:59:16]   Canggu Bali: PARTIAL (20)
+[06:59:16]   Danau Toba: PARTIAL (40)
+[06:59:16]   Likupang: PARTIAL (20)
+[06:59:16] Output: data\raw\gmaps_reviews_playwright.csv
+[06:59:16] ==========================================================
+[06:59:16] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[12:30:03] ==========================================================
+[12:30:03] Google Maps Scraper v4 (Playwright)
+[12:30:03] Target: 200 per destination
+[12:30:03] Browser will open — DO NOT close it
+[12:30:03] ==========================================================
+[12:30:23] 
+========================================
+[12:30:23] [START] Mandalika Lombok — need 130 more
+[12:30:23] ========================================
+[12:30:23] 
+  --- Query: Pantai Kuta Mandalika Lombok ---
+[12:30:23]     Search: Pantai Kuta Mandalika Lombok
+[12:30:27]     Place panel already open
+[12:30:34]     Clicked button 'Ulasan'
+[12:30:42]     Could not find reviews tab / feed did not load
+[12:30:51]     Loaded ~0 review cards (7 scrolls)
+[12:30:53]   +0 new reviews (total: 0)
+[12:31:01] 
+  --- Query: Pantai Tanjung Aan Lombok ---
+[12:31:01]     Search: Pantai Tanjung Aan Lombok
+[12:31:04]     Place panel already open
+[12:31:11]     Clicked tab 'Ulasan'
+[12:31:19]     Reviews visible (no feed wrapper): 10 cards
+[12:31:30]     Loaded ~104 review cards (8 scrolls)
+[12:31:31]   +10 new reviews (total: 10)
+[12:31:38] 
+  --- Query: Mandalika Resort Lombok ---
+[12:31:38]     Search: Mandalika Resort Lombok
+[12:31:47]     Clicked first result via: a[class*="hfpxzc"]
+[12:31:54]     Clicked tab 'Ulasan'
+[12:31:54]     Review feed confirmed loaded
+[12:32:03]     Loaded ~0 review cards (7 scrolls)
+[12:32:04]   +27 new reviews (total: 37)
+[12:32:10] 
+  --- Query: Pantai Selong Belanak Lombok ---
+[12:32:10]     Search: Pantai Selong Belanak Lombok
+[12:32:14]     Place panel already open
+[12:32:21]     Clicked tab 'Ulasan'
+[12:32:29]     Reviews visible (no feed wrapper): 10 cards
+[12:32:30]     Loaded ~108 review cards (1 scrolls)
+[12:32:31]   +10 new reviews (total: 47)
+[12:32:38] 
+  --- Query: Bukit Merese Lombok ---
+[12:32:38]     Search: Bukit Merese Lombok
+[12:32:41]     Place panel already open
+[12:32:48]     Clicked tab 'Ulasan'
+[12:32:56]     Reviews visible (no feed wrapper): 10 cards
+[12:32:57]     Loaded ~118 review cards (1 scrolls)
+[12:32:58]   +10 new reviews (total: 57)
+[12:33:05] [PARTIAL] Mandalika Lombok: +57 saved
+[12:33:14] 
+========================================
+[12:33:14] [START] Canggu Bali — need 180 more
+[12:33:14] ========================================
+[12:33:15] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[12:33:15]     Search: Pantai Berawa Canggu Bali
+[12:33:18]     Place panel already open
+[12:33:49]     Clicked button 'Ulasan'
+[12:33:57]     Could not find reviews tab / feed did not load
+[12:34:05]     Loaded ~0 review cards (7 scrolls)
+[12:34:07]   +0 new reviews (total: 0)
+[12:34:14] 
+  --- Query: Pantai Batu Bolong Canggu ---
+[12:34:14]     Search: Pantai Batu Bolong Canggu
+[12:34:17]     Place panel already open
+[12:34:24]     Clicked tab 'Ulasan'
+[12:34:32]     Reviews visible (no feed wrapper): 10 cards
+[12:34:42]     Loaded ~107 review cards (8 scrolls)
+[12:34:43]   +10 new reviews (total: 10)
+[12:34:52] 
+  --- Query: Echo Beach Canggu Bali ---
+[12:34:52]     Search: Echo Beach Canggu Bali
+[12:34:56]     Could not detect place panel
+[12:34:56]   Could not open place for: Echo Beach Canggu Bali
+[12:34:56] 
+  --- Query: Old Man's Canggu Bali ---
+[12:34:56]     Search: Old Man's Canggu Bali
+[12:35:00]     Place panel already open
+[12:35:06]     Clicked tab 'Ulasan'
+[12:35:14]     Could not find reviews tab / feed did not load
+[12:35:22]     Loaded ~0 review cards (7 scrolls)
+[12:35:24]   +0 new reviews (total: 10)
+[12:35:30] 
+  --- Query: Finns Beach Club Bali ---
+[12:35:30]     Search: Finns Beach Club Bali
+[12:35:33]     Place panel already open
+[12:35:40]     Clicked tab 'Ulasan'
+[12:35:48]     Reviews visible (no feed wrapper): 10 cards
+[12:35:58]     Loaded ~102 review cards (8 scrolls)
+[12:35:59]   +10 new reviews (total: 20)
+[12:36:06] [PARTIAL] Canggu Bali: +20 saved
+[12:36:13] 
+========================================
+[12:36:13] [START] Ubud Bali — need 140 more
+[12:36:13] ========================================
+[12:36:13] 
+  --- Query: Sacred Monkey Forest Sanctuary Ubud ---
+[12:36:13]     Search: Sacred Monkey Forest Sanctuary Ubud
+[12:36:22]     Clicked first result via: a[class*="hfpxzc"]
+[12:36:28]     Clicked tab 'Ulasan'
+[12:36:28]     Review feed confirmed loaded
+[12:36:38]     Loaded ~0 review cards (7 scrolls)
+[12:36:40]   +38 new reviews (total: 38)
+[12:36:47] 
+  --- Query: Tegallalang Rice Terraces Ubud ---
+[12:36:47]     Search: Tegallalang Rice Terraces Ubud
+[12:36:51]     Place panel already open
+[12:36:58]     Clicked tab 'Ulasan'
+[12:37:06]     Reviews visible (no feed wrapper): 10 cards
+[12:37:07]     Loaded ~110 review cards (1 scrolls)
+[12:37:08]   +10 new reviews (total: 48)
+[12:37:16] 
+  --- Query: Puri Saren Ubud Palace ---
+[12:37:16]     Search: Puri Saren Ubud Palace
+[12:37:23] ==========================================================
+[12:37:23] Google Maps Scraper v4 (Playwright)
+[12:37:23] Target: 200 per destination
+[12:37:23] Browser will open — DO NOT close it
+[12:37:23] ==========================================================
+[12:37:24] 
+========================================
+[12:37:24] [START] Mandalika Lombok — need 73 more
+[12:37:24] ========================================
+[12:37:25] 
+  --- Query: Pantai Kuta Mandalika Lombok ---
+[12:37:25]     Search: Pantai Kuta Mandalika Lombok
+[12:37:25]     Clicked first result via: a[class*="hfpxzc"]
+[12:37:29]     Place panel already open
+[12:37:31]     Clicked tab 'Ulasan'
+[12:37:32]     Review feed confirmed loaded
+[12:37:33]     Clicked button 'Ulasan'
+[12:37:41]     Loaded ~0 review cards (7 scrolls)
+[12:37:43]   +27 new reviews (total: 75)
+[12:37:48] 
+  --- Query: Campuhan Ridge Walk Ubud ---
+[12:37:48]     Search: Campuhan Ridge Walk Ubud
+[12:37:51]     Place panel already open
+[12:37:58]     Clicked tab 'Ulasan'
+[12:38:06]     Reviews visible (no feed wrapper): 10 cards
+[12:38:07]     Loaded ~114 review cards (1 scrolls)
+[12:38:09]   +10 new reviews (total: 85)
+[12:38:16] 
+  --- Query: Tirta Empul Temple Bali ---
+[12:38:16]     Search: Tirta Empul Temple Bali
+[12:38:20]     Place panel already open
+[12:38:26]     Clicked tab 'Ulasan'
+[12:38:34]     Reviews visible (no feed wrapper): 10 cards
+[12:38:36]     Loaded ~117 review cards (1 scrolls)
+[12:38:37]   +10 new reviews (total: 95)
+[12:38:46]     Could not load review cards after 3 attempts
+[12:38:46] [PARTIAL] Ubud Bali: +95 saved
+[12:38:54] 
+========================================
+[12:38:54] [START] Labuan Bajo — need 150 more
+[12:38:54] ========================================
+[12:38:54] 
+  --- Query: Pink Beach Komodo Labuan Bajo ---
+[12:38:54]     Search: Pink Beach Komodo Labuan Bajo
+[12:38:56]     Loaded ~0 review cards (9 scrolls)
+[12:38:58]   +0 new reviews (total: 0)
+[12:39:02]     Clicked first result via: a[class*="hfpxzc"]
+[12:39:04] 
+  --- Query: Pantai Tanjung Aan Lombok ---
+[12:39:04]     Search: Pantai Tanjung Aan Lombok
+[12:39:08]     Place panel already open
+[12:39:09]     Clicked tab 'Ulasan'
+[12:39:09]     Review feed confirmed loaded
+[12:39:12]     Clicked tab 'Ulasan'
+[12:39:15]     Review cards loaded: 104 ([data-review-id])
+[12:39:16]     Loaded ~104 review cards (1 scrolls)
+[12:39:17]   +20 new reviews (total: 20)
+[12:39:18]     Loaded ~0 review cards (7 scrolls)
+[12:39:20]   +29 new reviews (total: 29)
+[12:39:23] 
+  --- Query: Mandalika Resort Lombok ---
+[12:39:23]     Search: Mandalika Resort Lombok
+[12:39:26] 
+  --- Query: Batu Cermin Cave Labuan Bajo ---
+[12:39:26]     Search: Batu Cermin Cave Labuan Bajo
+[12:39:30]     Place panel already open
+[12:39:32]     Clicked first result via: a[class*="hfpxzc"]
+[12:39:36]     Clicked tab 'Ulasan'
+[12:39:36]     Clicked tab 'Ulasan'
+[12:39:39]     Review cards loaded: 106 ([data-review-id])
+[12:39:40]     Loaded ~106 review cards (1 scrolls)
+[12:39:41]   +20 new reviews (total: 40)
+[12:39:44]     Reviews visible (no feed wrapper): 10 cards
+[12:39:48] 
+  --- Query: Pantai Selong Belanak Lombok ---
+[12:39:48]     Search: Pantai Selong Belanak Lombok
+[12:39:51]     Place panel already open
+[12:39:55]     Loaded ~115 review cards (8 scrolls)
+[12:39:55]     Clicked tab 'Ulasan'
+[12:39:56]   +10 new reviews (total: 39)
+[12:39:58]     Review cards loaded: 108 ([data-review-id])
+[12:39:59]     Loaded ~108 review cards (1 scrolls)
+[12:40:00]   +20 new reviews (total: 60)
+[12:40:03] 
+  --- Query: Goa Rangko Labuan Bajo ---
+[12:40:03]     Search: Goa Rangko Labuan Bajo
+[12:40:08] 
+  --- Query: Bukit Merese Lombok ---
+[12:40:08]     Search: Bukit Merese Lombok
+[12:40:11]     Place panel already open
+[12:40:12]     Clicked first result via: a[class*="hfpxzc"]
+[12:40:15]     Clicked tab 'Ulasan'
+[12:40:18]     Review cards loaded: 118 ([data-review-id])
+[12:40:19]     Clicked tab 'Ulasan'
+[12:40:19]     Review feed confirmed loaded
+[12:40:20]     Loaded ~118 review cards (1 scrolls)
+[12:40:21]   +20 new reviews (total: 80)
+[12:40:21] [OK] Mandalika Lombok: +73 saved
+[12:40:27]     Loaded ~0 review cards (7 scrolls)
+[12:40:28] 
+========================================
+[12:40:28] [START] Canggu Bali — need 160 more
+[12:40:28] ========================================
+[12:40:28] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[12:40:28]     Search: Pantai Berawa Canggu Bali
+[12:40:28]   +30 new reviews (total: 69)
+[12:40:31]     Place panel already open
+[12:40:34] 
+  --- Query: Pulau Padar Komodo ---
+[12:40:34]     Search: Pulau Padar Komodo
+[12:40:38]     Place panel already open
+[12:40:44]     Clicked tab 'Ulasan'
+[12:40:52]     Reviews visible (no feed wrapper): 10 cards
+[12:40:53]     Clicked button 'Ulasan'
+[12:40:54]     Loaded ~112 review cards (1 scrolls)
+[12:40:55]   +10 new reviews (total: 79)
+[12:41:04] 
+  --- Query: Bukit Cinta Labuan Bajo ---
+[12:41:04]     Search: Bukit Cinta Labuan Bajo
+[12:41:08]     Place panel already open
+[12:41:15]     Clicked tab 'Ulasan'
+[12:41:23]     Reviews visible (no feed wrapper): 10 cards
+[12:41:24]     Loaded ~109 review cards (1 scrolls)
+[12:41:25]   +10 new reviews (total: 89)
+[12:41:34] [PARTIAL] Labuan Bajo: +89 saved
+[12:41:40] 
+========================================
+[12:41:40] [START] Danau Toba — need 160 more
+[12:41:40] ========================================
+[12:41:40] 
+  --- Query: Pulau Samosir Danau Toba ---
+[12:41:40]     Search: Pulau Samosir Danau Toba
+[12:41:44]     Place panel already open
+[12:41:50]     Clicked button 'Ulasan'
+[12:41:58]     Could not find reviews tab / feed did not load
+[12:42:06]     Could not load review cards after 3 attempts
+[12:42:09]     Loaded ~0 review cards (7 scrolls)
+[12:42:10]   +0 new reviews (total: 0)
+[12:42:17]     Loaded ~0 review cards (9 scrolls)
+[12:42:17] 
+  --- Query: Bukit Indah Simarjarunjung Toba ---
+[12:42:17]     Search: Bukit Indah Simarjarunjung Toba
+[12:42:18]   +0 new reviews (total: 0)
+[12:42:21]     Place panel already open
+[12:42:24] 
+  --- Query: Pantai Batu Bolong Canggu ---
+[12:42:24]     Search: Pantai Batu Bolong Canggu
+[12:42:27]     Place panel already open
+[12:42:27]     Clicked tab 'Ulasan'
+[12:42:31]     Clicked tab 'Ulasan'
+[12:42:34]     Review cards loaded: 107 ([data-review-id])
+[12:42:35]     Reviews visible (no feed wrapper): 10 cards
+[12:42:44]     Loaded ~107 review cards (10 scrolls)
+[12:42:45]     Loaded ~115 review cards (8 scrolls)
+[12:42:45]   +20 new reviews (total: 20)
+[12:42:46]   +10 new reviews (total: 10)
+[12:42:53] 
+  --- Query: Echo Beach Canggu Bali ---
+[12:42:53]     Search: Echo Beach Canggu Bali
+[12:42:53] 
+  --- Query: Pantai Pasir Putih Parapat Toba ---
+[12:42:53]     Search: Pantai Pasir Putih Parapat Toba
+[12:42:56]     Could not detect place panel
+[12:42:56]   Could not open place for: Echo Beach Canggu Bali
+[12:42:56] 
+  --- Query: Old Man's Canggu Bali ---
+[12:42:56]     Search: Old Man's Canggu Bali
+[12:43:00]     Place panel already open
+[12:43:01]     Clicked first result via: a[class*="hfpxzc"]
+[12:43:04]     Clicked tab 'Ulasan'
+[12:43:08]     Clicked tab 'Ulasan'
+[12:43:08]     Review feed confirmed loaded
+[12:43:09]     Clicked tab 'Ulasan'
+[12:43:14]     Clicked tab 'Ulasan'
+[12:43:17]     Could not load review cards after 3 attempts
+[12:43:17]     Loaded ~0 review cards (7 scrolls)
+[12:43:19]   +30 new reviews (total: 40)
+[12:43:27] 
+  --- Query: Air Terjun Situmurun Toba ---
+[12:43:27]     Search: Air Terjun Situmurun Toba
+[12:43:27]     Loaded ~0 review cards (9 scrolls)
+[12:43:29]   +0 new reviews (total: 20)
+[12:43:31]     Place panel already open
+[12:43:35] 
+  --- Query: Finns Beach Club Bali ---
+[12:43:35]     Search: Finns Beach Club Bali
+[12:43:37]     Clicked tab 'Ulasan'
+[12:43:38]     Place panel already open
+[12:43:42]     Clicked tab 'Ulasan'
+[12:43:45]     Review cards loaded: 102 ([data-review-id])
+[12:43:45]     Reviews visible (no feed wrapper): 10 cards
+[12:43:55]     Loaded ~115 review cards (8 scrolls)
+[12:43:56]     Loaded ~102 review cards (10 scrolls)
+[12:43:57]   +10 new reviews (total: 50)
+[12:43:58]   +20 new reviews (total: 40)
+[12:44:04] 
+  --- Query: Tongging Danau Toba ---
+[12:44:04]     Search: Tongging Danau Toba
+[12:44:06] [PARTIAL] Canggu Bali: +40 saved
+[12:44:07]     Could not detect place panel
+[12:44:07]   Could not open place for: Tongging Danau Toba
+[12:44:08] [PARTIAL] Danau Toba: +50 saved
+[12:44:15] 
+========================================
+[12:44:15] [START] Ubud Bali — need 140 more
+[12:44:15] ========================================
+[12:44:15] 
+  --- Query: Sacred Monkey Forest Sanctuary Ubud ---
+[12:44:15]     Search: Sacred Monkey Forest Sanctuary Ubud
+[12:44:17] 
+========================================
+[12:44:17] [START] Likupang — need 180 more
+[12:44:17] ========================================
+[12:44:17] 
+  --- Query: Pantai Paal Likupang Minahasa Utara ---
+[12:44:17]     Search: Pantai Paal Likupang Minahasa Utara
+[12:44:21]     Place panel already open
+[12:44:24]     Clicked first result via: a[class*="hfpxzc"]
+[12:44:28]     Clicked tab 'Ulasan'
+[12:44:28]     Clicked button 'Ulasan'
+[12:44:31]     Review cards loaded: 122 ([data-review-id])
+[12:44:36]     Could not find reviews tab / feed did not load
+[12:44:42]     Loaded ~122 review cards (10 scrolls)
+[12:44:44]   +20 new reviews (total: 20)
+[12:44:45]     Loaded ~0 review cards (7 scrolls)
+[12:44:46]   +0 new reviews (total: 0)
+[12:44:52] 
+  --- Query: Pantai Pulisan Likupang ---
+[12:44:52]     Search: Pantai Pulisan Likupang
+[12:44:52] 
+  --- Query: Tegallalang Rice Terraces Ubud ---
+[12:44:52]     Search: Tegallalang Rice Terraces Ubud
+[12:44:55]     Place panel already open
+[12:44:56]     Place panel already open
+[12:45:00]     Clicked tab 'Ulasan'
+[12:45:02]     Clicked tab 'Ulasan'
+[12:45:03]     Review cards loaded: 110 ([data-review-id])
+[12:45:10]     Reviews visible (no feed wrapper): 10 cards
+[12:45:15]     Loaded ~110 review cards (10 scrolls)
+[12:45:16]   +20 new reviews (total: 40)
+[12:45:20]     Loaded ~94 review cards (8 scrolls)
+[12:45:22]   +10 new reviews (total: 10)
+[12:45:24] 
+  --- Query: Puri Saren Ubud Palace ---
+[12:45:24]     Search: Puri Saren Ubud Palace
+[12:45:27] 
+  --- Query: Pulau Lihaga Likupang ---
+[12:45:27]     Search: Pulau Lihaga Likupang
+[12:45:33]     Clicked first result via: a[class*="hfpxzc"]
+[12:45:35]     Clicked first result via: a[class*="hfpxzc"]
+[12:45:37]     Clicked tab 'Ulasan'
+[12:45:40]     Review cards loaded: 102 ([data-review-id])
+[12:45:41]     Loaded ~102 review cards (1 scrolls)
+[12:45:42]   +20 new reviews (total: 60)
+[12:45:42]     Clicked tab 'Ulasan'
+[12:45:42]     Review feed confirmed loaded
+[12:45:48] 
+  --- Query: Campuhan Ridge Walk Ubud ---
+[12:45:48]     Search: Campuhan Ridge Walk Ubud
+[12:45:52]     Place panel already open
+[12:45:52]     Loaded ~0 review cards (7 scrolls)
+[12:45:54]   +28 new reviews (total: 38)
+[12:45:56]     Clicked tab 'Ulasan'
+[12:45:59]     Review cards loaded: 114 ([data-review-id])
+[12:45:59] 
+  --- Query: Pantai Kinunang Likupang ---
+[12:45:59]     Search: Pantai Kinunang Likupang
+[12:45:59]     Loaded ~114 review cards (1 scrolls)
+[12:46:01]   +20 new reviews (total: 80)
+[12:46:03]     Place panel already open
+[12:46:08] 
+  --- Query: Tirta Empul Temple Bali ---
+[12:46:08]     Search: Tirta Empul Temple Bali
+[12:46:09]     Clicked tab 'Ulasan'
+[12:46:11]     Place panel already open
+[12:46:15]     Clicked tab 'Ulasan'
+[12:46:17]     Reviews visible (no feed wrapper): 10 cards
+[12:46:18]     Review cards loaded: 117 ([data-review-id])
+[12:46:19]     Loaded ~117 review cards (1 scrolls)
+[12:46:21]   +20 new reviews (total: 100)
+[12:46:28]     Loaded ~99 review cards (8 scrolls)
+[12:46:28] [PARTIAL] Ubud Bali: +100 saved
+[12:46:29]   +10 new reviews (total: 48)
+[12:46:36] 
+========================================
+[12:46:36] [START] Labuan Bajo — need 150 more
+[12:46:36] ========================================
+[12:46:36] 
+  --- Query: Pink Beach Komodo Labuan Bajo ---
+[12:46:36]     Search: Pink Beach Komodo Labuan Bajo
+[12:46:38] 
+  --- Query: Taman Wisata Alam Batu Putih Likupang ---
+[12:46:38]     Search: Taman Wisata Alam Batu Putih Likupang
+[12:46:42]     Place panel already open
+[12:46:45]     Clicked first result via: a[class*="hfpxzc"]
+[12:46:49]     Clicked tab 'Ulasan'
+[12:46:49]     Clicked tab 'Ulasan'
+[12:46:52]     Review cards loaded: 103 ([data-review-id])
+[12:46:57]     Reviews visible (no feed wrapper): 10 cards
+[12:47:04]     Loaded ~103 review cards (10 scrolls)
+[12:47:05]   +20 new reviews (total: 20)
+[12:47:07]     Loaded ~92 review cards (8 scrolls)
+[12:47:09]   +10 new reviews (total: 58)
+[12:47:13] 
+  --- Query: Batu Cermin Cave Labuan Bajo ---
+[12:47:13]     Search: Batu Cermin Cave Labuan Bajo
+[12:47:16]     Place panel already open
+[12:47:17] [PARTIAL] Likupang: +58 saved
+[12:47:20]     Clicked tab 'Ulasan'
+[12:47:23]     Review cards loaded: 115 ([data-review-id])
+[12:47:27] 
+==========================================================
+[12:47:27] SELESAI — RINGKASAN
+[12:47:27]   destination_name: PARTIAL (1)
+[12:47:27]   Mandalika Lombok: PARTIAL (127)
+[12:47:27]   Ubud Bali: PARTIAL (155)
+[12:47:27]   Labuan Bajo: PARTIAL (139)
+[12:47:27]   Canggu Bali: PARTIAL (40)
+[12:47:27]   Danau Toba: PARTIAL (90)
+[12:47:27]   Likupang: PARTIAL (78)
+[12:47:27] Output: data\raw\gmaps_reviews_playwright.csv
+[12:47:27] ==========================================================
+[12:47:27] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[12:47:34]     Loaded ~115 review cards (10 scrolls)
+[12:47:36]   +20 new reviews (total: 40)
+[12:47:41] 
+  --- Query: Goa Rangko Labuan Bajo ---
+[12:47:41]     Search: Goa Rangko Labuan Bajo
+[12:47:50]     Clicked first result via: a[class*="hfpxzc"]
+[12:47:53]     Clicked tab 'Ulasan'
+[12:47:56]     Review cards loaded: 117 ([data-review-id])
+[12:47:58]     Loaded ~117 review cards (1 scrolls)
+[12:47:59]   +20 new reviews (total: 60)
+[12:48:07] 
+  --- Query: Pulau Padar Komodo ---
+[12:48:07]     Search: Pulau Padar Komodo
+[12:48:10]     Place panel already open
+[12:48:14]     Clicked tab 'Ulasan'
+[12:48:17]     Review cards loaded: 112 ([data-review-id])
+[12:48:18]     Loaded ~112 review cards (1 scrolls)
+[12:48:20]   +20 new reviews (total: 80)
+[12:48:27] 
+  --- Query: Bukit Cinta Labuan Bajo ---
+[12:48:27]     Search: Bukit Cinta Labuan Bajo
+[12:48:35]     Clicked first result via: a[class*="hfpxzc"]
+[12:48:39]     Clicked tab 'Ulasan'
+[12:48:42]     Review cards loaded: 116 ([data-review-id])
+[12:48:43]     Loaded ~116 review cards (1 scrolls)
+[12:48:44]   +20 new reviews (total: 100)
+[12:48:53] [PARTIAL] Labuan Bajo: +100 saved
+[12:49:01] 
+========================================
+[12:49:01] [START] Danau Toba — need 160 more
+[12:49:01] ========================================
+[12:49:01] 
+  --- Query: Pulau Samosir Danau Toba ---
+[12:49:01]     Search: Pulau Samosir Danau Toba
+[12:49:05]     Place panel already open
+[12:49:08]     Clicked button 'Ulasan'
+[12:50:21]     Could not load review cards after 3 attempts
+[12:50:31]     Loaded ~0 review cards (9 scrolls)
+[12:50:33]   +0 new reviews (total: 0)
+[12:50:39] 
+  --- Query: Bukit Indah Simarjarunjung Toba ---
+[12:50:39]     Search: Bukit Indah Simarjarunjung Toba
+[12:50:43]     Place panel already open
+[12:50:47]     Clicked tab 'Ulasan'
+[12:50:50]     Review cards loaded: 115 ([data-review-id])
+[12:51:01]     Loaded ~115 review cards (10 scrolls)
+[12:51:03]   +20 new reviews (total: 20)
+[12:51:08] 
+  --- Query: Pantai Pasir Putih Parapat Toba ---
+[12:51:08]     Search: Pantai Pasir Putih Parapat Toba
+[12:51:18]     Clicked first result via: a[class*="hfpxzc"]
+[12:51:21]     Clicked tab 'Ulasan'
+[12:51:24]     Review cards loaded: 109 ([data-review-id])
+[12:51:35]     Loaded ~109 review cards (10 scrolls)
+[12:51:36]   +20 new reviews (total: 40)
+[12:51:45] 
+  --- Query: Air Terjun Situmurun Toba ---
+[12:51:45]     Search: Air Terjun Situmurun Toba
+[12:51:48]     Place panel already open
+[12:51:52]     Clicked tab 'Ulasan'
+[12:51:55]     Review cards loaded: 115 ([data-review-id])
+[12:52:06]     Loaded ~115 review cards (10 scrolls)
+[12:52:08]   +20 new reviews (total: 60)
+[12:52:13] ==========================================================
+[12:52:13] Google Maps Scraper v4 (Playwright)
+[12:52:13] Target: 200 per destination
+[12:52:13] Browser will open — DO NOT close it
+[12:52:13] ==========================================================
+[12:52:14] 
+[SKIP] Mandalika Lombok — already 200
+[12:52:14] 
+========================================
+[12:52:14] [START] Canggu Bali — need 120 more
+[12:52:14] ========================================
+[12:52:15] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[12:52:15]     Search: Pantai Berawa Canggu Bali
+[12:52:15] 
+  --- Query: Tongging Danau Toba ---
+[12:52:15]     Search: Tongging Danau Toba
+[12:52:18]     Could not detect place panel
+[12:52:18]   Could not open place for: Tongging Danau Toba
+[12:52:18] [PARTIAL] Danau Toba: +60 saved
+[12:52:19]     Place panel already open
+[12:52:25] 
+========================================
+[12:52:25] [START] Likupang — need 180 more
+[12:52:25] ========================================
+[12:52:26] 
+  --- Query: Pantai Paal Likupang Minahasa Utara ---
+[12:52:26]     Search: Pantai Paal Likupang Minahasa Utara
+[12:52:29]     Place panel already open
+[12:52:33]     Clicked button 'Ulasan'
+[12:52:40]     Clicked button 'Ulasan'
+[12:53:46]     Could not load review cards after 3 attempts
+[12:53:54]     Could not load review cards after 3 attempts
+[12:53:57]     Loaded ~0 review cards (9 scrolls)
+[12:53:58]   +0 new reviews (total: 0)
+[12:54:04]     Loaded ~0 review cards (9 scrolls)
+[12:54:04] 
+  --- Query: Pantai Pulisan Likupang ---
+[12:54:04]     Search: Pantai Pulisan Likupang
+[12:54:05]   +0 new reviews (total: 0)
+[12:54:08]     Place panel already open
+[12:54:11]     Clicked tab 'Ulasan'
+[12:54:13] 
+  --- Query: Pantai Batu Bolong Canggu ---
+[12:54:13]     Search: Pantai Batu Bolong Canggu
+[12:54:14]     Review cards loaded: 94 ([data-review-id])
+[12:54:18]     Place panel already open
+[12:54:22]     Clicked tab 'Ulasan'
+[12:54:25]     Review cards loaded: 107 ([data-review-id])
+[12:54:25]     Loaded ~94 review cards (10 scrolls)
+[12:54:27]   +20 new reviews (total: 20)
+[12:54:36] 
+  --- Query: Pulau Lihaga Likupang ---
+[12:54:36]     Search: Pulau Lihaga Likupang
+[12:54:36]     Loaded ~107 review cards (10 scrolls)
+[12:54:38]   +20 new reviews (total: 20)
+[12:54:44]     Clicked first result via: a[class*="hfpxzc"]
+[12:54:45] 
+  --- Query: Echo Beach Canggu Bali ---
+[12:54:45]     Search: Echo Beach Canggu Bali
+[12:54:48]     Clicked tab 'Ulasan'
+[12:54:49]     Could not detect place panel
+[12:54:49]   Could not open place for: Echo Beach Canggu Bali
+[12:54:49] 
+  --- Query: Old Man's Canggu Bali ---
+[12:54:49]     Search: Old Man's Canggu Bali
+[12:54:51]     Review cards loaded: 91 ([data-review-id])
+[12:54:53]     Place panel already open
+[12:54:56]     Clicked tab 'Ulasan'
+[12:55:02]     Clicked tab 'Ulasan'
+[12:55:02]     Loaded ~91 review cards (10 scrolls)
+[12:55:04]   +20 new reviews (total: 40)
+[12:55:07]     Clicked tab 'Ulasan'
+[12:55:10]     Could not load review cards after 3 attempts
+[12:55:12] 
+  --- Query: Pantai Kinunang Likupang ---
+[12:55:12]     Search: Pantai Kinunang Likupang
+[12:55:16]     Place panel already open
+[12:55:19]     Clicked tab 'Ulasan'
+[12:55:20]     Loaded ~0 review cards (9 scrolls)
+[12:55:22]   +0 new reviews (total: 20)
+[12:55:22]     Review cards loaded: 99 ([data-review-id])
+[12:55:27] 
+  --- Query: Finns Beach Club Bali ---
+[12:55:27]     Search: Finns Beach Club Bali
+[12:55:31]     Place panel already open
+[12:55:34]     Clicked tab 'Ulasan'
+[12:55:35]     Loaded ~99 review cards (10 scrolls)
+[12:55:36]   +20 new reviews (total: 60)
+[12:55:37]     Review cards loaded: 102 ([data-review-id])
+[12:55:38]     Loaded ~102 review cards (1 scrolls)
+[12:55:40]   +20 new reviews (total: 40)
+[12:55:43] 
+  --- Query: Taman Wisata Alam Batu Putih Likupang ---
+[12:55:43]     Search: Taman Wisata Alam Batu Putih Likupang
+[12:55:46] [PARTIAL] Canggu Bali: +40 saved
+[12:55:46]     Place panel already open
+[12:55:50]     Clicked tab 'Ulasan'
+[12:55:53]     Review cards loaded: 92 ([data-review-id])
+[12:55:54] 
+[SKIP] Ubud Bali — already 255
+[12:55:54] 
+[SKIP] Labuan Bajo — already 239
+[12:55:54] 
+========================================
+[12:55:54] [START] Danau Toba — need 110 more
+[12:55:54] ========================================
+[12:55:54] 
+  --- Query: Pulau Samosir Danau Toba ---
+[12:55:54]     Search: Pulau Samosir Danau Toba
+[12:55:58]     Place panel already open
+[12:56:02]     Clicked button 'Ulasan'
+[12:56:04]     Loaded ~92 review cards (10 scrolls)
+[12:56:05]   +20 new reviews (total: 80)
+[12:56:14] [PARTIAL] Likupang: +80 saved
+[12:56:21] 
+==========================================================
+[12:56:21] SELESAI — RINGKASAN
+[12:56:21]   destination_name: PARTIAL (1)
+[12:56:21]   Mandalika Lombok: DONE
+[12:56:21]   Ubud Bali: PARTIAL (160)
+[12:56:21]   Labuan Bajo: PARTIAL (150)
+[12:56:21]   Canggu Bali: PARTIAL (80)
+[12:56:21]   Danau Toba: PARTIAL (100)
+[12:56:21]   Likupang: PARTIAL (100)
+[12:56:21] Output: data\raw\gmaps_reviews_playwright.csv
+[12:56:21] ==========================================================
+[12:56:21] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[12:57:15]     Could not load review cards after 3 attempts
+[12:57:25]     Loaded ~0 review cards (9 scrolls)
+[12:57:26]   +0 new reviews (total: 0)
+[12:57:32] 
+  --- Query: Bukit Indah Simarjarunjung Toba ---
+[12:57:32]     Search: Bukit Indah Simarjarunjung Toba
+[12:57:36]     Place panel already open
+[12:57:40]     Clicked tab 'Ulasan'
+[12:57:43]     Review cards loaded: 115 ([data-review-id])
+[12:57:44]     Loaded ~115 review cards (1 scrolls)
+[12:57:46]   +20 new reviews (total: 20)
+[12:57:52] 
+  --- Query: Pantai Pasir Putih Parapat Toba ---
+[12:57:52]     Search: Pantai Pasir Putih Parapat Toba
+[12:58:02]     Clicked first result via: a[class*="hfpxzc"]
+[12:58:05]     Clicked tab 'Ulasan'
+[12:58:08]     Review cards loaded: 109 ([data-review-id])
+[12:58:09]     Loaded ~109 review cards (1 scrolls)
+[12:58:11]   +20 new reviews (total: 40)
+[12:58:19] 
+  --- Query: Air Terjun Situmurun Toba ---
+[12:58:19]     Search: Air Terjun Situmurun Toba
+[12:58:23]     Place panel already open
+[12:58:27]     Clicked tab 'Ulasan'
+[12:58:30]     Review cards loaded: 115 ([data-review-id])
+[12:58:31]     Loaded ~115 review cards (1 scrolls)
+[12:58:32]   +20 new reviews (total: 60)
+[12:58:40] 
+  --- Query: Tongging Danau Toba ---
+[12:58:40]     Search: Tongging Danau Toba
+[12:58:44]     Could not detect place panel
+[12:58:44]   Could not open place for: Tongging Danau Toba
+[12:58:44] [PARTIAL] Danau Toba: +60 saved
+[12:58:53] 
+========================================
+[12:58:53] [START] Likupang — need 122 more
+[12:58:53] ========================================
+[12:58:53] 
+  --- Query: Pantai Paal Likupang Minahasa Utara ---
+[12:58:53]     Search: Pantai Paal Likupang Minahasa Utara
+[12:58:57]     Place panel already open
+[12:59:01]     Clicked button 'Ulasan'
+[13:00:14]     Could not load review cards after 3 attempts
+[13:00:24]     Loaded ~0 review cards (9 scrolls)
+[13:00:26]   +0 new reviews (total: 0)
+[13:00:34] 
+  --- Query: Pantai Pulisan Likupang ---
+[13:00:34]     Search: Pantai Pulisan Likupang
+[13:00:38]     Place panel already open
+[13:00:41]     Clicked tab 'Ulasan'
+[13:00:44]     Review cards loaded: 94 ([data-review-id])
+[13:00:55]     Loaded ~94 review cards (10 scrolls)
+[13:00:57]   +20 new reviews (total: 20)
+[13:01:05] 
+  --- Query: Pulau Lihaga Likupang ---
+[13:01:05]     Search: Pulau Lihaga Likupang
+[13:01:14]     Clicked first result via: a[class*="hfpxzc"]
+[13:01:18]     Clicked tab 'Ulasan'
+[13:01:21]     Review cards loaded: 91 ([data-review-id])
+[13:01:32]     Loaded ~91 review cards (10 scrolls)
+[13:01:34]   +20 new reviews (total: 40)
+[13:01:41] 
+  --- Query: Pantai Kinunang Likupang ---
+[13:01:41]     Search: Pantai Kinunang Likupang
+[13:01:45]     Place panel already open
+[13:01:48]     Clicked tab 'Ulasan'
+[13:01:51]     Review cards loaded: 99 ([data-review-id])
+[13:01:53]     Loaded ~99 review cards (1 scrolls)
+[13:01:54]   +20 new reviews (total: 60)
+[13:02:02] 
+  --- Query: Taman Wisata Alam Batu Putih Likupang ---
+[13:02:02]     Search: Taman Wisata Alam Batu Putih Likupang
+[13:02:06]     Place panel already open
+[13:02:09]     Clicked tab 'Ulasan'
+[13:02:12]     Review cards loaded: 92 ([data-review-id])
+[13:02:14]     Loaded ~92 review cards (1 scrolls)
+[13:02:15]   +20 new reviews (total: 80)
+[13:02:24] [PARTIAL] Likupang: +80 saved
+[13:02:30] 
+==========================================================
+[13:02:30] SELESAI — RINGKASAN
+[13:02:30]   destination_name: PARTIAL (1)
+[13:02:30]   Mandalika Lombok: DONE
+[13:02:30]   Ubud Bali: DONE
+[13:02:30]   Labuan Bajo: DONE
+[13:02:30]   Canggu Bali: PARTIAL (120)
+[13:02:30]   Danau Toba: PARTIAL (150)
+[13:02:30]   Likupang: PARTIAL (158)
+[13:02:30] Output: data\raw\gmaps_reviews_playwright.csv
+[13:02:30] ==========================================================
+[13:02:30] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[13:09:03] ==========================================================
+[13:09:03] Google Maps Scraper v4 (Playwright)
+[13:09:03] Target: 200 per destination
+[13:09:03] Browser will open — DO NOT close it
+[13:09:03] ==========================================================
+[13:09:04] 
+[SKIP] Mandalika Lombok — already 200
+[13:09:04] 
+========================================
+[13:09:04] [START] Canggu Bali — need 80 more
+[13:09:04] ========================================
+[13:09:04] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[13:09:04]     Search: Pantai Berawa Canggu Bali
+[13:09:09]     Place panel already open
+[13:09:30]     Clicked button 'Ulasan'
+[13:10:44]     Could not load review cards after 3 attempts
+[13:10:54]     Loaded ~0 review cards (9 scrolls)
+[13:10:55]   +0 new reviews (total: 0)
+[13:11:03] 
+  --- Query: Pantai Batu Bolong Canggu ---
+[13:11:03]     Search: Pantai Batu Bolong Canggu
+[13:11:06]     Place panel already open
+[13:11:10]     Clicked tab 'Ulasan'
+[13:11:13]     Review cards loaded: 107 ([data-review-id])
+[13:11:14]     Loaded ~107 review cards (1 scrolls)
+[13:11:16]   +20 new reviews (total: 20)
+[13:11:23] 
+  --- Query: Echo Beach Canggu Bali ---
+[13:11:23]     Search: Echo Beach Canggu Bali
+[13:11:27]     Could not detect place panel
+[13:11:27]   Could not open place for: Echo Beach Canggu Bali
+[13:11:27] 
+  --- Query: Old Man's Canggu Bali ---
+[13:11:27]     Search: Old Man's Canggu Bali
+[13:11:31]     Place panel already open
+[13:11:34]     Clicked tab 'Ulasan'
+[13:11:39]     Clicked tab 'Ulasan'
+[13:11:45]     Clicked tab 'Ulasan'
+[13:11:48]     Could not load review cards after 3 attempts
+[13:11:58]     Loaded ~0 review cards (9 scrolls)
+[13:12:00]   +0 new reviews (total: 20)
+[13:12:09] 
+  --- Query: Finns Beach Club Bali ---
+[13:12:09]     Search: Finns Beach Club Bali
+[13:12:12]     Place panel already open
+[13:12:16]     Clicked tab 'Ulasan'
+[13:12:19]     Review cards loaded: 102 ([data-review-id])
+[13:12:20]     Loaded ~102 review cards (1 scrolls)
+[13:12:22]   +20 new reviews (total: 40)
+[13:12:27] [PARTIAL] Canggu Bali: +40 saved
+[13:12:35] 
+[SKIP] Ubud Bali — already 255
+[13:12:35] 
+[SKIP] Labuan Bajo — already 239
+[13:12:35] 
+[SKIP] Danau Toba — already 210
+[13:12:35] 
+[SKIP] Likupang — already 238
+[13:12:35] 
+==========================================================
+[13:12:35] SELESAI — RINGKASAN
+[13:12:35]   Mandalika Lombok: DONE
+[13:12:35]   Ubud Bali: DONE
+[13:12:35]   Labuan Bajo: DONE
+[13:12:35]   Canggu Bali: PARTIAL (160)
+[13:12:35]   Danau Toba: DONE
+[13:12:35]   Likupang: DONE
+[13:12:35] Output: data\raw\gmaps_reviews_playwright.csv
+[13:12:35] ==========================================================
+[13:12:35] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)
+[13:12:48] ==========================================================
+[13:12:48] Google Maps Scraper v4 (Playwright)
+[13:12:48] Target: 200 per destination
+[13:12:48] Browser will open — DO NOT close it
+[13:12:48] ==========================================================
+[13:12:49] 
+[SKIP] Mandalika Lombok — already 200
+[13:12:49] 
+========================================
+[13:12:49] [START] Canggu Bali — need 40 more
+[13:12:49] ========================================
+[13:12:49] 
+  --- Query: Pantai Berawa Canggu Bali ---
+[13:12:49]     Search: Pantai Berawa Canggu Bali
+[13:12:53]     Place panel already open
+[13:13:15]     Clicked button 'Ulasan'
+[13:14:28]     Could not load review cards after 3 attempts
+[13:14:36]     Loaded ~0 review cards (9 scrolls)
+[13:14:38]   +0 new reviews (total: 0)
+[13:14:43] 
+  --- Query: Pantai Batu Bolong Canggu ---
+[13:14:43]     Search: Pantai Batu Bolong Canggu
+[13:14:47]     Place panel already open
+[13:14:51]     Clicked tab 'Ulasan'
+[13:14:54]     Review cards loaded: 107 ([data-review-id])
+[13:14:55]     Loaded ~107 review cards (1 scrolls)
+[13:14:56]   +20 new reviews (total: 20)
+[13:15:04] 
+  --- Query: Echo Beach Canggu Bali ---
+[13:15:04]     Search: Echo Beach Canggu Bali
+[13:15:08]     Could not detect place panel
+[13:15:08]   Could not open place for: Echo Beach Canggu Bali
+[13:15:08] 
+  --- Query: Old Man's Canggu Bali ---
+[13:15:08]     Search: Old Man's Canggu Bali
+[13:15:12]     Place panel already open
+[13:15:15]     Clicked tab 'Ulasan'
+[13:15:20]     Clicked tab 'Ulasan'
+[13:15:26]     Clicked tab 'Ulasan'
+[13:15:29]     Could not load review cards after 3 attempts
+[13:15:38]     Loaded ~0 review cards (9 scrolls)
+[13:15:40]   +0 new reviews (total: 20)
+[13:15:49] 
+  --- Query: Finns Beach Club Bali ---
+[13:15:49]     Search: Finns Beach Club Bali
+[13:15:52]     Place panel already open
+[13:15:56]     Clicked tab 'Ulasan'
+[13:15:59]     Review cards loaded: 102 ([data-review-id])
+[13:16:00]     Loaded ~102 review cards (1 scrolls)
+[13:16:02]   +20 new reviews (total: 40)
+[13:16:02] [OK] Canggu Bali: +40 saved
+[13:16:11] 
+[SKIP] Ubud Bali — already 255
+[13:16:11] 
+[SKIP] Labuan Bajo — already 239
+[13:16:11] 
+[SKIP] Danau Toba — already 210
+[13:16:11] 
+[SKIP] Likupang — already 238
+[13:16:12] 
+==========================================================
+[13:16:12] SELESAI — RINGKASAN
+[13:16:12]   Mandalika Lombok: DONE
+[13:16:12]   Ubud Bali: DONE
+[13:16:12]   Labuan Bajo: DONE
+[13:16:12]   Canggu Bali: DONE
+[13:16:12]   Danau Toba: DONE
+[13:16:12]   Likupang: DONE
+[13:16:12] Output: data\raw\gmaps_reviews_playwright.csv
+[13:16:12] ==========================================================
+[13:16:12] Jalankan: Rscript R/preprocessing_ml.R  (update dashboard)

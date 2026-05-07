@@ -1,0 +1,1197 @@
+doc_id,cluster,cluster_label,destination_name,rating,svm_sentiment
+1,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+2,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+3,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+4,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+5,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+6,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+7,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+8,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+9,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+10,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+11,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+12,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+13,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+14,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+15,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+16,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,1,negative
+17,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+18,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+19,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+20,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+21,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+22,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+23,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+24,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+25,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+26,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,3,negative
+27,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+28,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+29,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,3,negative
+30,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+31,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+32,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+33,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+34,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+35,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+36,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+37,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+38,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+39,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+40,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+41,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+42,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+43,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+44,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+45,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+46,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+47,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+48,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+49,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+50,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+51,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+52,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+53,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+54,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+55,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+56,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+57,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+58,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+59,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+60,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+61,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+62,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+63,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,1,negative
+64,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+65,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+66,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+67,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+68,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+69,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+70,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+71,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+72,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,3,negative
+73,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+74,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+75,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+76,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+77,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+78,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+79,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+80,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+81,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+82,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+83,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+84,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+85,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+86,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,3,positive
+87,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+88,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+89,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+90,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+91,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+92,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+93,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+94,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+95,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+96,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+97,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+98,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+99,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+100,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+101,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+102,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+103,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+104,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+105,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+106,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+107,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+108,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+109,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+110,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+111,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+112,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+113,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+114,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+115,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+116,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+117,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+118,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+119,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+120,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+121,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+122,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+123,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+124,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+125,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+126,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+127,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+128,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+129,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+130,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+131,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+132,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+133,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+134,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+135,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+136,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+137,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+138,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+139,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+140,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+141,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+142,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+143,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+144,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+145,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+146,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,1,negative
+147,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+148,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+149,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+150,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+151,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+152,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+153,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+154,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+155,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+156,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+157,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+158,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+159,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+160,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+161,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+162,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,2,negative
+163,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+164,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+165,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+166,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+167,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+168,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+169,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+170,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+171,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+172,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+173,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+174,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+175,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+176,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+177,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+178,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+179,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+180,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+181,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+182,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+183,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+184,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+185,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+186,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+187,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+188,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+189,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+190,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+191,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+192,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+193,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+194,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,4,positive
+195,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+196,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+197,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+198,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+199,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,3,negative
+200,1,Wisatawan Pantai & Kuliner,Mandalika Lombok,5,positive
+201,3,Petualang Alam,Labuan Bajo,5,positive
+202,3,Petualang Alam,Labuan Bajo,4,positive
+203,3,Petualang Alam,Labuan Bajo,5,positive
+204,3,Petualang Alam,Labuan Bajo,4,positive
+205,3,Petualang Alam,Labuan Bajo,5,positive
+206,3,Petualang Alam,Labuan Bajo,5,positive
+207,3,Petualang Alam,Labuan Bajo,5,positive
+208,3,Petualang Alam,Labuan Bajo,5,positive
+209,3,Petualang Alam,Labuan Bajo,5,positive
+210,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+211,3,Petualang Alam,Labuan Bajo,5,positive
+212,3,Petualang Alam,Labuan Bajo,5,positive
+213,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+214,3,Petualang Alam,Labuan Bajo,5,positive
+215,3,Petualang Alam,Labuan Bajo,5,positive
+216,3,Petualang Alam,Labuan Bajo,5,positive
+217,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+218,3,Petualang Alam,Labuan Bajo,4,positive
+219,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,negative
+220,3,Petualang Alam,Labuan Bajo,5,positive
+221,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+222,3,Petualang Alam,Labuan Bajo,5,positive
+223,3,Petualang Alam,Labuan Bajo,5,positive
+224,3,Petualang Alam,Labuan Bajo,5,positive
+225,3,Petualang Alam,Labuan Bajo,5,positive
+226,3,Petualang Alam,Labuan Bajo,5,positive
+227,3,Petualang Alam,Labuan Bajo,5,positive
+228,3,Petualang Alam,Labuan Bajo,5,positive
+229,3,Petualang Alam,Labuan Bajo,5,positive
+230,3,Petualang Alam,Labuan Bajo,5,positive
+231,3,Petualang Alam,Labuan Bajo,5,positive
+232,3,Petualang Alam,Labuan Bajo,5,positive
+233,3,Petualang Alam,Labuan Bajo,4,negative
+234,3,Petualang Alam,Labuan Bajo,5,positive
+235,3,Petualang Alam,Labuan Bajo,5,positive
+236,3,Petualang Alam,Labuan Bajo,5,positive
+237,3,Petualang Alam,Labuan Bajo,5,positive
+238,3,Petualang Alam,Labuan Bajo,5,positive
+239,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+240,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+241,3,Petualang Alam,Labuan Bajo,5,positive
+242,3,Petualang Alam,Labuan Bajo,5,positive
+243,3,Petualang Alam,Labuan Bajo,5,positive
+244,3,Petualang Alam,Labuan Bajo,5,positive
+245,3,Petualang Alam,Labuan Bajo,5,positive
+246,3,Petualang Alam,Labuan Bajo,5,positive
+247,3,Petualang Alam,Labuan Bajo,5,positive
+248,3,Petualang Alam,Labuan Bajo,5,positive
+249,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+250,3,Petualang Alam,Labuan Bajo,5,positive
+251,3,Petualang Alam,Labuan Bajo,5,positive
+252,3,Petualang Alam,Labuan Bajo,5,positive
+253,3,Petualang Alam,Labuan Bajo,5,positive
+254,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+255,3,Petualang Alam,Labuan Bajo,5,positive
+256,3,Petualang Alam,Labuan Bajo,5,positive
+257,3,Petualang Alam,Labuan Bajo,4,positive
+258,3,Petualang Alam,Labuan Bajo,5,positive
+259,3,Petualang Alam,Labuan Bajo,5,positive
+260,3,Petualang Alam,Labuan Bajo,4,positive
+261,3,Petualang Alam,Labuan Bajo,5,positive
+262,3,Petualang Alam,Labuan Bajo,5,positive
+263,3,Petualang Alam,Labuan Bajo,5,positive
+264,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+265,3,Petualang Alam,Labuan Bajo,5,positive
+266,3,Petualang Alam,Labuan Bajo,5,positive
+267,3,Petualang Alam,Labuan Bajo,5,positive
+268,3,Petualang Alam,Labuan Bajo,4,positive
+269,3,Petualang Alam,Labuan Bajo,5,positive
+270,3,Petualang Alam,Labuan Bajo,5,positive
+271,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+272,3,Petualang Alam,Labuan Bajo,5,positive
+273,3,Petualang Alam,Labuan Bajo,5,positive
+274,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+275,3,Petualang Alam,Labuan Bajo,5,positive
+276,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+277,3,Petualang Alam,Labuan Bajo,4,positive
+278,3,Petualang Alam,Labuan Bajo,4,positive
+279,3,Petualang Alam,Labuan Bajo,5,positive
+280,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+281,3,Petualang Alam,Labuan Bajo,5,positive
+282,3,Petualang Alam,Labuan Bajo,5,positive
+283,3,Petualang Alam,Labuan Bajo,4,positive
+284,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+285,3,Petualang Alam,Labuan Bajo,5,positive
+286,3,Petualang Alam,Labuan Bajo,5,positive
+287,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+288,3,Petualang Alam,Labuan Bajo,5,positive
+289,3,Petualang Alam,Labuan Bajo,5,positive
+290,3,Petualang Alam,Labuan Bajo,5,positive
+291,3,Petualang Alam,Labuan Bajo,5,positive
+292,3,Petualang Alam,Labuan Bajo,5,positive
+293,3,Petualang Alam,Labuan Bajo,5,positive
+294,3,Petualang Alam,Labuan Bajo,5,positive
+295,3,Petualang Alam,Labuan Bajo,5,positive
+296,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+297,3,Petualang Alam,Labuan Bajo,4,positive
+298,3,Petualang Alam,Labuan Bajo,5,positive
+299,3,Petualang Alam,Labuan Bajo,5,positive
+300,3,Petualang Alam,Labuan Bajo,5,positive
+301,3,Petualang Alam,Labuan Bajo,5,positive
+302,3,Petualang Alam,Labuan Bajo,5,positive
+303,3,Petualang Alam,Labuan Bajo,5,positive
+304,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+305,3,Petualang Alam,Labuan Bajo,5,positive
+306,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+307,3,Petualang Alam,Labuan Bajo,5,positive
+308,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+309,3,Petualang Alam,Labuan Bajo,5,positive
+310,3,Petualang Alam,Labuan Bajo,5,positive
+311,3,Petualang Alam,Labuan Bajo,5,positive
+312,3,Petualang Alam,Labuan Bajo,5,positive
+313,3,Petualang Alam,Labuan Bajo,5,positive
+314,3,Petualang Alam,Labuan Bajo,4,positive
+315,3,Petualang Alam,Labuan Bajo,4,positive
+316,3,Petualang Alam,Labuan Bajo,4,positive
+317,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+318,3,Petualang Alam,Labuan Bajo,5,positive
+319,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+320,3,Petualang Alam,Labuan Bajo,4,positive
+321,3,Petualang Alam,Labuan Bajo,4,positive
+322,3,Petualang Alam,Labuan Bajo,5,positive
+323,3,Petualang Alam,Labuan Bajo,5,positive
+324,3,Petualang Alam,Labuan Bajo,5,positive
+325,3,Petualang Alam,Labuan Bajo,5,positive
+326,3,Petualang Alam,Labuan Bajo,5,positive
+327,3,Petualang Alam,Labuan Bajo,5,positive
+328,3,Petualang Alam,Labuan Bajo,4,positive
+329,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+330,3,Petualang Alam,Labuan Bajo,5,positive
+331,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+332,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+333,3,Petualang Alam,Labuan Bajo,1,negative
+334,3,Petualang Alam,Labuan Bajo,5,positive
+335,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+336,3,Petualang Alam,Labuan Bajo,5,positive
+337,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+338,3,Petualang Alam,Labuan Bajo,3,negative
+339,3,Petualang Alam,Labuan Bajo,5,positive
+340,3,Petualang Alam,Labuan Bajo,5,positive
+341,3,Petualang Alam,Labuan Bajo,3,negative
+342,3,Petualang Alam,Labuan Bajo,5,positive
+343,3,Petualang Alam,Labuan Bajo,5,positive
+344,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+345,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+346,3,Petualang Alam,Labuan Bajo,5,positive
+347,3,Petualang Alam,Labuan Bajo,5,positive
+348,3,Petualang Alam,Labuan Bajo,5,positive
+349,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+350,3,Petualang Alam,Labuan Bajo,4,positive
+351,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+352,3,Petualang Alam,Labuan Bajo,5,positive
+353,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+354,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+355,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+356,3,Petualang Alam,Labuan Bajo,5,positive
+357,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+358,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+359,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+360,3,Petualang Alam,Labuan Bajo,5,positive
+361,3,Petualang Alam,Labuan Bajo,5,positive
+362,3,Petualang Alam,Labuan Bajo,5,positive
+363,3,Petualang Alam,Labuan Bajo,5,positive
+364,3,Petualang Alam,Labuan Bajo,2,negative
+365,3,Petualang Alam,Labuan Bajo,5,positive
+366,3,Petualang Alam,Labuan Bajo,5,positive
+367,3,Petualang Alam,Labuan Bajo,5,positive
+368,3,Petualang Alam,Labuan Bajo,5,positive
+369,3,Petualang Alam,Labuan Bajo,5,positive
+370,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+371,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+372,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+373,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+374,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+375,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+376,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+377,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+378,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+379,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+380,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+381,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+382,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+383,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+384,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+385,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+386,1,Wisatawan Pantai & Kuliner,Ubud Bali,1,negative
+387,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+388,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+389,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+390,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+391,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+392,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+393,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+395,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+396,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+397,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+398,1,Wisatawan Pantai & Kuliner,Ubud Bali,4,positive
+399,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+400,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+401,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+402,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+403,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+404,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+405,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+406,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+407,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+408,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+409,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+410,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+411,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+412,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+413,2,Agrowisata & Pedesaan,Ubud Bali,4,positive
+414,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+415,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+416,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+417,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+418,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+419,1,Wisatawan Pantai & Kuliner,Ubud Bali,3,negative
+420,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+421,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+422,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+423,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+424,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+425,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+426,2,Agrowisata & Pedesaan,Ubud Bali,4,positive
+427,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+428,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+429,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+430,1,Wisatawan Pantai & Kuliner,Ubud Bali,3,positive
+431,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+432,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+433,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+434,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+435,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+436,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+437,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+438,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+439,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+440,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+441,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+442,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+443,2,Agrowisata & Pedesaan,Ubud Bali,4,positive
+444,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+445,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+446,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+447,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+448,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+449,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+450,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+451,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+452,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+453,2,Agrowisata & Pedesaan,Ubud Bali,3,negative
+454,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+455,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+456,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+457,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+458,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+459,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+460,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+461,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+462,1,Wisatawan Pantai & Kuliner,Ubud Bali,4,positive
+463,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+464,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+465,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+466,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+467,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+468,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+469,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+470,2,Agrowisata & Pedesaan,Ubud Bali,4,positive
+471,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+472,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+473,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+474,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+475,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+476,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+477,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+478,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+479,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+480,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+481,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+482,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+483,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+484,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+485,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+486,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+487,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+488,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+489,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+490,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+491,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+492,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+493,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+494,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+495,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+496,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+497,2,Agrowisata & Pedesaan,Ubud Bali,4,positive
+498,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+499,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+500,2,Agrowisata & Pedesaan,Ubud Bali,4,positive
+501,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+502,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+503,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+504,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+505,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+506,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+507,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+508,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+509,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+510,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+511,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+512,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+513,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+514,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+515,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+516,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+517,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+518,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+519,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+520,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+521,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+522,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+523,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+524,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+525,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+526,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+527,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+528,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+529,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+530,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+531,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+532,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+533,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+534,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+535,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+536,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+537,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+538,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+539,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+540,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+541,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+542,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+543,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+544,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+545,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+546,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+547,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+548,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+549,1,Wisatawan Pantai & Kuliner,Ubud Bali,4,positive
+550,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+551,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+552,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+553,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+554,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+555,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+556,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+557,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+558,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+559,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+560,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+561,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+562,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+563,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+564,1,Wisatawan Pantai & Kuliner,Ubud Bali,5,positive
+565,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+566,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+567,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+568,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+569,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+570,2,Agrowisata & Pedesaan,Ubud Bali,5,positive
+571,3,Petualang Alam,Labuan Bajo,3,positive
+572,3,Petualang Alam,Labuan Bajo,5,positive
+573,3,Petualang Alam,Labuan Bajo,5,positive
+574,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+575,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+576,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+577,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+578,3,Petualang Alam,Labuan Bajo,5,positive
+579,3,Petualang Alam,Labuan Bajo,5,positive
+580,3,Petualang Alam,Labuan Bajo,5,positive
+581,3,Petualang Alam,Labuan Bajo,5,positive
+582,3,Petualang Alam,Labuan Bajo,5,positive
+583,3,Petualang Alam,Labuan Bajo,5,positive
+584,1,Wisatawan Pantai & Kuliner,Labuan Bajo,4,positive
+585,3,Petualang Alam,Labuan Bajo,4,positive
+586,3,Petualang Alam,Labuan Bajo,5,positive
+587,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+588,3,Petualang Alam,Labuan Bajo,4,positive
+589,3,Petualang Alam,Labuan Bajo,5,positive
+590,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+591,3,Petualang Alam,Labuan Bajo,2,negative
+592,3,Petualang Alam,Labuan Bajo,5,positive
+593,3,Petualang Alam,Labuan Bajo,5,positive
+594,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+595,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+596,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+597,3,Petualang Alam,Labuan Bajo,5,positive
+598,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+599,3,Petualang Alam,Labuan Bajo,5,positive
+600,1,Wisatawan Pantai & Kuliner,Labuan Bajo,5,positive
+601,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+602,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+603,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+604,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+605,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+606,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+607,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+608,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+609,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+610,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+611,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+612,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+613,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+614,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+615,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+616,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+617,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+618,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+619,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+620,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+621,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+622,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+623,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+624,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+625,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+626,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+627,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+628,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+629,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+630,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+631,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+632,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+633,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+634,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+635,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+636,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+637,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+638,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+639,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+640,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+641,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+642,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+643,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+644,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+645,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+646,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+647,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+648,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+649,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+650,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+651,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+652,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+653,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+654,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+655,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+656,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+657,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+658,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+659,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+660,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+661,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+662,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+663,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+664,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+665,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+666,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+667,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+668,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+669,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+670,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+671,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+672,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+673,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+674,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+675,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+676,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+677,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+678,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+679,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+680,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+681,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+682,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+683,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+684,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+685,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+686,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+687,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+688,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+689,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+690,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+691,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+692,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+693,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+694,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+695,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+696,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+697,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+698,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+700,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+701,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+702,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+703,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+704,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+705,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+706,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+707,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+708,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+709,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+710,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+711,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+712,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+713,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+714,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+715,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+716,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+717,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+718,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+719,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+720,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+721,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+722,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+723,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+724,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+725,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+726,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+727,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+728,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+729,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+730,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+731,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+732,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+733,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+734,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+735,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+736,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+737,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+738,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+739,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+740,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+741,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+743,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+744,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+745,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+746,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+747,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+748,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+749,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+750,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+751,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+752,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+753,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+754,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+755,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+756,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+757,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+758,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+760,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+761,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+762,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+763,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+764,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+765,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+766,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+767,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+768,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+769,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+770,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+771,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+772,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+773,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+774,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+775,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+776,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+777,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+778,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+779,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+780,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+781,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+782,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+783,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+784,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+785,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+786,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+787,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+788,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+789,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+790,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+791,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+792,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+793,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,neutral
+794,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,negative
+795,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+796,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+797,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+798,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+799,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+800,1,Wisatawan Pantai & Kuliner,Canggu Bali,0,positive
+801,1,Wisatawan Pantai & Kuliner,Danau Toba,3,positive
+805,4,Wisatawan Budaya,Danau Toba,4,positive
+806,4,Wisatawan Budaya,Danau Toba,5,positive
+807,4,Wisatawan Budaya,Danau Toba,5,positive
+808,4,Wisatawan Budaya,Danau Toba,4,positive
+809,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+810,4,Wisatawan Budaya,Danau Toba,5,positive
+811,4,Wisatawan Budaya,Danau Toba,5,positive
+812,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+813,4,Wisatawan Budaya,Danau Toba,5,positive
+814,4,Wisatawan Budaya,Danau Toba,5,positive
+815,4,Wisatawan Budaya,Danau Toba,5,positive
+816,4,Wisatawan Budaya,Danau Toba,5,positive
+817,4,Wisatawan Budaya,Danau Toba,5,positive
+818,4,Wisatawan Budaya,Danau Toba,5,positive
+819,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+820,4,Wisatawan Budaya,Danau Toba,5,positive
+821,4,Wisatawan Budaya,Danau Toba,5,positive
+822,4,Wisatawan Budaya,Danau Toba,3,positive
+823,4,Wisatawan Budaya,Danau Toba,4,positive
+824,4,Wisatawan Budaya,Danau Toba,4,positive
+825,4,Wisatawan Budaya,Danau Toba,5,positive
+826,4,Wisatawan Budaya,Danau Toba,4,positive
+827,4,Wisatawan Budaya,Danau Toba,4,positive
+828,4,Wisatawan Budaya,Danau Toba,5,positive
+829,4,Wisatawan Budaya,Danau Toba,5,positive
+830,4,Wisatawan Budaya,Danau Toba,5,positive
+831,4,Wisatawan Budaya,Danau Toba,5,positive
+832,4,Wisatawan Budaya,Danau Toba,5,positive
+833,4,Wisatawan Budaya,Danau Toba,5,positive
+834,4,Wisatawan Budaya,Danau Toba,5,positive
+835,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+836,4,Wisatawan Budaya,Danau Toba,5,positive
+837,4,Wisatawan Budaya,Danau Toba,5,positive
+838,1,Wisatawan Pantai & Kuliner,Danau Toba,2,negative
+839,4,Wisatawan Budaya,Danau Toba,4,positive
+840,4,Wisatawan Budaya,Danau Toba,5,positive
+841,4,Wisatawan Budaya,Danau Toba,4,positive
+842,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+843,4,Wisatawan Budaya,Danau Toba,5,positive
+844,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+845,4,Wisatawan Budaya,Danau Toba,5,positive
+846,4,Wisatawan Budaya,Danau Toba,5,positive
+847,4,Wisatawan Budaya,Danau Toba,5,positive
+848,4,Wisatawan Budaya,Danau Toba,5,positive
+849,4,Wisatawan Budaya,Danau Toba,5,positive
+850,4,Wisatawan Budaya,Danau Toba,4,positive
+851,4,Wisatawan Budaya,Danau Toba,5,positive
+852,4,Wisatawan Budaya,Danau Toba,4,positive
+853,4,Wisatawan Budaya,Danau Toba,5,positive
+854,4,Wisatawan Budaya,Danau Toba,4,positive
+855,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+856,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+857,4,Wisatawan Budaya,Danau Toba,5,positive
+858,4,Wisatawan Budaya,Danau Toba,4,positive
+859,4,Wisatawan Budaya,Danau Toba,5,positive
+860,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+861,4,Wisatawan Budaya,Danau Toba,5,positive
+862,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+863,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+864,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+865,4,Wisatawan Budaya,Danau Toba,5,positive
+866,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+867,4,Wisatawan Budaya,Danau Toba,3,positive
+868,4,Wisatawan Budaya,Danau Toba,5,positive
+869,4,Wisatawan Budaya,Danau Toba,5,positive
+870,4,Wisatawan Budaya,Danau Toba,5,positive
+871,4,Wisatawan Budaya,Danau Toba,5,positive
+872,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+873,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+874,4,Wisatawan Budaya,Danau Toba,5,positive
+875,4,Wisatawan Budaya,Danau Toba,4,positive
+876,4,Wisatawan Budaya,Danau Toba,5,positive
+877,4,Wisatawan Budaya,Danau Toba,5,positive
+878,4,Wisatawan Budaya,Danau Toba,4,positive
+879,4,Wisatawan Budaya,Danau Toba,5,positive
+880,4,Wisatawan Budaya,Danau Toba,4,positive
+881,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+882,4,Wisatawan Budaya,Danau Toba,5,positive
+883,4,Wisatawan Budaya,Danau Toba,3,positive
+884,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+885,4,Wisatawan Budaya,Danau Toba,5,positive
+886,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+887,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+888,4,Wisatawan Budaya,Danau Toba,5,positive
+889,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+890,4,Wisatawan Budaya,Danau Toba,4,positive
+891,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+892,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+893,4,Wisatawan Budaya,Danau Toba,5,positive
+894,4,Wisatawan Budaya,Danau Toba,5,positive
+895,4,Wisatawan Budaya,Danau Toba,5,positive
+896,4,Wisatawan Budaya,Danau Toba,5,positive
+897,4,Wisatawan Budaya,Danau Toba,5,positive
+898,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+899,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+900,1,Wisatawan Pantai & Kuliner,Danau Toba,3,positive
+901,4,Wisatawan Budaya,Danau Toba,5,positive
+902,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+903,4,Wisatawan Budaya,Danau Toba,4,positive
+904,4,Wisatawan Budaya,Danau Toba,4,positive
+905,4,Wisatawan Budaya,Danau Toba,5,positive
+906,4,Wisatawan Budaya,Danau Toba,5,positive
+907,4,Wisatawan Budaya,Danau Toba,5,positive
+908,4,Wisatawan Budaya,Danau Toba,5,positive
+909,4,Wisatawan Budaya,Danau Toba,4,positive
+910,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+911,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+912,4,Wisatawan Budaya,Danau Toba,5,positive
+913,4,Wisatawan Budaya,Danau Toba,3,positive
+914,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+915,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+916,4,Wisatawan Budaya,Danau Toba,5,positive
+917,4,Wisatawan Budaya,Danau Toba,4,positive
+918,4,Wisatawan Budaya,Danau Toba,5,positive
+919,4,Wisatawan Budaya,Danau Toba,5,positive
+920,4,Wisatawan Budaya,Danau Toba,5,positive
+921,4,Wisatawan Budaya,Danau Toba,4,positive
+922,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+923,4,Wisatawan Budaya,Danau Toba,5,positive
+924,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+925,4,Wisatawan Budaya,Danau Toba,5,positive
+926,4,Wisatawan Budaya,Danau Toba,5,positive
+927,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+928,4,Wisatawan Budaya,Danau Toba,5,positive
+929,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+930,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+931,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+932,4,Wisatawan Budaya,Danau Toba,5,positive
+933,4,Wisatawan Budaya,Danau Toba,5,positive
+934,4,Wisatawan Budaya,Danau Toba,4,positive
+935,4,Wisatawan Budaya,Danau Toba,5,positive
+936,4,Wisatawan Budaya,Danau Toba,5,positive
+937,4,Wisatawan Budaya,Danau Toba,5,positive
+938,4,Wisatawan Budaya,Danau Toba,5,positive
+939,4,Wisatawan Budaya,Danau Toba,5,positive
+940,4,Wisatawan Budaya,Danau Toba,5,positive
+941,1,Wisatawan Pantai & Kuliner,Danau Toba,1,negative
+942,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+943,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+944,4,Wisatawan Budaya,Danau Toba,5,positive
+945,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+946,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+947,4,Wisatawan Budaya,Danau Toba,5,positive
+948,4,Wisatawan Budaya,Danau Toba,5,positive
+949,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+950,4,Wisatawan Budaya,Danau Toba,4,positive
+951,4,Wisatawan Budaya,Danau Toba,4,positive
+952,4,Wisatawan Budaya,Danau Toba,5,positive
+953,4,Wisatawan Budaya,Danau Toba,5,positive
+954,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+955,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+956,4,Wisatawan Budaya,Danau Toba,5,positive
+957,4,Wisatawan Budaya,Danau Toba,5,positive
+958,4,Wisatawan Budaya,Danau Toba,5,positive
+959,4,Wisatawan Budaya,Danau Toba,5,positive
+960,4,Wisatawan Budaya,Danau Toba,4,positive
+961,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+962,4,Wisatawan Budaya,Danau Toba,5,positive
+963,4,Wisatawan Budaya,Danau Toba,4,positive
+964,4,Wisatawan Budaya,Danau Toba,5,positive
+965,4,Wisatawan Budaya,Danau Toba,5,positive
+966,4,Wisatawan Budaya,Danau Toba,5,positive
+967,4,Wisatawan Budaya,Danau Toba,5,positive
+968,4,Wisatawan Budaya,Danau Toba,5,positive
+969,4,Wisatawan Budaya,Danau Toba,5,positive
+970,4,Wisatawan Budaya,Danau Toba,5,positive
+971,1,Wisatawan Pantai & Kuliner,Danau Toba,1,negative
+972,4,Wisatawan Budaya,Danau Toba,5,positive
+973,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+974,4,Wisatawan Budaya,Danau Toba,5,positive
+975,4,Wisatawan Budaya,Danau Toba,5,positive
+976,4,Wisatawan Budaya,Danau Toba,4,positive
+977,4,Wisatawan Budaya,Danau Toba,5,positive
+978,4,Wisatawan Budaya,Danau Toba,5,positive
+979,4,Wisatawan Budaya,Danau Toba,4,positive
+980,4,Wisatawan Budaya,Danau Toba,5,positive
+981,4,Wisatawan Budaya,Danau Toba,5,positive
+982,4,Wisatawan Budaya,Danau Toba,5,positive
+983,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+984,4,Wisatawan Budaya,Danau Toba,5,positive
+985,4,Wisatawan Budaya,Danau Toba,5,positive
+986,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+987,4,Wisatawan Budaya,Danau Toba,5,positive
+988,4,Wisatawan Budaya,Danau Toba,5,positive
+989,4,Wisatawan Budaya,Danau Toba,5,positive
+990,1,Wisatawan Pantai & Kuliner,Danau Toba,4,positive
+991,4,Wisatawan Budaya,Danau Toba,4,positive
+992,4,Wisatawan Budaya,Danau Toba,4,positive
+993,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+994,4,Wisatawan Budaya,Danau Toba,4,positive
+995,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+996,4,Wisatawan Budaya,Danau Toba,4,positive
+997,4,Wisatawan Budaya,Danau Toba,4,positive
+998,4,Wisatawan Budaya,Danau Toba,5,positive
+999,4,Wisatawan Budaya,Danau Toba,5,positive
+1000,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+1001,4,Wisatawan Budaya,Danau Toba,4,positive
+1002,4,Wisatawan Budaya,Danau Toba,4,positive
+1003,4,Wisatawan Budaya,Danau Toba,5,positive
+1004,1,Wisatawan Pantai & Kuliner,Danau Toba,5,positive
+1005,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1006,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1007,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1008,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1009,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1010,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1011,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1012,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1013,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1014,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1015,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1016,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1017,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1018,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1019,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1020,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1021,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1022,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1023,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1024,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1025,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1026,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1027,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1028,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1029,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1030,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1031,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1032,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1033,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1034,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1035,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1036,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1037,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1038,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1039,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1040,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1041,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1042,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1043,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1044,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1045,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1046,1,Wisatawan Pantai & Kuliner,Likupang,3,negative
+1047,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1048,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1049,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1050,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1051,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1052,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1053,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1054,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1055,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1056,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1057,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1058,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1059,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1060,1,Wisatawan Pantai & Kuliner,Likupang,1,negative
+1061,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1062,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1063,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1064,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1065,1,Wisatawan Pantai & Kuliner,Likupang,1,negative
+1066,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1067,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1068,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1069,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1070,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1071,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1072,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1073,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1074,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1075,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1076,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1077,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1078,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1079,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1080,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1081,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1082,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1083,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1084,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1085,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1086,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1087,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1088,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1089,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1090,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1091,3,Petualang Alam,Likupang,0,positive
+1092,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1093,3,Petualang Alam,Likupang,0,neutral
+1094,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1095,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1096,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1097,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1098,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1099,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1100,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1101,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1102,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1103,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1104,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1105,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1106,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1107,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1108,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1109,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1110,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1111,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1112,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1113,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1114,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1115,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1116,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1117,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1118,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1119,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1120,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1121,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1122,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1123,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1124,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1125,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1126,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1127,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1128,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1129,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1130,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1131,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1132,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1133,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1134,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1135,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1136,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1137,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1138,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1139,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1140,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1141,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1142,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1143,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1144,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1145,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1146,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1147,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1148,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1149,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1150,1,Wisatawan Pantai & Kuliner,Likupang,0,negative
+1151,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1152,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1153,1,Wisatawan Pantai & Kuliner,Likupang,0,positive
+1154,1,Wisatawan Pantai & Kuliner,Likupang,0,neutral
+1155,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1156,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1157,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1158,3,Petualang Alam,Likupang,5,positive
+1159,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1160,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1161,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1162,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1163,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1164,3,Petualang Alam,Likupang,5,positive
+1165,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1166,1,Wisatawan Pantai & Kuliner,Likupang,2,negative
+1167,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1168,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1169,3,Petualang Alam,Likupang,5,positive
+1170,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1171,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1172,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1173,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1174,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1175,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1176,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1177,1,Wisatawan Pantai & Kuliner,Likupang,3,negative
+1178,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1179,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1180,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1181,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1182,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1184,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1185,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1186,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1187,1,Wisatawan Pantai & Kuliner,Likupang,2,negative
+1188,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1189,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1190,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1191,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1192,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1193,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1194,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1195,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1196,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1197,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1198,3,Petualang Alam,Likupang,5,positive
+1199,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1200,1,Wisatawan Pantai & Kuliner,Likupang,4,positive
+1201,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1202,3,Petualang Alam,Likupang,5,positive
+1203,1,Wisatawan Pantai & Kuliner,Likupang,5,positive
+1204,1,Wisatawan Pantai & Kuliner,Likupang,5,positive

@@ -1,0 +1,10 @@
+run_dashboard.R
+app.R.backup
+*.log
+*.Rproj
+.Rhistory
+.RData
+.Rprofile
+debug_*.png
+**/__pycache__/
+.DS_Store

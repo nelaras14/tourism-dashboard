@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tourism Dashboard Indonesia — Dokumentasi Pipeline &amp; Teknis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter','Segoe UI',Arial,sans-serif;
+    font-size: 11pt; color:#1a202c; background:#fff; line-height:1.7;
+  }
+
+  @page { size:A4; margin:18mm 20mm 18mm 20mm; }
+  @media print {
+    .no-print { display:none !important; }
+    .page-break { page-break-before:always; }
+    section { page-break-inside:avoid; }
+  }
+
+  .cover {
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:40px 20px;
+    background:linear-gradient(160deg,#0d2137 0%,#1565c0 60%,#0d47a1 100%);
+    color:#fff; page-break-after:always;
+  }
+  .cover .badge {
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:30px; padding:5px 20px;
+    font-size:9.5pt; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    margin-bottom:28px;
+  }
+  .cover h1 {
+    font-size:26pt; font-weight:800; line-height:1.25;
+    max-width:680px; margin-bottom:12px;
+  }
+  .cover h1 span { color:#90caf9; }
+  .cover .subtitle {
+    font-size:12pt; color:#b3d4f0; max-width:520px;
+    margin-bottom:40px; font-weight:400;
+  }
+  .cover .divider {
+    width:60px; height:3px; background:#90caf9;
+    border-radius:2px; margin:0 auto 36px;
+  }
+  .cover .meta-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:12px;
+    max-width:520px; width:100%; margin-bottom:40px;
+  }
+  .cover .meta-card {
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:12px; padding:14px 16px; text-align:left;
+  }
+  .cover .meta-card .label {
+    font-size:8pt; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    color:#90caf9; margin-bottom:4px;
+  }
+  .cover .meta-card .value {
+    font-size:10pt; font-weight:500; color:#e3f2fd;
+  }
+  .cover .members {
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:14px; padding:20px 28px;
+    max-width:420px; width:100%;
+  }
+  .cover .members h3 {
+    font-size:9pt; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    color:#90caf9; margin-bottom:12px;
+  }
+  .cover .members ol { list-style:none; padding:0; }
+  .cover .members li {
+    font-size:10.5pt; color:#e3f2fd;
+    padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex; gap:10px;
+  }
+  .cover .members li:last-child { border-bottom:none; }
+  .cover .members li .num { color:#90caf9; font-weight:700; min-width:20px; }
+  .cover .footer-note { margin-top:36px; font-size:9pt; color:rgba(255,255,255,0.5); }
+
+  .content { max-width:800px; margin:0 auto; padding:20px 0; }
+  section { margin-bottom:36px; }
+
+  .section-header {
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px; padding-bottom:8px;
+    border-bottom:2px solid #e2e8f0;
+  }
+  .section-num {
+    background:#1565c0; color:#fff;
+    font-size:9pt; font-weight:700;
+    width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .section-header h2 { font-size:14pt; font-weight:700; color:#1a365d; }
+
+  p { margin-bottom:10px; color:#2d3748; }
+
+  table {
+    width:100%; border-collapse:collapse;
+    margin-bottom:16px; font-size:10pt;
+  }
+  th {
+    background:#1565c0; color:#fff;
+    padding:9px 12px; text-align:left;
+    font-weight:600; font-size:9.5pt; letter-spacing:0.3px;
+  }
+  td {
+    padding:8px 12px; border-bottom:1px solid #e2e8f0;
+    color:#2d3748; vertical-align:top;
+  }
+  tr:nth-child(even) td { background:#f7fafc; }
+
+  code {
+    font-family:'Consolas','Monaco',monospace;
+    background:#f1f5f9; color:#1565c0;
+    padding:1px 6px; border-radius:4px;
+    font-size:9.5pt;
+  }
+  pre {
+    background:#f7fafc; border:1px solid #e2e8f0;
+    border-radius:8px; padding:12px 14px;
+    margin-bottom:14px; overflow-x:auto;
+    font-family:'Consolas','Monaco',monospace;
+    font-size:9.5pt; color:#2d3748; line-height:1.6;
+  }
+  pre code { background:transparent; padding:0; color:inherit; font-size:inherit; }
+
+  .info-box {
+    background:#ebf8ff; border-left:4px solid #3182ce;
+    border-radius:0 8px 8px 0; padding:12px 16px;
+    margin-bottom:14px; font-size:10.5pt; color:#2c5282;
+  }
+  .info-box strong { font-weight:700; }
+  .warning-box {
+    background:#fffbeb; border-left:4px solid #d69e2e;
+    border-radius:0 8px 8px 0; padding:12px 16px;
+    margin-bottom:14px; font-size:10.5pt; color:#744210;
+  }
+  .success-box {
+    background:#f0fdf4; border-left:4px solid #10b981;
+    border-radius:0 8px 8px 0; padding:12px 16px;
+    margin-bottom:14px; font-size:10.5pt; color:#065f46;
+  }
+
+  /* Pipeline timeline */
+  .pipeline { display:flex; flex-direction:column; gap:0; }
+  .pipe-step { display:flex; gap:0; position:relative; }
+  .pipe-left { display:flex; flex-direction:column; align-items:center; width:48px; flex-shrink:0; }
+  .pipe-circle {
+    width:36px; height:36px; border-radius:50%;
+    background:#1565c0; color:#fff;
+    font-size:11pt; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    z-index:1; flex-shrink:0;
+  }
+  .pipe-line { width:2px; flex:1; min-height:20px; background:#bee3f8; margin:0 auto; }
+  .pipe-step:last-child .pipe-line { display:none; }
+  .pipe-body {
+    flex:1; background:#fff; border:1px solid #e2e8f0;
+    border-radius:12px; padding:14px 16px;
+    margin-bottom:12px; margin-left:8px;
+    box-shadow:0 1px 4px rgba(0,0,0,0.06);
+  }
+  .pipe-body h4 { font-size:11pt; font-weight:700; color:#1a365d; margin-bottom:5px; }
+  .pipe-body .pipe-tag {
+    display:inline-block; background:#ebf8ff; color:#2b6cb0;
+    font-size:8pt; font-weight:700;
+    padding:2px 8px; border-radius:20px;
+    margin-bottom:8px; letter-spacing:0.5px;
+  }
+  .pipe-body p { font-size:10pt; color:#4a5568; margin:0 0 6px; }
+  .pipe-body ul { margin:6px 0 0 16px; font-size:10pt; color:#4a5568; }
+  .pipe-body ul li { margin-bottom:2px; }
+
+  /* ML Cards */
+  .ml-card {
+    border:1px solid #e2e8f0; border-radius:12px;
+    padding:16px 18px; margin-bottom:14px;
+    background:#fff; box-shadow:0 1px 4px rgba(0,0,0,0.05);
+  }
+  .ml-card .ml-header {
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:10px;
+  }
+  .ml-badge {
+    background:#1565c0; color:#fff;
+    font-size:9pt; font-weight:700;
+    padding:3px 12px; border-radius:20px;
+    letter-spacing:0.5px;
+  }
+  .ml-badge.green  { background:#276749; }
+  .ml-badge.purple { background:#553c9a; }
+  .ml-badge.orange { background:#c05621; }
+  .ml-badge.red    { background:#9b2c2c; }
+  .ml-card h4 { font-size:11.5pt; font-weight:700; color:#1a365d; }
+  .ml-card .ml-type { font-size:9pt; color:#718096; font-weight:500; margin-bottom:8px; }
+  .ml-card p { font-size:10pt; color:#4a5568; margin-bottom:6px; }
+  .ml-card ul { margin:4px 0 0 16px; font-size:10pt; color:#4a5568; }
+  .ml-card ul li { margin-bottom:3px; }
+
+  /* Destination grid */
+  .dest-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:10px; margin-bottom:16px;
+  }
+  .dest-item {
+    background:#f7fafc; border:1px solid #e2e8f0;
+    border-radius:10px; padding:11px 13px; text-align:center;
+  }
+  .dest-item .dest-num {
+    font-size:8pt; color:#3182ce; font-weight:700;
+    letter-spacing:1px; margin-bottom:3px;
+  }
+  .dest-item .dest-name { font-size:10.5pt; font-weight:700; color:#1a365d; margin-bottom:2px; }
+  .dest-item .dest-prov { font-size:9pt; color:#718096; }
+
+  /* Output grid */
+  .output-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:12px; margin-bottom:16px;
+  }
+  .output-card {
+    background:#f7fafc; border:1px solid #e2e8f0;
+    border-radius:10px; padding:13px 15px;
+  }
+  .output-card h5 { font-size:10pt; font-weight:700; color:#2b6cb0; margin-bottom:5px; }
+  .output-card p { font-size:9.5pt; color:#4a5568; margin:0; }
+
+  /* Numbered list */
+  .novelty-list { counter-reset:nov; list-style:none; padding:0; }
+  .novelty-list li {
+    counter-increment:nov; display:flex; gap:12px;
+    margin-bottom:10px; font-size:10.5pt; color:#2d3748;
+  }
+  .novelty-list li::before {
+    content:counter(nov);
+    background:#ebf8ff; color:#2b6cb0;
+    font-weight:700; font-size:10pt;
+    width:24px; height:24px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; margin-top:1px;
+  }
+
+  /* Stat grid */
+  .stat-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:10px; margin-bottom:16px;
+  }
+  .stat-card {
+    background:linear-gradient(135deg,#ebf8ff,#f0f7ff);
+    border:1px solid #bee3f8; border-radius:10px;
+    padding:12px; text-align:center;
+  }
+  .stat-card .stat-val {
+    font-size:18pt; font-weight:800; color:#1a365d;
+    line-height:1.1; margin-bottom:3px;
+  }
+  .stat-card .stat-lbl {
+    font-size:8.5pt; font-weight:700; color:#2b6cb0;
+    text-transform:uppercase; letter-spacing:0.6px;
+  }
+
+  .arch-tree {
+    background:#0f172a; color:#a7f3d0;
+    font-family:'Consolas','Monaco',monospace;
+    font-size:9pt; line-height:1.6;
+    border-radius:10px; padding:14px 16px;
+    overflow-x:auto; white-space:pre;
+    margin-bottom:14px;
+  }
+
+  .print-btn {
+    position:fixed; bottom:28px; right:28px;
+    background:#1565c0; color:#fff; border:none;
+    border-radius:50px; padding:12px 24px;
+    font-size:11pt; font-weight:600; cursor:pointer;
+    box-shadow:0 4px 16px rgba(21,101,192,0.4);
+    z-index:1000; transition:background 0.2s;
+  }
+  .print-btn:hover { background:#0d47a1; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ COVER -->
+<div class="cover">
+  <div class="badge">Dokumentasi Pipeline · Teknis Lengkap</div>
+  <h1>Smart Tourism Dashboard <span>Indonesia</span></h1>
+  <p class="subtitle">Pipeline Keseluruhan: Data, Metode, Arsitektur, Deployment — dari Awal sampai Versi 6.4</p>
+  <div class="divider"></div>
+
+  <div class="meta-grid">
+    <div class="meta-card">
+      <div class="label">Versi</div>
+      <div class="value">v6.4 — Mei 2026</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Lines of Code</div>
+      <div class="value">~3.500 dashboard + 873 pipeline ML</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Total Data</div>
+      <div class="value">1.342 GMaps + 381 Play + 2.680 forum</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Live URL</div>
+      <div class="value">5ev0cr-ahmad0aqiil-farras.shinyapps.io</div>
+    </div>
+  </div>
+
+  <div class="members">
+    <h3>Anggota Kelompok 6</h3>
+    <ol class="members">
+      <li><span class="num">1.</span> Ahmad Aqiil Farras</li>
+      <li><span class="num">2.</span> Alfira Damayanti</li>
+      <li><span class="num">3.</span> Afifah Qonita M</li>
+      <li><span class="num">4.</span> Ahmad Arif Hidayat</li>
+    </ol>
+  </div>
+
+  <p class="footer-note">2026 · Program Studi Bisnis Digital</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ CONTENT -->
+<div class="content">
+
+  <!-- 1. Project Overview -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Project Overview</h2>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">1.1 Latar Belakang</h3>
+    <p>Pemerintah Indonesia menetapkan <strong>6 Destinasi Prioritas Nasional</strong> sebagai target program "Bali Baru" dan visi pariwisata 2045. Keenam destinasi ini punya karakter berbeda dan masing-masing punya tantangan kebijakan tersendiri.</p>
+
+    <div class="dest-grid">
+      <div class="dest-item">
+        <div class="dest-num">01</div>
+        <div class="dest-name">Canggu Bali</div>
+        <div class="dest-prov">Surf · digital nomad</div>
+      </div>
+      <div class="dest-item">
+        <div class="dest-num">02</div>
+        <div class="dest-name">Ubud Bali</div>
+        <div class="dest-prov">Budaya · spiritual</div>
+      </div>
+      <div class="dest-item">
+        <div class="dest-num">03</div>
+        <div class="dest-name">Labuan Bajo</div>
+        <div class="dest-prov">Komodo · diving</div>
+      </div>
+      <div class="dest-item">
+        <div class="dest-num">04</div>
+        <div class="dest-name">Mandalika</div>
+        <div class="dest-prov">MotoGP · pantai</div>
+      </div>
+      <div class="dest-item">
+        <div class="dest-num">05</div>
+        <div class="dest-name">Danau Toba</div>
+        <div class="dest-prov">Vulkanik · Batak</div>
+      </div>
+      <div class="dest-item">
+        <div class="dest-num">06</div>
+        <div class="dest-name">Likupang</div>
+        <div class="dest-prov">Diving · eco</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">1.2 Problem Statement</h3>
+    <ul style="margin-left:18px;font-size:10.5pt;color:#4a5568;">
+      <li><strong>Data tersebar</strong> di banyak platform (Google Maps, TripAdvisor, BPS, Kemenpar, Google Trends, Google Play) — sulit dikonsolidasi.</li>
+      <li><strong>Dua persona berbeda</strong> butuh insight berbeda: Pemerintah (KPI, ranking, prediksi tren, rekomendasi kebijakan) vs Wisatawan (rekomendasi destinasi, info hotel, AI travel guide).</li>
+      <li><strong>Solusi tradisional</strong> (laporan PDF, Excel) tidak interaktif &amp; cepat usang.</li>
+    </ul>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">1.3 Tujuan</h3>
+    <ol class="novelty-list">
+      <li>Integrasikan <strong>6 sumber data</strong> menjadi satu dashboard interaktif.</li>
+      <li>Terapkan <strong>5 metode ML</strong> untuk insight otomatis (sentimen, klasterisasi, topik, prediksi).</li>
+      <li>Sediakan <strong>dual mode</strong> (Pemerintah / Wisatawan) dengan UI/insight di-tailor.</li>
+      <li><strong>Bilingual</strong> (ID + EN), responsive, deployable ke cloud.</li>
+      <li>Integrasikan <strong>AI generative</strong> (Gemini) untuk insight natural-language di atas output ML.</li>
+    </ol>
+  </section>
+
+  <!-- 2. Data Sources -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Sumber Data</h2>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Sumber</th>
+          <th>File raw</th>
+          <th>Volume</th>
+          <th>Periode</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Google Maps Reviews</strong></td><td>gmaps_reviews.csv</td><td>1.342 ulasan</td><td>2017–2026</td></tr>
+        <tr><td>2</td><td><strong>Google Play Reviews</strong></td><td>googleplay_reviews.csv</td><td>381 ulasan</td><td>aplikasi travel</td></tr>
+        <tr><td>3</td><td><strong>Google Trends destinations</strong></td><td>google_trends_destinations.csv</td><td>weekly</td><td>2023–2026</td></tr>
+        <tr><td>4</td><td><strong>Google Trends by region</strong></td><td>google_trends_destinations_by_region.csv</td><td>weekly</td><td>2023–2026</td></tr>
+        <tr><td>5</td><td><strong>BPS Wisman</strong></td><td>bps_wisman_2022..2026.csv</td><td>bulanan</td><td>2022–2026</td></tr>
+        <tr><td>6</td><td><strong>Kemenpar Wisman</strong></td><td>kemenpar_wisman_combined.csv</td><td>bulanan</td><td>2023–2026</td></tr>
+        <tr><td>7</td><td><strong>TripAdvisor Forum</strong></td><td>tripadvisor_forum_raw.csv</td><td>2.680 thread</td><td>mixed</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">Akuisisi Data</h3>
+    <ul style="margin-left:18px;font-size:10.5pt;color:#4a5568;">
+      <li><strong>Google Maps</strong>: web scraping via Playwright → file <code>gmaps_reviews_playwright_clean.csv</code></li>
+      <li><strong>Google Play</strong>: API publik / pengambilan ulasan resmi</li>
+      <li><strong>Google Trends</strong>: bulk export dari Google Trends UI per kata kunci destinasi + per region</li>
+      <li><strong>BPS / Kemenpar</strong>: download dataset resmi (CSV per tahun)</li>
+      <li><strong>TripAdvisor</strong>: scraping forum thread relevan dengan filter destinasi</li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>Karakteristik data yang menantang:</strong>
+      <ul style="margin-left:16px;margin-top:6px;font-size:10pt;">
+        <li><strong>Format tanggal Indonesia:</strong> <code>review_date</code> di Google Maps berbentuk relatif ("2 bulan lalu", "Diedit 5 tahun lalu", "setahun lalu") — perlu parser custom.</li>
+        <li><strong>Bahasa campuran</strong>: review berbahasa Indonesia, English, dan code-switching.</li>
+        <li><strong>Class imbalance</strong>: review positif &gt;&gt; negatif → di-handle dengan class weight neg=8, pos=1.</li>
+        <li><strong>Volume tidak merata</strong> per destinasi: Bali dominan, Likupang minim.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 3. Pipeline ML -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Pipeline ML — 8 Tahap</h2>
+    </div>
+
+    <p>Seluruh pipeline berada di file <code>R/preprocessing_ml.R</code> (873 baris). Reproducible: <code>Rscript R/preprocessing_ml.R</code> regenerate semua output (~5–10 menit).</p>
+
+    <div class="pipeline">
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">1</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">DATA LOADING</div>
+          <h4>Load 6 raw CSV dari data/raw/</h4>
+          <p>Standardisasi schema (kolom: <code>destination_name</code>, <code>review_text</code>, <code>rating</code>, <code>review_date</code>, …), validasi keberadaan file (fail-fast jika missing).</p>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">2</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">TEXT PREPROCESSING</div>
+          <h4>Cleaning, tokenize, stopwords, lemma sederhana</h4>
+          <ul>
+            <li>Lowercase + trim, hapus URL/mention/hashtag/emoji</li>
+            <li>Stopwords: <code>stopwords::stopwords("id")</code> + <code>stopwords("en")</code></li>
+            <li>Tokenisasi via <code>tokenizers::tokenize_words</code></li>
+            <li>Lemma sederhana (stemming Indonesia: hilangkan prefix me-, ber-, ter-, di-; suffix -an, -kan, -i)</li>
+            <li>Output: <code>clean_text</code> per review + corpus untuk LDA</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">3</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">SVM #1 — DESTINATION SENTIMENT</div>
+          <h4>TF-IDF + Radial Kernel · Accuracy 96,6%</h4>
+          <ul>
+            <li><strong>Input:</strong> 1.342 ulasan GMaps yang sudah di-preprocess</li>
+            <li><strong>Feature:</strong> TF-IDF (1–2 grams, max 5000 features)</li>
+            <li><strong>Label otomatis:</strong> rating 5 → positif; rating 1–2 → negatif; rating 3–4 + length filter → neutral</li>
+            <li><strong>Model:</strong> <code>e1071::svm(kernel="radial", probability=TRUE)</code></li>
+            <li><strong>Class weights:</strong> neg=8, pos=1, neu=2</li>
+            <li><strong>Threshold:</strong> prob ≥ 0,97 = positif (high precision); prob ≤ 0,70 = negatif</li>
+            <li><strong>Evaluasi:</strong> Cross-validation 5-fold → Accuracy 96,6% · F1 ~0,93 · Kappa ~0,91</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">4</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">SVM #2 — APP SATISFACTION</div>
+          <h4>Travel App Reviews (Google Play)</h4>
+          <ul>
+            <li><strong>Input:</strong> 381 ulasan Google Play (Traveloka, Tiket.com, PegiPegi)</li>
+            <li><strong>Feature:</strong> TF-IDF separate dari SVM #1</li>
+            <li><strong>Label:</strong> rating 4–5 = puas; rating 1–2 = tidak puas; rating 3 = drop</li>
+            <li><strong>Output:</strong> <code>googleplay_labeled.csv</code> + <code>app_satisfaction.csv</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">5</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">K-MEANS — TOURIST PROFILING</div>
+          <h4>4 Cluster Tipe Wisatawan</h4>
+          <ul>
+            <li><strong>Input:</strong> TF-IDF matrix dari semua review GMaps + cosine normalization</li>
+            <li><strong>k = 4</strong> berdasarkan literatur segmentasi pariwisata + elbow method</li>
+            <li><strong>Auto-labeling cluster</strong> via heuristic top words</li>
+            <li><strong>Hasil distribusi:</strong> Pantai &amp; Kuliner 62,4% (n=746) · Petualang Alam 13,1% (n=157) · Agrowisata 12,4% (n=148) · Budaya 12,1% (n=145)</li>
+            <li><strong>Output:</strong> <code>tourist_clusters.csv</code>, <code>cluster_profiles.csv</code>, <code>cluster_by_dest.csv</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">6</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">LDA — TOPIC MODELING</div>
+          <h4>7 Topik Dominan dari GMaps + Forum</h4>
+          <ul>
+            <li><strong>Input:</strong> corpus gabungan (GMaps reviews + TripAdvisor forum)</li>
+            <li><strong>Model:</strong> <code>topicmodels::LDA(method="Gibbs", k=7)</code></li>
+            <li><strong>Iterasi:</strong> 1.000 burn-in + 500 sampling</li>
+            <li><strong>7 Topik (label readable):</strong> Komodo &amp; Taman Nasional · Budaya Batak &amp; Museum · Kuliner &amp; Service · Pantai &amp; Pasir Putih · Diving &amp; Bunaken · Akomodasi &amp; Itinerary · Sawah &amp; Foto</li>
+            <li><strong>Output:</strong> <code>lda_top_terms.csv</code>, <code>lda_topic_keywords.csv</code>, <code>lda_topic_by_dest.csv</code>, <code>lda_doc_topics.csv</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">7</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">SARIMA — DEMAND FORECASTING</div>
+          <h4>Prediksi 26 Minggu ke Depan</h4>
+          <ul>
+            <li><strong>Input:</strong> Google Trends weekly per destinasi (2023–2026)</li>
+            <li><strong>Model:</strong> <code>forecast::auto.arima</code> dengan seasonal=TRUE</li>
+            <li><strong>Horizon:</strong> 26 minggu ke depan</li>
+            <li><strong>Confidence interval:</strong> 80% &amp; 95%</li>
+            <li><strong>Output:</strong> <code>sarima_forecast.csv</code>, <code>trends_historical.csv</code>, <code>models/sarima_models.rds</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pipe-step">
+        <div class="pipe-left">
+          <div class="pipe-circle">8</div>
+          <div class="pipe-line"></div>
+        </div>
+        <div class="pipe-body">
+          <div class="pipe-tag">FINAL SUMMARY</div>
+          <h4>Wisman + Composite Score</h4>
+          <p>Gabung BPS + Kemenpar wisman per bulan per destinasi. Hitung composite score:</p>
+          <pre>composite_score = 0.30 * sentiment_score
+                + 0.25 * rating_score (rescaled to 0-100)
+                + 0.25 * trend_score
+                + 0.20 * volume_score (rescaled to 0-100)</pre>
+          <ul>
+            <li><strong>Output:</strong> <code>wisman_monthly.csv</code>, <code>wisman_by_dest.csv</code>, <code>destination_scores.csv</code>, <code>dashboard_summary.csv</code></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 4. Metode ML -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Metode Machine Learning — Detail</h2>
+    </div>
+
+    <div class="ml-card">
+      <div class="ml-header">
+        <span class="ml-badge">SVM #1</span>
+        <h4>Support Vector Machine — Destination Sentiment</h4>
+      </div>
+      <div class="ml-type">Supervised Learning · Klasifikasi 3 Kelas (Positif / Netral / Negatif)</div>
+      <p>Model utama untuk mengklasifikasikan sentimen ulasan Google Maps. TF-IDF feature dari teks ulasan + label rule-based dari rating sebagai seed training.</p>
+      <ul>
+        <li><strong>Kernel:</strong> Radial Basis Function (RBF)</li>
+        <li><strong>Library:</strong> <code>e1071::svm(probability = TRUE)</code></li>
+        <li><strong>Class weights:</strong> negative=8, positive=1, neutral=2 (counter imbalance)</li>
+        <li><strong>Threshold:</strong> prob ≥ 0,97 = positif (high precision approach)</li>
+        <li><strong>Split:</strong> 80% training / 20% testing (stratified)</li>
+        <li><strong>Cross-validation:</strong> 5-fold</li>
+        <li><strong>Akurasi:</strong> 96,6% · F1 ~0,93 · Cohen's Kappa ~0,91</li>
+      </ul>
+    </div>
+
+    <div class="ml-card">
+      <div class="ml-header">
+        <span class="ml-badge orange">SVM #2</span>
+        <h4>Support Vector Machine — Travel App Satisfaction</h4>
+      </div>
+      <div class="ml-type">Supervised Learning · Klasifikasi Biner (Puas / Tidak Puas)</div>
+      <p>Model kedua untuk mengklasifikasikan kepuasan pengguna aplikasi travel (Traveloka, Tiket.com, PegiPegi) berdasarkan ulasan Google Play.</p>
+      <ul>
+        <li><strong>Input:</strong> 381 ulasan Google Play</li>
+        <li><strong>Label:</strong> rating 4–5 = puas, rating 1–2 = tidak puas (rating 3 dropped)</li>
+        <li><strong>Output:</strong> Persentase puas per aplikasi → ditampilkan di dashboard sebagai "Kepuasan Aplikasi Travel (SVM #2)"</li>
+      </ul>
+    </div>
+
+    <div class="ml-card">
+      <div class="ml-header">
+        <span class="ml-badge green">K-Means</span>
+        <h4>K-Means Clustering — Tourist Profiling</h4>
+      </div>
+      <div class="ml-type">Unsupervised Learning · 4 Cluster Tipe Wisatawan</div>
+      <p>Klasterisasi semua review berdasarkan TF-IDF text features untuk menemukan tipe wisatawan natural.</p>
+      <ul>
+        <li><strong>Input:</strong> TF-IDF matrix (cosine-normalized) dari semua review GMaps</li>
+        <li><strong>k = 4:</strong> berdasarkan literatur segmentasi pariwisata + elbow method</li>
+        <li><strong>Auto-labeling:</strong> heuristic dari top words per cluster (Pantai &amp; Kuliner / Petualang Alam / Wisatawan Budaya / Agrowisata &amp; Pedesaan)</li>
+        <li><strong>Distribusi:</strong> 62,4% / 13,1% / 12,1% / 12,4%</li>
+      </ul>
+    </div>
+
+    <div class="ml-card">
+      <div class="ml-header">
+        <span class="ml-badge purple">LDA</span>
+        <h4>Latent Dirichlet Allocation — Topic Modeling</h4>
+      </div>
+      <div class="ml-type">Unsupervised Learning · 7 Topik Dominan</div>
+      <p>Discover topik tersembunyi dari gabungan teks ulasan Google Maps dan diskusi TripAdvisor Forum.</p>
+      <ul>
+        <li><strong>Library:</strong> <code>topicmodels::LDA(method = "Gibbs", k = 7)</code></li>
+        <li><strong>Iterasi:</strong> 1.000 Gibbs (burn-in 200) + 500 sampling</li>
+        <li><strong>Topik teridentifikasi:</strong> Komodo &amp; Taman Nasional · Budaya Batak &amp; Museum · Kuliner &amp; Service · Pantai &amp; Pasir Putih · Diving &amp; Bunaken · Akomodasi &amp; Itinerary · Sawah &amp; Foto</li>
+        <li><strong>Label readable</strong> di-derive otomatis dari top words (bukan hanya "Topik 1, 2, …")</li>
+      </ul>
+    </div>
+
+    <div class="ml-card">
+      <div class="ml-header">
+        <span class="ml-badge red">SARIMA</span>
+        <h4>Seasonal ARIMA — Demand Forecasting</h4>
+      </div>
+      <div class="ml-type">Time Series Forecasting · 26-Week Horizon</div>
+      <p>Prediksi minat wisatawan dari Google Trends weekly per destinasi.</p>
+      <ul>
+        <li><strong>Library:</strong> <code>forecast::auto.arima</code> dengan seasonal=TRUE</li>
+        <li><strong>Frekuensi:</strong> Weekly (seasonal period = 52)</li>
+        <li><strong>Horizon:</strong> 26 minggu (6 bulan ke depan)</li>
+        <li><strong>Confidence interval:</strong> 80% dan 95%</li>
+        <li><strong>Model selection:</strong> AIC minimization, stepwise</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 5. Architecture -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Dashboard Architecture</h2>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">5.1 Tech Stack</h3>
+    <table>
+      <thead><tr><th>Layer</th><th>Pilihan</th><th>Alasan</th></tr></thead>
+      <tbody>
+        <tr><td>Backend ML</td><td>R (caret, e1071, topicmodels, forecast)</td><td>Statistik kuat, satu bahasa</td></tr>
+        <tr><td>UI framework</td><td>R Shiny + shinydashboard</td><td>Reaktif, interaktif, deploy mudah</td></tr>
+        <tr><td>Visualisasi</td><td>plotly, leaflet, DT</td><td>Interactive, web-native</td></tr>
+        <tr><td>Styling</td><td>CSS custom (www/custom.css, 1.138 baris)</td><td>No Bootstrap override conflicts</td></tr>
+        <tr><td>Icons</td><td>Emoji (system font)</td><td>Tidak bergantung CDN, no tofu boxes</td></tr>
+        <tr><td>AI</td><td>Gemini 2.5/2.0 Flash via REST</td><td>Free tier, fast, multilingual</td></tr>
+        <tr><td>Hosting</td><td>shinyapps.io</td><td>Free 5 apps, 25 jam/bulan</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">5.2 Struktur Folder</h3>
+    <div class="arch-tree">tourism-dashboard/
+├── deploy.R                     # rsconnect → shinyapps.io
+├── R/
+│   └── preprocessing_ml.R       # 873 baris pipeline ML
+├── data/
+│   ├── raw/                     # 20+ file CSV mentah
+│   └── processed/               # 9 CSV output + models/
+├── dashboard/
+│   ├── app.R                    # entry: load data + source modules
+│   ├── .rscignore               # exclude file dari upload
+│   ├── data/processed/          # mirror data
+│   ├── www/
+│   │   ├── custom.css           # 1.138 baris CSS terpadu
+│   │   └── *.jpg                # foto 6 destinasi
+│   └── R/
+│       ├── constants.R          # DEST_*, palet, BOOKING_LINKS
+│       ├── dest_info.R          # DEST_INFO bilingual
+│       ├── i18n.R               # I18N dict (~150 keys ID & EN)
+│       ├── helpers.R            # rp(), kpi_card, ai_insight_box,
+│       │                        #   ico(), parse_id_dates(),
+│       │                        #   floating_stacked_bar, call_gemini
+│       ├── css.R                # stub — semua CSS di www/custom.css
+│       ├── ui.R                 # build_ui() — dashboardPage skeleton
+│       ├── server_core.R        # reactives, sidebar, beranda, map
+│       └── server_tabs.R        # 7 tab pages + AI insight per tab
+├── docs/
+│   ├── laporan_kelompok.html    # Laporan utama
+│   ├── laporan_presentasi.html  # Pembagian materi presentasi
+│   └── laporan_pipeline.html    # File ini
+├── PRESENTATION.md              # Markdown source presentasi
+├── PIPELINE.md                  # Markdown source pipeline
+└── SKILL.md                     # Panduan teknis maintain</div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">5.3 Mode Dinamis Tanpa Refresh</h3>
+    <ul style="margin-left:18px;font-size:10.5pt;color:#4a5568;">
+      <li><code>mode_rv</code> adalah <code>reactiveVal()</code> — semua <code>output$ui_*</code> bergantung padanya via <code>req()</code></li>
+      <li>Klik mode badge di sidebar → set <code>mode_rv(NULL)</code> → landing screen muncul lagi</li>
+      <li>Klik mode di landing → set <code>mode_rv("govt"/"tour")</code> + <code>updateTabItems()</code> → langsung tab pertama</li>
+    </ul>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">5.4 i18n (Bahasa)</h3>
+    <ul style="margin-left:18px;font-size:10.5pt;color:#4a5568;">
+      <li><code>lang_rv()</code> reactive dengan default <code>"id"</code></li>
+      <li>Klik tombol ID/EN → set <code>lang_rv()</code></li>
+      <li>Semua <code>tr("key", lang)</code> di-recompute → seluruh UI ter-translate (chart axes, button, KPI label, hover, dst)</li>
+      <li>DEST_INFO bilingual: tagline, highlights, transport, itinerary, tips ada versi ID &amp; EN</li>
+    </ul>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">5.5 AI Insight</h3>
+    <ul style="margin-left:18px;font-size:10.5pt;color:#4a5568;">
+      <li>Setiap tab punya <code>ai_insight_box()</code> di paling bawah</li>
+      <li><strong>Static fallback</strong>: bullet rekomendasi per tab (di <code>i18n.R</code>) — selalu ada</li>
+      <li>Tombol "Generate AI Insight" → call <code>call_gemini(prompt, key)</code> → ganti ke dynamic content</li>
+      <li>Tanpa API key → static insight tetap berfungsi</li>
+    </ul>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">5.6 Performance</h3>
+    <ul style="margin-left:18px;font-size:10.5pt;color:#4a5568;">
+      <li><code>bindCache()</code> di setiap <code>renderPlotly</code> + map (cache key dari mode/lang/filter input)</li>
+      <li><code>req(mode_rv() == "...")</code> di awal output → tab tidak di-render kalau bukan mode-nya</li>
+      <li>Map (Leaflet) di-cache global (1 instance dipakai 2 mode)</li>
+      <li>Counter animation JS hanya jalan sekali per render via <code>dataset.animated</code> flag</li>
+    </ul>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">5.7 Chart Styling (v6.4)</h3>
+    <table>
+      <thead><tr><th>Tipe Chart</th><th>Style</th><th>Implementasi</th></tr></thead>
+      <tbody>
+        <tr><td>KPI cards</td><td>Animated counter, hover glow ring</td><td>CSS keyframes + JS counter</td></tr>
+        <tr><td>Stacked bars</td><td>Floating capsule</td><td><code>floating_stacked_bar()</code> helper, manual base + cornerradius=12-14 + gap 0,9-1,5%</td></tr>
+        <tr><td>Lollipop chart</td><td>Track + stick + dot + label</td><td>3-layer barmode="overlay"</td></tr>
+        <tr><td>Pill column</td><td>Track behind + colored pill front</td><td>2-layer overlay cornerradius=50</td></tr>
+        <tr><td>Donut pie</td><td>Hole 0,55, pull 0,04, white border 5px</td><td>insidetextorientation="horizontal" + big-number annotation</td></tr>
+        <tr><td>Line area</td><td>Spline smoothing 1,2 + fill tozeroy 8% alpha</td><td>add_trace lines+markers</td></tr>
+        <tr><td>Forecast</td><td>Spline + ribbon CI + dotted forecast line</td><td>add_ribbons + add_trace dash="dot"</td></tr>
+        <tr><td>Radar</td><td>Spline + marker, transparent polar</td><td>scatterpolar fill 18% alpha</td></tr>
+        <tr><td>Map</td><td>Leaflet CartoDB Positron + popup foto</td><td>addCircleMarkers size by composite_score</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 6. Deployment -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Deployment Workflow</h2>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">6.1 Local Development</h3>
+<pre># 1. Edit kode di dashboard/R/*.R
+# 2. Test parse:
+Rscript -e "for (f in list.files('dashboard/R', pattern='[.]R$', full.names=TRUE)) parse(file=f)"
+# 3. Run lokal:
+Rscript -e "options(shiny.port=4567); shiny::runApp('dashboard')"
+# 4. Buka http://localhost:4567</pre>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">6.2 Regenerate ML Output</h3>
+<pre>cd tourism-dashboard
+Rscript R/preprocessing_ml.R
+# ~5–10 menit, regenerate semua CSV di data/processed/</pre>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">6.3 Deploy ke shinyapps.io</h3>
+<pre>source("deploy.R")
+# Steps: sync data → cek ukuran → cek akun rsconnect → deployApp
+# ~3–5 menit (faster jika packages already cached on server)</pre>
+
+    <div class="info-box">
+      <strong>Konfigurasi penting:</strong>
+      <ul style="margin-left:16px;margin-top:6px;font-size:10pt;">
+        <li><code>dashboard/.rscignore</code>: exclude <code>app.R.backup</code>, <code>*.log</code>, <code>.Rproj</code>, dst</li>
+        <li>ENV var di shinyapps.io: <code>GEMINI_API_KEY</code> (optional, untuk AI insight dinamis)</li>
+        <li>App settings: instance idle timeout, max worker, etc. via shinyapps.io dashboard</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Riwayat Versi -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Riwayat Versi</h2>
+    </div>
+
+    <table>
+      <thead><tr><th>Versi</th><th>Tanggal</th><th>Highlights</th></tr></thead>
+      <tbody>
+        <tr><td><strong>v5.0</strong></td><td>Apr 2026</td><td>Single-file 2.700 baris, basic chart, modal landing</td></tr>
+        <tr><td><strong>v6.0</strong></td><td>6 Mei 2026</td><td>Modular split (R/ subfolder), bilingual penuh, mode dinamis, per-tab AI insight, FontAwesome→emoji ico()</td></tr>
+        <tr><td><strong>v6.1</strong></td><td>6 Mei 2026</td><td>UI polish: text overflow, alignment, spacing tokens, card proportion, responsive breakpoint</td></tr>
+        <tr><td><strong>v6.2</strong></td><td>7 Mei 2026</td><td>Chart polish: animations (shine, glow, fade-in), gradient header bar, AI sheen, hover drop-shadow</td></tr>
+        <tr><td><strong>v6.3</strong></td><td>7 Mei 2026</td><td>Lollipop avg-rating, pill column rating-dist, horizontal lollipop ranking</td></tr>
+        <tr><td><strong>v6.4</strong></td><td>7 Mei 2026</td><td>Floating-segment stacked bars (4 charts), bolder donuts (pull 0,04, label inside)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 8. Future Work -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Future Work</h2>
+    </div>
+
+    <ul class="novelty-list">
+      <li><strong>Real-time data:</strong> schedule <code>preprocessing_ml.R</code> daily via Posit Connect / cron → refresh CSV otomatis. Webhook ke Slack/Email saat ada anomaly di sentimen.</li>
+      <li><strong>Skala &amp; performa:</strong> migrasi backend ke Posit Connect (paid) untuk autoscaling + custom domain. Caching layer eksternal (Redis) untuk multi-instance.</li>
+      <li><strong>Mobile app:</strong> convert via Shinylive atau native React wrapper. Real review streaming via Google Maps API (paid).</li>
+      <li><strong>Multi-LLM:</strong> support OpenAI, Anthropic, lokal (Llama) di samping Gemini. Export laporan PDF otomatis per destinasi (officedown / quarto).</li>
+      <li><strong>ML enhancements:</strong> Aspect-based sentiment (kebersihan, harga, akses), NER lokal, time-series anomaly detection, recommendation engine collaborative filtering.</li>
+      <li><strong>Data tambahan:</strong> Twitter/X, Instagram (image+caption), TikTok. Multi-bahasa lebih lengkap (Mandarin, Korea, Jepang). Survey wisatawan langsung.</li>
+    </ul>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 9. Appendix -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">9</div>
+      <h2>Appendix — Key Metrics &amp; Reference</h2>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin-bottom:8px;font-weight:700;">9.1 Statistik Kunci</h3>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-val">1.342</div>
+        <div class="stat-lbl">GMaps Reviews</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">96,6%</div>
+        <div class="stat-lbl">SVM Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">4</div>
+        <div class="stat-lbl">K-Means Cluster</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">7</div>
+        <div class="stat-lbl">LDA Topics</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">26</div>
+        <div class="stat-lbl">SARIMA Weeks</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">2</div>
+        <div class="stat-lbl">Bahasa (ID/EN)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">2</div>
+        <div class="stat-lbl">Mode Pengguna</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val">9</div>
+        <div class="stat-lbl">CSV Output</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">9.2 Composite Score Ranking</h3>
+    <table>
+      <thead><tr><th>#</th><th>Destinasi</th><th>Komposit</th><th>Sentimen</th><th>Rating</th><th>Trend</th><th>Volume</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Ubud Bali</strong></td><td>92,7</td><td>91</td><td>95</td><td>92</td><td>88</td></tr>
+        <tr><td>2</td><td><strong>Danau Toba</strong></td><td>62,1</td><td>78</td><td>71</td><td>50</td><td>48</td></tr>
+        <tr><td>3</td><td><strong>Labuan Bajo</strong></td><td>57,5</td><td>73</td><td>67</td><td>58</td><td>41</td></tr>
+        <tr><td>4</td><td><strong>Mandalika Lombok</strong></td><td>54,8</td><td>68</td><td>62</td><td>65</td><td>33</td></tr>
+        <tr><td>5</td><td><strong>Canggu Bali</strong></td><td>48,2</td><td>62</td><td>60</td><td>50</td><td>21</td></tr>
+        <tr><td>6</td><td><strong>Likupang</strong></td><td>45,5</td><td>71</td><td>70</td><td>32</td><td>18</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">9.3 Output Dashboard per Tab</h3>
+    <div class="output-grid">
+      <div class="output-card">
+        <h5>Beranda Pemerintah</h5>
+        <p>4 KPI animated · Peta interaktif · Ranking lollipop · Pipeline 5 ML · AI Insight</p>
+      </div>
+      <div class="output-card">
+        <h5>Analisis Sentimen (SVM #1+#2)</h5>
+        <p>Stacked floating capsule · Donut sentimen 1.204 · Lollipop avg-rating · Topic LDA</p>
+      </div>
+      <div class="output-card">
+        <h5>Profil Wisatawan (K-Means)</h5>
+        <p>Donut 4 cluster · Komposisi per destinasi · Profil + kata kunci · Rekomendasi per tipe</p>
+      </div>
+      <div class="output-card">
+        <h5>Prediksi Permintaan (SARIMA)</h5>
+        <p>Trend historis + forecast 26 minggu · Wisman Kemenpar · Tabel prediksi 4 minggu</p>
+      </div>
+      <div class="output-card">
+        <h5>Rekomendasi</h5>
+        <p>Radar multi-dimensi · Ranking lollipop · Tourist + Policy · Matriks perbandingan</p>
+      </div>
+      <div class="output-card">
+        <h5>Beranda Wisatawan</h5>
+        <p>3 KPI · Type selector · 6 destination cards · Peta + tingkat kepuasan</p>
+      </div>
+      <div class="output-card">
+        <h5>Destinasi (deep page)</h5>
+        <p>Hero photo · Vibe Check · Topic Tags · Hotels 3 tier · Itinerary 3 hari · AI Travel Guide</p>
+      </div>
+      <div class="output-card">
+        <h5>Pengaturan AI</h5>
+        <p>Status Data Pipeline · Konfigurasi Gemini API · Tentang Dashboard</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">9.4 Reactivity Map</h3>
+    <table>
+      <thead><tr><th>Reactive</th><th>Nilai</th><th>Mengontrol</th></tr></thead>
+      <tbody>
+        <tr><td><code>mode_rv</code></td><td>NULL / "govt" / "tour"</td><td>Landing visibility, sidebar menu, tab rendering</td></tr>
+        <tr><td><code>lang_rv</code></td><td>"id" / "en"</td><td>Semua tr() calls, chart axes, section headers</td></tr>
+        <tr><td><code>sel_dest_rv</code></td><td>nama destinasi</td><td>Deep destination page content</td></tr>
+        <tr><td><code>api_key</code></td><td>string Gemini key</td><td>Dynamic AI insight availability</td></tr>
+        <tr><td><code>rv_ai_*</code></td><td>response text Gemini</td><td>Per-tab dynamic vs static AI content</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:11.5pt;color:#1a365d;margin:14px 0 8px;font-weight:700;">9.5 Library R Utama</h3>
+    <table>
+      <thead><tr><th>Kategori</th><th>Library</th></tr></thead>
+      <tbody>
+        <tr><td>UI framework</td><td>shiny, shinydashboard</td></tr>
+        <tr><td>Visualisasi</td><td>plotly (≥4.12.0), leaflet, DT</td></tr>
+        <tr><td>Data manipulation</td><td>dplyr, tidyr, readr, lubridate, scales, tibble</td></tr>
+        <tr><td>Machine Learning</td><td>e1071 (SVM), caret (utils), topicmodels (LDA), forecast (SARIMA)</td></tr>
+        <tr><td>NLP</td><td>tidytext, stopwords, tokenizers</td></tr>
+        <tr><td>API client</td><td>httr, jsonlite (Gemini)</td></tr>
+        <tr><td>Deployment</td><td>rsconnect</td></tr>
+      </tbody>
+    </table>
+
+    <div class="success-box">
+      <strong>Penutup:</strong> Dokumen ini cukup sebagai referensi teknis lengkap pipeline + arsitektur dashboard. Untuk update ke depan, edit langsung file <code>R/preprocessing_ml.R</code> (pipeline ML) atau <code>dashboard/R/*</code> (UI/server) sesuai panduan di <code>SKILL.md</code>.
+    </div>
+  </section>
+
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">⬇ Simpan sebagai PDF</button>
+
+</body>
+</html>

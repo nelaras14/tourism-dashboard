@@ -1,0 +1,13 @@
+[1/4] Sync data ke folder dashboard…
+     25 file disalin (0 gagal)
+[2/4] Cek ukuran bundle…
+     37 file akan diupload, total 4.90 MB (limit shinyapps free: 1 GB)
+[3/4] Cek akun rsconnect…
+     Akun aktif: 5ev0cr-ahmad0aqiil-farras 
+[4/4] Deploy ke shinyapps.io…
+     (Bisa 5–15 menit di deploy pertama — semua R packages dibangun di server)
+
+Waiting for task: 1684863867
+  building: Installing system dependencies
+  building: Fetching packages
+  building: Installing packages

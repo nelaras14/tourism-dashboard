@@ -1,0 +1,31 @@
+── Preparing for deployment ────────────────────────────────────────────────────
+✔ Re-deploying "smart-tourism-id" using "server: shinyapps.io / username: 5ev0cr-ahmad0aqiil-farras"
+ℹ Looking up content with id "17246323"...
+✔ Found content <https://5ev0cr-ahmad0aqiil-farras.shinyapps.io/smart-tourism-id/>
+ℹ Bundling 36 files: 'app.R', 'data/processed/app_satisfaction.csv', 'data/processed/cluster_by_dest.csv', 'data/processed/cluster_profiles.csv', 'data/processed/combined_reviews.csv', 'data/processed/dashboard_summary.csv', 'data/processed/destination_scores.csv', 'data/processed/googleplay_labeled.csv', 'data/processed/labeled_reviews.csv', 'data/processed/lda_doc_topics.csv', 'data/processed/lda_top_terms.csv', 'data/processed/lda_topic_by_dest.csv', 'data/processed/lda_topic_keywords.csv', 'data/processed/model_evaluation.csv', 'data/processed/models/dashboard_data.rds', 'data/processed/models/kmeans_model.rds', 'data/processed/models/lda_model.rds', 'data/processed/models/sarima_models.rds', …, 'www/ubud.jpg', and 'www/ubud.svg'
+ℹ Capturing R dependencies
+✔ Found 101 dependencies
+✔ Created bundle of size: 3,060,563b
+ℹ Uploading bundle...
+✔ Uploaded bundle with id 11917837
+── Deploying to server ─────────────────────────────────────────────────────────
+Error in `httr2::req_perform()`:
+! Failed to perform HTTP request.
+Caused by error in `curl::curl_fetch_memory()`:
+! Timeout was reached [api.shinyapps.io]:
+Connection timed out after 10008 milliseconds
+Backtrace:
+     ▆
+  1. ├─base::source("deploy.R")
+  2. │ ├─base::withVisible(eval(ei, envir))
+  3. │ └─base::eval(ei, envir)
+  4. │   └─base::eval(ei, envir)
+  5. └─rsconnect::deployApp(...)
+  6.   └─client$waitForTask(taskId, quiet)
+  7.     └─rsconnect:::GET(service, authInfo, path)
+  8.       └─rsconnect:::httpRequest(...)
+  9.         └─rsconnect:::httr2Request(...)
+ 10.           └─httr2::req_perform(req)
+ 11.             └─httr2:::handle_resp(req, resp, error_call = error_call)
+ 12.               └─rlang::cnd_signal(resp)
+Execution halted

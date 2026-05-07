@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tourism Dashboard Indonesia — Pembagian Materi Presentasi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-size: 11pt;
+    color: #1a202c;
+    background: #fff;
+    line-height: 1.7;
+  }
+
+  @page { size: A4; margin: 18mm 20mm 18mm 20mm; }
+  @media print {
+    .no-print { display: none !important; }
+    .page-break { page-break-before: always; }
+    section { page-break-inside: avoid; }
+  }
+
+  .cover {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 40px 20px;
+    background: linear-gradient(160deg, #0d2137 0%, #1565c0 60%, #0d47a1 100%);
+    color: #fff; page-break-after: always;
+  }
+  .cover .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px; padding: 5px 20px;
+    font-size: 9.5pt; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .cover h1 {
+    font-size: 26pt; font-weight: 800; line-height: 1.25;
+    max-width: 680px; margin-bottom: 12px;
+  }
+  .cover h1 span { color: #90caf9; }
+  .cover .subtitle {
+    font-size: 12pt; color: #b3d4f0; max-width: 520px;
+    margin-bottom: 40px; font-weight: 400;
+  }
+  .cover .divider {
+    width: 60px; height: 3px; background: #90caf9;
+    border-radius: 2px; margin: 0 auto 36px;
+  }
+  .cover .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    max-width: 520px; width: 100%; margin-bottom: 40px;
+  }
+  .cover .meta-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px; padding: 14px 16px; text-align: left;
+  }
+  .cover .meta-card .label {
+    font-size: 8pt; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+    color: #90caf9; margin-bottom: 4px;
+  }
+  .cover .meta-card .value {
+    font-size: 10pt; font-weight: 500; color: #e3f2fd;
+  }
+  .cover .members {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px; padding: 20px 28px;
+    max-width: 420px; width: 100%;
+  }
+  .cover .members h3 {
+    font-size: 9pt; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #90caf9; margin-bottom: 12px;
+  }
+  .cover .members ol { list-style: none; padding: 0; }
+  .cover .members li {
+    font-size: 10.5pt; color: #e3f2fd;
+    padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 10px;
+  }
+  .cover .members li:last-child { border-bottom: none; }
+  .cover .members li .num { color: #90caf9; font-weight: 700; min-width: 20px; }
+  .cover .footer-note { margin-top: 36px; font-size: 9pt; color: rgba(255,255,255,0.5); }
+
+  .content { max-width: 800px; margin: 0 auto; padding: 20px 0; }
+  section { margin-bottom: 36px; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px; padding-bottom: 8px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .section-num {
+    background: #1565c0; color: #fff;
+    font-size: 9pt; font-weight: 700;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .section-header h2 { font-size: 14pt; font-weight: 700; color: #1a365d; }
+
+  p { margin-bottom: 10px; color: #2d3748; }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    margin-bottom: 16px; font-size: 10pt;
+  }
+  th {
+    background: #1565c0; color: #fff;
+    padding: 9px 12px; text-align: left;
+    font-weight: 600; font-size: 9.5pt; letter-spacing: 0.3px;
+  }
+  td {
+    padding: 8px 12px; border-bottom: 1px solid #e2e8f0;
+    color: #2d3748; vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f7fafc; }
+
+  .info-box {
+    background: #ebf8ff; border-left: 4px solid #3182ce;
+    border-radius: 0 8px 8px 0; padding: 12px 16px;
+    margin-bottom: 14px; font-size: 10.5pt; color: #2c5282;
+  }
+  .info-box strong { font-weight: 700; }
+
+  .warning-box {
+    background: #fffbeb; border-left: 4px solid #d69e2e;
+    border-radius: 0 8px 8px 0; padding: 12px 16px;
+    margin-bottom: 14px; font-size: 10.5pt; color: #744210;
+  }
+
+  .speaker-card {
+    border: 1px solid #e2e8f0; border-radius: 12px;
+    margin-bottom: 18px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .speaker-head {
+    background: linear-gradient(135deg, #1565c0, #0d47a1);
+    color: #fff; padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .speaker-num {
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.4);
+    width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14pt; flex-shrink: 0;
+  }
+  .speaker-head h3 { font-size: 12.5pt; font-weight: 700; line-height: 1.3; }
+  .speaker-head .topic { font-size: 9pt; color: #b3d4f0; margin-top: 3px; letter-spacing: 0.4px; }
+  .speaker-head .duration {
+    margin-left: auto;
+    background: rgba(255,255,255,0.18);
+    border-radius: 20px; padding: 4px 12px;
+    font-size: 9pt; font-weight: 700;
+  }
+  .speaker-body { padding: 16px 20px; }
+  .speaker-body h4 {
+    font-size: 10.5pt; font-weight: 700; color: #1a365d;
+    margin: 12px 0 6px; padding-bottom: 4px;
+    border-bottom: 1px solid #edf2f7;
+  }
+  .speaker-body h4:first-child { margin-top: 0; }
+  .speaker-body ul, .speaker-body ol { margin: 0 0 8px 18px; font-size: 10pt; color: #4a5568; }
+  .speaker-body li { margin-bottom: 4px; }
+  .speaker-body p { font-size: 10pt; color: #4a5568; margin-bottom: 6px; }
+  .quote {
+    background: #f0f7ff; border-left: 3px solid #3182ce;
+    padding: 8px 12px; margin: 6px 0;
+    font-size: 10pt; font-style: italic; color: #2c5282;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 5px 0 5px 26px; position: relative;
+    font-size: 10pt; color: #2d3748;
+  }
+  .checklist li::before {
+    content: '☐'; position: absolute; left: 0; top: 4px;
+    color: #1565c0; font-size: 12pt; font-weight: 700;
+  }
+
+  .qa-card {
+    background: #f7fafc; border: 1px solid #e2e8f0;
+    border-radius: 10px; padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .qa-card .q {
+    font-weight: 700; color: #1a365d;
+    font-size: 10pt; margin-bottom: 4px;
+  }
+  .qa-card .a { font-size: 9.5pt; color: #4a5568; }
+
+  .timing-table th { background: #2b6cb0; }
+
+  .print-btn {
+    position: fixed; bottom: 28px; right: 28px;
+    background: #1565c0; color: #fff; border: none;
+    border-radius: 50px; padding: 12px 24px;
+    font-size: 11pt; font-weight: 600; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(21,101,192,0.4);
+    z-index: 1000; transition: background 0.2s;
+  }
+  .print-btn:hover { background: #0d47a1; }
+
+  .closing-tagline {
+    background: linear-gradient(135deg, #ebf8ff, #f0f7ff);
+    border: 1px solid #bee3f8; border-radius: 12px;
+    padding: 18px 22px; margin-top: 14px;
+    text-align: center; font-style: italic;
+    font-size: 11.5pt; color: #1a365d; line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ COVER -->
+<div class="cover">
+  <div class="badge">Pembagian Materi Presentasi · Demo Dashboard</div>
+  <h1>Smart Tourism Dashboard <span>Indonesia</span></h1>
+  <p class="subtitle">Pembagian Materi Demo Presentasi 4 Anggota — Mata Kuliah Machine Learning Bisnis Digital</p>
+  <div class="divider"></div>
+
+  <div class="meta-grid">
+    <div class="meta-card">
+      <div class="label">Total Durasi</div>
+      <div class="value">22 menit + 5 menit Q&amp;A</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Format</div>
+      <div class="value">Live demo + talking points</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">URL Live</div>
+      <div class="value">5ev0cr-ahmad0aqiil-farras.shinyapps.io</div>
+    </div>
+    <div class="meta-card">
+      <div class="label">Versi Dashboard</div>
+      <div class="value">v6.4 — Mei 2026</div>
+    </div>
+  </div>
+
+  <div class="members">
+    <h3>Anggota Kelompok 6</h3>
+    <ol class="members">
+      <li><span class="num">1.</span> Ahmad Aqiil Farras</li>
+      <li><span class="num">2.</span> Alfira Damayanti</li>
+      <li><span class="num">3.</span> Afifah Qonita M</li>
+      <li><span class="num">4.</span> Ahmad Arif Hidayat</li>
+    </ol>
+  </div>
+
+  <p class="footer-note">2026 · Program Studi Bisnis Digital</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ CONTENT -->
+<div class="content">
+
+  <!-- 1. Overview Pembagian -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>Overview Pembagian Waktu</h2>
+    </div>
+
+    <p>Setiap anggota WAJIB melakukan demo langsung di dashboard sambil presentasi. Total durasi disusun agar setiap orang punya porsi seimbang dan transisi antar pembahasan logis.</p>
+
+    <table class="timing-table">
+      <thead>
+        <tr>
+          <th>Anggota</th>
+          <th>Topik</th>
+          <th>Durasi</th>
+          <th>Tab Demo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>#1</strong></td>
+          <td>Pembuka + Konteks bisnis + Mode demo</td>
+          <td>4 menit</td>
+          <td>Landing → Mode switch</td>
+        </tr>
+        <tr>
+          <td><strong>#2</strong></td>
+          <td>Data + Pipeline ML + Akurasi</td>
+          <td>5 menit</td>
+          <td>Pengaturan AI</td>
+        </tr>
+        <tr>
+          <td><strong>#3</strong></td>
+          <td>Analytics Pemerintah (5 metode ML)</td>
+          <td>6 menit</td>
+          <td>Beranda → Sentimen → Profil → Forecast</td>
+        </tr>
+        <tr>
+          <td><strong>#4</strong></td>
+          <td>Mode Wisatawan + AI + Closing</td>
+          <td>5 menit</td>
+          <td>Mode Wisatawan → Destinasi → Rekomendasi</td>
+        </tr>
+        <tr style="background:#ebf5fb;">
+          <td colspan="2"><strong>Q&amp;A Tanya Jawab</strong></td>
+          <td>5 menit</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-box">
+      <strong>Kunci sukses presentasi:</strong> live demo > slide. Browser dibuka di layar utama, slide pendukung di layar kedua. Tunjukkan dashboard secara real-time, jangan banyak switching ke slide.
+    </div>
+  </section>
+
+  <!-- 2. Spec Dashboard -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Ringkasan Cepat Dashboard</h2>
+    </div>
+
+    <table>
+      <tbody>
+        <tr><td><strong>Tema</strong></td><td>Smart Tourism Dashboard 6 destinasi prioritas Indonesia</td></tr>
+        <tr><td><strong>Sumber data</strong></td><td>Google Maps · Google Play · Google Trends · BPS · Kemenpar · TripAdvisor</td></tr>
+        <tr><td><strong>Total ulasan</strong></td><td>1.342 GMaps + 381 Google Play + 2.680 thread TripAdvisor</td></tr>
+        <tr><td><strong>5 Metode ML</strong></td><td>SVM #1 (Destination Sentiment) · SVM #2 (App Satisfaction) · K-Means (Tourist Profiling) · LDA (Topic Modeling) · SARIMA (Demand Forecast 26 minggu)</td></tr>
+        <tr><td><strong>6 Destinasi</strong></td><td>Canggu Bali · Ubud Bali · Labuan Bajo · Mandalika Lombok · Danau Toba · Likupang</td></tr>
+        <tr><td><strong>Mode</strong></td><td>Pemerintah (analitik kebijakan) &amp; Wisatawan (panduan perjalanan)</td></tr>
+        <tr><td><strong>Bahasa</strong></td><td>ID &amp; EN — full bilingual seluruh dashboard</td></tr>
+        <tr><td><strong>Tech stack</strong></td><td>R Shiny · plotly · leaflet · DT · Gemini AI · shinyapps.io</td></tr>
+        <tr><td><strong>Akurasi SVM #1</strong></td><td>96,6% — destination sentiment classifier</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 3. Anggota 1 -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Anggota #1 — Pembuka &amp; Konteks Bisnis</h2>
+    </div>
+
+    <div class="speaker-card">
+      <div class="speaker-head">
+        <div class="speaker-num">1</div>
+        <div>
+          <h3>Pembuka &amp; Konteks Bisnis</h3>
+          <div class="topic">Membangun konteks WHY proyek ini dibuat &amp; mengenalkan dashboard</div>
+        </div>
+        <div class="duration">4–5 menit</div>
+      </div>
+      <div class="speaker-body">
+        <h4>Yang dibahas</h4>
+        <ol>
+          <li><strong>Latar belakang</strong> — Pariwisata Indonesia: 6 Destinasi Prioritas Nasional, program "Bali Baru" / Wonderful Indonesia 2045. Masalah: data ulasan tersebar di banyak platform.</li>
+          <li><strong>Problem statement</strong> — Bagaimana mengintegrasikan multi-source data jadi satu dashboard yang relevan untuk dua pengguna berbeda: pemerintah (analitik) dan wisatawan (rekomendasi)?</li>
+          <li><strong>Solusi</strong> — Dashboard hybrid ML: 5 metode (SVM ×2, K-Means, LDA, SARIMA) + dual mode + bilingual + AI insight.</li>
+          <li><strong>Live demo singkat</strong> — landing page, mode switching, switch bahasa.</li>
+        </ol>
+
+        <h4>Talking points kunci</h4>
+        <div class="quote">"Dashboard ini bukan sekadar visualisasi — kami menjawab dua kebutuhan bisnis sekaligus dengan satu produk."</div>
+        <div class="quote">"Ada 1.342 ulasan Google Maps + 381 ulasan Google Play + 2.680 thread TripAdvisor yang kami olah."</div>
+        <div class="quote">"5 metode ML berjalan paralel di pipeline yang reproducible (kode lengkap di R/preprocessing_ml.R)."</div>
+
+        <h4>Yang ditunjukkan di dashboard</h4>
+        <ul>
+          <li>Halaman landing (full-screen, bukan modal pop-up)</li>
+          <li>Pilih mode Pemerintah → cepat scroll Beranda untuk lihat KPI cards (Total Ulasan, SVM Accuracy 96,6%, 4 Klaster, 6 Destinasi)</li>
+          <li>Klik mode badge di sidebar → balik ke landing → klik Wisatawan → tunjukkan sidebar berbeda</li>
+          <li>Switch bahasa ID ↔ EN → sebut bahwa SEMUA isi dashboard ikut ter-translate</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Anggota 2 -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Anggota #2 — Data &amp; Pipeline ML</h2>
+    </div>
+
+    <div class="speaker-card">
+      <div class="speaker-head">
+        <div class="speaker-num">2</div>
+        <div>
+          <h3>Data &amp; Pipeline Machine Learning</h3>
+          <div class="topic">Menjelaskan dari mana data berasal, bagaimana diproses, dan akurasi model</div>
+        </div>
+        <div class="duration">5–6 menit</div>
+      </div>
+      <div class="speaker-body">
+        <h4>6 Sumber Data Multi-Platform</h4>
+        <table>
+          <thead>
+            <tr><th>Sumber</th><th>Volume</th><th>Periode</th><th>Tujuan</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Google Maps Reviews</td><td>1.342 ulasan</td><td>2017–2026</td><td>Sentimen destinasi (SVM #1)</td></tr>
+            <tr><td>Google Play Reviews</td><td>381 ulasan</td><td>aplikasi travel</td><td>Kepuasan app (SVM #2)</td></tr>
+            <tr><td>Google Trends</td><td>weekly</td><td>2023–2026</td><td>Tren pencarian (SARIMA)</td></tr>
+            <tr><td>BPS Wisman</td><td>bulanan</td><td>2022–2026</td><td>Kunjungan resmi</td></tr>
+            <tr><td>Kemenpar Wisman</td><td>bulanan</td><td>2023–2026</td><td>Kedatangan per destinasi</td></tr>
+            <tr><td>TripAdvisor Forum</td><td>2.680 thread</td><td>berbagai</td><td>Konteks topik (LDA)</td></tr>
+          </tbody>
+        </table>
+
+        <h4>Pipeline preprocessing — 8 tahap</h4>
+        <p>Di file <code>R/preprocessing_ml.R</code> (873 baris). Tahapan: [1] Load → [2] Text preprocess → [3] SVM #1 → [4] SVM #2 → [5] K-Means → [6] LDA → [7] SARIMA → [8] Final summary.</p>
+
+        <h4>Hasil utama</h4>
+        <ul>
+          <li><strong>SVM #1 — Destination Sentiment:</strong> TF-IDF + radial kernel, 3 kelas, class weight neg=8/pos=1, accuracy 96,6%, F1 ~0,93</li>
+          <li><strong>SVM #2 — App Satisfaction:</strong> classifier puas/tidak puas Google Play apps</li>
+          <li><strong>9 file CSV output</strong> di data/processed/ + folder models/</li>
+        </ul>
+
+        <h4>Talking points kunci</h4>
+        <div class="quote">"Data dikumpulkan via web scraping (Playwright) untuk Google Maps + API resmi BPS/Kemenpar."</div>
+        <div class="quote">"Tidak hanya English, kami juga handle bahasa Indonesia — termasuk format tanggal relatif seperti '2 bulan lalu' yang harus di-parse jadi tanggal absolut."</div>
+        <div class="quote">"Pipeline reproducible: <code>Rscript R/preprocessing_ml.R</code> regenerate semua output (~5–10 menit)."</div>
+        <div class="quote">"SVM accuracy 96,6% memvalidasi sentimen sebagai indikator kebijakan yang reliable."</div>
+
+        <h4>Yang ditunjukkan di dashboard</h4>
+        <ul>
+          <li>Tab Pengaturan AI (Mode Pemerintah)</li>
+          <li>Section "Status Data Pipeline" → 3 metrik atas + tabel 9 file CSV</li>
+          <li>Section "Tentang Dashboard" → ringkasan 5 metode + 6 sumber data</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 5. Anggota 3 -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>Anggota #3 — Analytics ML &amp; Insights Pemerintah</h2>
+    </div>
+
+    <div class="speaker-card">
+      <div class="speaker-head">
+        <div class="speaker-num">3</div>
+        <div>
+          <h3>Analytics ML &amp; Insights Pemerintah</h3>
+          <div class="topic">Menunjukkan bagaimana 5 metode ML berbicara dalam visualisasi</div>
+        </div>
+        <div class="duration">5–6 menit</div>
+      </div>
+      <div class="speaker-body">
+        <h4>1. Beranda Pemerintah</h4>
+        <ul>
+          <li>4 KPI cards animated: Total Ulasan, SVM Accuracy, 4 Klaster, 6 Destinasi</li>
+          <li>Peta interaktif 6 destinasi (Leaflet, popup foto + skor)</li>
+          <li>Ranking komposit (lollipop horizontal, animasi shine)</li>
+          <li>Pipeline ML visualization 5 langkah</li>
+        </ul>
+
+        <h4>2. Analisis Sentimen (SVM #1 + SVM #2)</h4>
+        <ul>
+          <li>Distribusi sentimen per destinasi (stacked floating capsule bars)</li>
+          <li>Donut sentimen global 1.204 ulasan</li>
+          <li>Avg rating per destinasi (lollipop chart)</li>
+          <li>Kepuasan aplikasi travel (Google Play SVM #2)</li>
+          <li>Topik dominan LDA — label readable: "Komodo &amp; Taman Nasional", "Pantai &amp; Pasir Putih", dst</li>
+        </ul>
+
+        <h4>3. Profil Wisatawan (K-Means k=4)</h4>
+        <table>
+          <thead><tr><th>Cluster</th><th>%</th><th>Karakter</th></tr></thead>
+          <tbody>
+            <tr><td>Wisatawan Pantai &amp; Kuliner</td><td>62,4%</td><td>Surf, kuliner, pantai eksotis</td></tr>
+            <tr><td>Petualang Alam</td><td>13,1%</td><td>Diving, trekking, wildlife</td></tr>
+            <tr><td>Agrowisata &amp; Pedesaan</td><td>12,4%</td><td>Sawah, desa, pengalaman lokal</td></tr>
+            <tr><td>Wisatawan Budaya</td><td>12,1%</td><td>Heritage, tradisi, museum</td></tr>
+          </tbody>
+        </table>
+
+        <h4>4. Prediksi Permintaan (SARIMA)</h4>
+        <ul>
+          <li>Tren historis Google Trends + forecast 26 minggu (spline + ribbon CI 95%)</li>
+          <li>Wisman aktual Kemenpar (line area chart, 2023–2026)</li>
+          <li>Tabel prediksi 4 minggu ke depan</li>
+        </ul>
+
+        <h4>Talking points kunci</h4>
+        <div class="quote">"K-Means menemukan pattern: 62% wisatawan adalah tipe Pantai &amp; Kuliner — implikasinya pemerintah perlu produk wisata terdiferensiasi untuk 38% sisanya."</div>
+        <div class="quote">"LDA topic modeling menghasilkan 7 topik dominan, kami beri label readable berdasarkan top words (bukan sekadar 'Topik 1, Topik 2')."</div>
+        <div class="quote">"SARIMA memprediksi penurunan minat 8–12% di Q3 2026 untuk Bali — perlu kampanye low-season."</div>
+        <div class="quote">"Dashboard ini bukan static report — semua chart interactive, hover untuk detail, klik destinasi untuk drill-down."</div>
+
+        <h4>Urutan demo (penting!)</h4>
+        <ol>
+          <li>Beranda Pemerintah — KPI animasi, peta, ranking lollipop</li>
+          <li>Analisis Sentimen — stacked floating capsule, donut, lollipop avg rating, topic LDA</li>
+          <li>Profil Wisatawan — donut 4 cluster, komposisi per destinasi</li>
+          <li>Prediksi Permintaan — pilih 3 destinasi → forecast spline + ribbon</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 6. Anggota 4 -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Anggota #4 — Mode Wisatawan, AI Features &amp; Closing</h2>
+    </div>
+
+    <div class="speaker-card">
+      <div class="speaker-head">
+        <div class="speaker-num">4</div>
+        <div>
+          <h3>Mode Wisatawan, AI Features &amp; Closing</h3>
+          <div class="topic">Menunjukkan sisi user-facing + closing impact statement</div>
+        </div>
+        <div class="duration">4–5 menit</div>
+      </div>
+      <div class="speaker-body">
+        <h4>1. Switch ke Mode Wisatawan</h4>
+        <ul>
+          <li>Klik mode badge → balik ke landing → pilih Wisatawan</li>
+          <li>Sidebar berubah: Jelajahi · Destinasi · Rencanakan · AI Travel Guide</li>
+          <li>Tampilan beranda berbeda: 3 KPI (Destinasi Terbaik, Paling Dicintai, Ulasan), type selector wisatawan, 6 destination cards 2-col, peta + tingkat kepuasan</li>
+        </ul>
+
+        <h4>2. Type Selector Wisatawan</h4>
+        <ul>
+          <li>Klik tipe (Pantai &amp; Kuliner / Petualang Alam / Budaya / Agrowisata)</li>
+          <li>Card destinasi otomatis "matched" highlight ke yang relevan, lainnya dimmed</li>
+        </ul>
+
+        <h4>3. Tab Destinasi (deep page per destinasi)</h4>
+        <ul>
+          <li>Pilih salah satu (mis. Labuan Bajo)</li>
+          <li>Hero photo, badges (skor, musim ideal, budget), Google Maps link, 4 booking buttons (Traveloka/Booking/Tiket/Airbnb)</li>
+          <li>Section: Highlights, Transportasi, Vibe Check (sentiment bars), Topic Tags (dari LDA), Hotels (3 tier), Itinerary 3 hari, Tips, Cerita Wisatawan, AI Travel Guide</li>
+        </ul>
+
+        <h4>4. Gemini AI Integration</h4>
+        <ul>
+          <li>Setiap tab punya tombol "Generate AI Insight"</li>
+          <li>User bisa input API key di Pengaturan → real-time AI analysis dari output ML</li>
+          <li>Tanpa API key, dashboard tetap fungsional dengan static insight</li>
+        </ul>
+
+        <h4>5. Tab Rekomendasi</h4>
+        <ul>
+          <li>Radar multi-dimensi 6 destinasi (4 dimensi: Sentimen, Rating, Tren Digital, Volume)</li>
+          <li>Ranking lollipop horizontal</li>
+          <li>Rekomendasi per tipe wisatawan + rekomendasi kebijakan pemerintah</li>
+          <li>Matrix perbandingan lengkap</li>
+        </ul>
+
+        <h4>6. Closing — Impact Statement</h4>
+        <ul>
+          <li>"Satu dashboard, dua user persona, lima metode ML, enam destinasi, dua bahasa."</li>
+          <li>Manfaat untuk pemerintah: data-driven policy decisions</li>
+          <li>Manfaat untuk wisatawan: personalisasi rekomendasi berbasis ML dari ulasan asli</li>
+          <li>Future work: real-time data refresh, mobile app, integrasi LLM lokal</li>
+        </ul>
+
+        <h4>Talking points kunci</h4>
+        <div class="quote">"Yang membuat dashboard ini berbeda: bukan satu-size-fits-all. Sama backend ML, tapi UI/insight di-tailor per persona."</div>
+        <div class="quote">"Booking link langsung ke Traveloka/Booking/Tiket/Airbnb — wisatawan bisa langsung action setelah lihat insight."</div>
+        <div class="quote">"AI insight Gemini memberikan analisis natural-language di atas hasil ML — tidak perlu data scientist untuk membaca."</div>
+        <div class="quote">"Deployed di cloud, accessible 24/7, ukuran bundle hanya 5 MB."</div>
+      </div>
+    </div>
+
+    <div class="closing-tagline">
+      "Smart Tourism Dashboard — di mana data ulasan publik berubah jadi keputusan kebijakan dan rekomendasi perjalanan, dengan satu klik."
+    </div>
+  </section>
+
+  <div class="page-break"></div>
+
+  <!-- 7. Persiapan Teknis -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Persiapan Teknis (15 menit sebelum mulai)</h2>
+    </div>
+
+    <ul class="checklist">
+      <li>Buka URL dashboard di browser → tunggu sampai full-load (spin-up shinyapps.io 30–60 detik pertama)</li>
+      <li>Pre-cache: klik tiap tab di mode Pemerintah &amp; Wisatawan supaya semua data sudah ter-render</li>
+      <li>Set bahasa ke ID (default presentasi)</li>
+      <li>Pastikan koneksi internet stabil — dashboard butuh CDN untuk fonts</li>
+      <li>Test API key Gemini (kalau mau demo AI insight) di tab Pengaturan AI</li>
+      <li>Buka file <code>laporan_pipeline.html</code> di tab terpisah sebagai backup referensi Q&amp;A</li>
+      <li>Siapkan slide minimal (cover, problem statement, ringkasan akhir) sebagai pendukung opsional</li>
+    </ul>
+
+    <h4 style="font-size:11pt;color:#1a365d;margin-top:14px;">Backup Plan</h4>
+    <div class="warning-box">
+      <strong>Kalau internet bermasalah</strong> → bisa run lokal: <code>Rscript -e "options(shiny.port=4567); shiny::runApp('dashboard')"</code> → buka <code>http://localhost:4567</code>.<br>
+      <strong>Kalau Gemini API gagal</strong> → fallback ke static insight yang sudah ada di setiap tab (tetap muncul angka).
+    </div>
+  </section>
+
+  <!-- 8. Q&A -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <h2>Q&amp;A — Pertanyaan Umum &amp; Jawabannya</h2>
+    </div>
+
+    <div class="qa-card">
+      <div class="q">Q: Kenapa pakai R Shiny bukan Streamlit / Dash?</div>
+      <div class="a">A: R kuat untuk statistik &amp; dipakai langsung untuk pipeline ML (caret, e1071, topicmodels, forecast). One-language stack — tidak perlu pisah antara backend ML dan frontend dashboard.</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Akurasi 96,6% — apa overfitting?</div>
+      <div class="a">A: Train/test split 80/20, cross-validation 5-fold. F1-score (~0,93) dan Cohen's Kappa (~0,91) juga tinggi — bukan hanya accuracy. Class weight neg=8/pos=1 menangani imbalance positif/negatif.</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Kenapa K-Means k=4?</div>
+      <div class="a">A: Berdasarkan literatur segmentasi pariwisata + elbow method. Hasilnya match dengan segmentasi marketing pariwisata yang umum dipakai industri (4 tipe wisatawan).</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Real-time data?</div>
+      <div class="a">A: Saat ini batch (regenerate via <code>preprocessing_ml.R</code>). Future: scheduling cron + Posit Connect untuk auto-refresh harian.</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Bagaimana handle bahasa campuran ID+EN di review?</div>
+      <div class="a">A: Stopwords gabungan (ID+EN), tokenizer language-agnostic, normalisasi karakter. Stemming Indonesia simple (hapus prefix me-/ber-/ter-/di-, suffix -kan/-an/-i).</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Bagaimana parsing tanggal Google Maps yang berformat "2 bulan lalu"?</div>
+      <div class="a">A: Custom parser <code>parse_id_dates()</code> di R/helpers.R — regex pattern matching untuk format "X hari/minggu/bulan/tahun lalu" + handle "Diedit" prefix + bentuk singular ("sebulan", "setahun"). Berhasil parse 100% data non-NA.</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Kenapa Gemini, bukan OpenAI atau LLM lain?</div>
+      <div class="a">A: Free tier yang generous, cepat (Flash model), multilingual baik untuk konteks Indonesia. Selalu ada static fallback insight kalau API gagal — dashboard tetap fungsional 100% tanpa LLM.</div>
+    </div>
+    <div class="qa-card">
+      <div class="q">Q: Berapa biaya hosting?</div>
+      <div class="a">A: Saat ini gratis (shinyapps.io free tier: 5 apps, 25 jam/bulan, 1 GB bundle). Untuk skala produksi bisa upgrade ke Standard ($99/bln) atau migrasi ke Posit Connect Cloud.</div>
+    </div>
+  </section>
+
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">⬇ Simpan sebagai PDF</button>
+
+</body>
+</html>

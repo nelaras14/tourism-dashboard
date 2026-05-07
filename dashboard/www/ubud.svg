@@ -1,0 +1,15 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6c3483"/>
+      <stop offset="100%" stop-color="#4a235a"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="0"/></filter>
+  </defs>
+  <rect width="640" height="300" fill="url(#g)"/>
+  <rect width="640" height="300" fill="rgba(0,0,0,0.18)"/>
+  <rect x="0" y="220" width="640" height="80" fill="rgba(0,0,0,0.35)"/>
+  <text x="24" y="256" font-size="22" fill="white" font-family="Arial,sans-serif" font-weight="700">Ubud Bali</text>
+  <text x="24" y="280" font-size="14" fill="rgba(255,255,255,0.8)" font-family="Arial,sans-serif">Wisata budaya &amp; spiritual Bali</text>
+  <text x="600" y="256" font-size="13" fill="rgba(255,255,255,0.6)" font-family="Arial,sans-serif" text-anchor="end">Bali</text>
+</svg>

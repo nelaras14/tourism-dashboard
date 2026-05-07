@@ -1,0 +1,7 @@
+destination_name,total_reviews,avg_rating,positive_count,neutral_count,negative_count,positive_pct,neutral_pct,negative_pct,avg_prob_positive
+Canggu Bali,200,NA,147,45,8,73.5,22.5,4,0.941
+Danau Toba,204,4.667,176,28,0,86.3,13.7,0,0.976
+Labuan Bajo,200,4.78,128,69,3,64,34.5,1.5,0.958
+Likupang,200,4.692,123,67,10,61.5,33.5,5,0.931
+Mandalika Lombok,200,4.63,130,61,9,65,30.5,4.5,0.945
+Ubud Bali,200,4.885,158,41,1,79,20.5,0.5,0.97
